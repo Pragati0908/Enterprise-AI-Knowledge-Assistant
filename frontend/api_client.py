@@ -1,17 +1,23 @@
-import requests
-
+﻿import requests
 
 # ==========================================================
+
 # Configuration
+
 # ==========================================================
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = __import__("os").environ.get(
+    "EA_API_BASE_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/")
 
 TIMEOUT = 120
 
 
 # ==========================================================
+
 # Authentication Headers
+
 # ==========================================================
 
 def get_auth_headers():
@@ -27,15 +33,323 @@ def get_auth_headers():
         return {}
 
     return {
-
         "Authorization":
             f"Bearer {token}"
-
     }
 
 
 # ==========================================================
+
+# Common API Response Handler
+
+# ==========================================================
+
+def handle_api_response(
+    response,
+    default_message
+):
+
+    """
+    Handle all successful and failed API responses.
+
+    Returns JSON data for successful requests.
+
+    Returns a friendly error dictionary for
+    unsuccessful requests.
+    """
+
+    try:
+
+        data = response.json()
+
+    except ValueError:
+
+        data = {}
+
+
+    # ------------------------------------------------------
+    # Successful Response
+    # ------------------------------------------------------
+
+    if response.ok:
+
+        return data
+
+
+    # ------------------------------------------------------
+    # FastAPI Detail
+    # ------------------------------------------------------
+
+    detail = data.get(
+        "detail"
+    )
+
+    # ------------------------------------------------------
+    # Conflict
+    # ------------------------------------------------------
+
+    if response.status_code == 409:
+
+        if isinstance(
+            detail,
+            dict
+        ):
+
+            message = detail.get(
+                "message",
+                "Duplicate document detected."
+            )
+
+        elif isinstance(
+            detail,
+            str
+        ):
+
+            message = detail
+
+        else:
+
+            message = (
+                "Duplicate document detected."
+            )
+
+        return {
+            "error": True,
+            "duplicate": True,
+            "status_code": 409,
+            "message": message,
+            "detail": detail
+        }
+
+    # ------------------------------------------------------
+    # Detail Is a Dictionary
+    # ------------------------------------------------------
+
+    if isinstance(
+        detail,
+        dict
+    ):
+
+        message = detail.get(
+            "message"
+        )
+
+        if message:
+
+            return {
+                "error": True,
+                "status_code":
+                    response.status_code,
+                "message": message,
+                "detail": message
+            }
+
+
+    # ------------------------------------------------------
+    # Detail Is a String
+    # ------------------------------------------------------
+
+    if isinstance(
+        detail,
+        str
+    ):
+
+        return {
+            "error": True,
+            "status_code":
+                response.status_code,
+            "message": detail,
+            "detail": detail
+        }
+
+
+    # ------------------------------------------------------
+    # Validation Error
+    # ------------------------------------------------------
+
+    if response.status_code == 422:
+
+        message = (
+            "The information provided is not valid. "
+            "Please check your input and try again."
+        )
+
+        return {
+            "error": True,
+            "status_code": 422,
+            "message": message,
+            "detail": message
+        }
+
+
+    # ------------------------------------------------------
+    # Unauthorized
+    # ------------------------------------------------------
+
+    if response.status_code == 401:
+
+        message = (
+            "Your session has expired or you are "
+            "not authorized. Please log in again."
+        )
+
+        return {
+            "error": True,
+            "status_code": 401,
+            "message": message,
+            "detail": message
+        }
+
+
+    # ------------------------------------------------------
+    # Forbidden
+    # ------------------------------------------------------
+
+    if response.status_code == 403:
+
+        message = (
+            "You do not have permission to "
+            "perform this operation."
+        )
+
+        return {
+            "error": True,
+            "status_code": 403,
+            "message": message,
+            "detail": message
+        }
+
+
+    # ------------------------------------------------------
+    # Not Found
+    # ------------------------------------------------------
+
+    if response.status_code == 404:
+
+        message = (
+            "The requested resource was not found."
+        )
+
+        return {
+            "error": True,
+            "status_code": 404,
+            "message": message,
+            "detail": message
+        }
+
+
+    # ------------------------------------------------------
+    # Server Error
+    # ------------------------------------------------------
+
+    if response.status_code >= 500:
+
+        message = (
+            "The backend service encountered an internal "
+            "error. Please try again."
+        )
+
+        return {
+            "error": True,
+            "status_code":
+                response.status_code,
+            "message": message,
+            "detail": message
+        }
+
+
+    # ------------------------------------------------------
+    # Generic HTTP Error
+    # ------------------------------------------------------
+
+    return {
+        "error": True,
+        "status_code":
+            response.status_code,
+        "message": default_message,
+        "detail": default_message
+    }
+
+
+# ==========================================================
+
+# Common API Request Helper
+
+# ==========================================================
+
+def make_api_request(
+    request_function,
+    default_message
+):
+
+    """
+    Execute an API request safely.
+
+    All API functions use this helper so that
+    raw HTTP errors and request exceptions do
+    not reach Streamlit.
+    """
+
+    try:
+
+        response = request_function()
+
+        return handle_api_response(
+            response,
+            default_message
+        )
+
+    except requests.exceptions.Timeout:
+
+        message = (
+            "The request took too long to complete. "
+            "Please try again."
+        )
+
+        return {
+            "error": True,
+            "status_code": 408,
+            "message": message,
+            "detail": message
+        }
+
+    except requests.exceptions.ConnectionError:
+
+        message = (
+            "Unable to connect to the backend service. "
+            "Please make sure the FastAPI backend is running."
+        )
+
+        return {
+            "error": True,
+            "status_code": 503,
+            "message": message,
+            "detail": message
+        }
+
+    except requests.exceptions.RequestException:
+
+        return {
+            "error": True,
+            "status_code": 500,
+            "message": default_message,
+            "detail": default_message
+        }
+
+    except Exception:
+
+        return {
+            "error": True,
+            "status_code": 500,
+            "message": default_message,
+            "detail": default_message
+        }
+
+
+# ==========================================================
+
 # Authentication API
+
 # ==========================================================
 
 def register_user(
@@ -48,34 +362,41 @@ def register_user(
 
 ):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/auth/register",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/auth/register",
 
-            "username":
-                username,
+            json={
 
-            "email":
-                email,
+                "username":
+                    username,
 
-            "password":
-                password
+                "email":
+                    email,
 
-        },
+                "password":
+                    password
 
-        timeout=TIMEOUT
+            },
+
+            timeout=TIMEOUT
+
+        ),
+
+        (
+            "Registration could not be completed. "
+            "Please check your information and try again."
+        )
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Login API
+
 # ==========================================================
 
 def login_user(
@@ -86,31 +407,38 @@ def login_user(
 
 ):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/auth/login",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/auth/login",
 
-            "username":
-                username,
+            json={
 
-            "password":
-                password
+                "username":
+                    username,
 
-        },
+                "password":
+                    password
 
-        timeout=TIMEOUT
+            },
+
+            timeout=TIMEOUT
+
+        ),
+
+        (
+            "Login failed. Please check your username "
+            "and password and try again."
+        )
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Current User API
+
 # ==========================================================
 
 def get_current_user(
@@ -126,42 +454,50 @@ def get_current_user(
 
     }
 
-    response = requests.get(
+    return make_api_request(
 
-        f"{BASE_URL}/auth/me",
+        lambda: requests.get(
 
-        headers=headers,
+            f"{BASE_URL}/auth/me",
 
-        timeout=TIMEOUT
+            headers=headers,
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to retrieve the current user information."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Health API
+
 # ==========================================================
 
 def get_health():
 
-    response = requests.get(
+    return make_api_request(
 
-        f"{BASE_URL}/health",
+        lambda: requests.get(
 
-        timeout=TIMEOUT
+            f"{BASE_URL}/health",
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to connect to the FastAPI backend."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Upload API
+
 # ==========================================================
 
 def upload_file(file):
@@ -172,42 +508,50 @@ def upload_file(file):
 
     }
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/upload",
+        lambda: requests.post(
 
-        files=files,
+            f"{BASE_URL}/upload",
 
-        timeout=TIMEOUT
+            files=files,
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Document upload failed. Please try again."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Documents API
+
 # ==========================================================
 
 def get_documents():
 
-    response = requests.get(
+    return make_api_request(
 
-        f"{BASE_URL}/documents",
+        lambda: requests.get(
 
-        timeout=TIMEOUT
+            f"{BASE_URL}/documents",
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to retrieve the document list."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # OCR Extract API
+
 # ==========================================================
 
 def extract_ocr(file):
@@ -218,23 +562,30 @@ def extract_ocr(file):
 
     }
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/ocr/extract",
+        lambda: requests.post(
 
-        files=files,
+            f"{BASE_URL}/ocr/extract",
 
-        timeout=TIMEOUT
+            files=files,
+
+            timeout=TIMEOUT
+
+        ),
+
+        (
+            "OCR extraction failed. "
+            "Please check the document and try again."
+        )
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # OCR Chunk API
+
 # ==========================================================
 
 def generate_chunks(file):
@@ -245,67 +596,79 @@ def generate_chunks(file):
 
     }
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/ocr/chunk",
+        lambda: requests.post(
 
-        files=files,
+            f"{BASE_URL}/ocr/chunk",
 
-        timeout=TIMEOUT
+            files=files,
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to generate document chunks."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Embedding Status API
+
 # ==========================================================
 
 def get_embedding_status():
 
-    response = requests.get(
+    return make_api_request(
 
-        f"{BASE_URL}/embeddings/status",
+        lambda: requests.get(
 
-        timeout=TIMEOUT
+            f"{BASE_URL}/embeddings/status",
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to retrieve embedding service status."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Create Embeddings API
+
 # ==========================================================
 
 def create_document_embeddings(filename):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/embeddings/create",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/embeddings/create",
 
-            "filename": filename
+            params={
 
-        },
+                "filename": filename
 
-        timeout=TIMEOUT
+            },
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to create embeddings for this document."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Embedding Search API
+
 # ==========================================================
 
 def search_embeddings(
@@ -316,29 +679,33 @@ def search_embeddings(
 
 ):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/embeddings/search",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/embeddings/search",
 
-            "query": query,
+            params={
 
-            "top_k": top_k
+                "query": query,
 
-        },
+                "top_k": top_k
 
-        timeout=TIMEOUT
+            },
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to perform similarity search."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Multi-document Search API
+
 # ==========================================================
 
 def search_documents(
@@ -349,54 +716,58 @@ def search_documents(
 
 ):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/search",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/search",
 
-            "query": query,
+            json={
 
-            "top_k": top_k
+                "query": query,
 
-        },
+                "top_k": top_k
 
-        headers=get_auth_headers(),
+            },
 
-        timeout=TIMEOUT
+            headers=get_auth_headers(),
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to search the documents."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Chat Status API
+
 # ==========================================================
 
 def get_chat_status():
 
-    """
-    GET /chat/status
-    """
+    return make_api_request(
 
-    response = requests.get(
+        lambda: requests.get(
 
-        f"{BASE_URL}/chat/status",
+            f"{BASE_URL}/chat/status",
 
-        timeout=TIMEOUT
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to retrieve the chat service status."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Ask Question API
+
 # ==========================================================
 
 def ask_question(
@@ -407,35 +778,40 @@ def ask_question(
 
 ):
 
-    """
-    POST /chat/ask
-    """
-
     payload = {
 
-        "question": question,
+        "question":
+            question,
 
-        "top_k": top_k
+        "top_k":
+            top_k
 
     }
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/chat/ask",
+        lambda: requests.post(
 
-        json=payload,
+            f"{BASE_URL}/chat/ask",
 
-        timeout=TIMEOUT
+            json=payload,
+
+            timeout=TIMEOUT
+
+        ),
+
+        (
+            "Unable to process your question. "
+            "Please try again."
+        )
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Document Summary API
+
 # ==========================================================
 
 def summarize_document(
@@ -444,33 +820,34 @@ def summarize_document(
 
 ):
 
-    """
-    POST /chat/summary
-    """
-
     payload = {
 
-        "context": context
+        "context":
+            context
 
     }
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/chat/summary",
+        lambda: requests.post(
 
-        json=payload,
+            f"{BASE_URL}/chat/summary",
 
-        timeout=TIMEOUT
+            json=payload,
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to generate the document summary."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
-# Generic Prompt API (Optional)
+
+# Generic Prompt API
+
 # ==========================================================
 
 def generate_response(
@@ -479,31 +856,32 @@ def generate_response(
 
 ):
 
-    """
-    POST /chat/generate
-    """
+    return make_api_request(
 
-    response = requests.post(
+        lambda: requests.post(
 
-        f"{BASE_URL}/chat/generate",
+            f"{BASE_URL}/chat/generate",
 
-        params={
+            params={
 
-            "prompt": prompt
+                "prompt":
+                    prompt
 
-        },
+            },
 
-        timeout=TIMEOUT
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to generate a response."
 
     )
 
-    response.raise_for_status()
-
-    return response.json()
-
 
 # ==========================================================
+
 # Information Extraction API
+
 # ==========================================================
 
 def extract_information(
@@ -514,26 +892,28 @@ def extract_information(
 
 ):
 
-    response = requests.post(
+    return make_api_request(
 
-        f"{BASE_URL}/extraction",
+        lambda: requests.post(
 
-        json={
+            f"{BASE_URL}/extraction",
 
-            "text":
-                text,
+            json={
 
-            "extraction_type":
-                extraction_type
+                "text":
+                    text,
 
-        },
+                "extraction_type":
+                    extraction_type
 
-        headers=get_auth_headers(),
+            },
 
-        timeout=TIMEOUT
+            headers=get_auth_headers(),
+
+            timeout=TIMEOUT
+
+        ),
+
+        "Unable to extract information from the text."
 
     )
-
-    response.raise_for_status()
-
-    return response.json()

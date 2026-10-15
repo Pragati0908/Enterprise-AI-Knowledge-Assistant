@@ -1,4 +1,15 @@
+# ==============================================================
+# ENTERPRISE AI KNOWLEDGE ASSISTANT
+# MAIN STREAMLIT APPLICATION
+# ==============================================================
+
+
+# ==============================================================
+# SECTION 01 - IMPORTS
+# ==============================================================
+
 import streamlit as st
+import re
 
 from components.auth import (
     initialize_auth_state,
@@ -22,9 +33,9 @@ from api_client import (
 )
 
 
-# ==========================================================
-# Streamlit Configuration
-# ==========================================================
+# ==============================================================
+# SECTION 02 - STREAMLIT PAGE CONFIGURATION
+# ==============================================================
 
 st.set_page_config(
     page_title="Enterprise AI Knowledge Assistant",
@@ -33,60 +44,197 @@ st.set_page_config(
 )
 
 
-# ==========================================================
-# Initialize Authentication
-# ==========================================================
+# ==============================================================
+# SECTION 03 - INITIALIZE AUTHENTICATION STATE
+# ==============================================================
 
 initialize_auth_state()
 
 
-# ==========================================================
-# Authentication Check
-# ==========================================================
+# ==============================================================
+# SECTION 04 - AUTHENTICATION GATE
+# ==============================================================
+# If the user is not authenticated, display the authentication
+# screen and stop execution of the remaining application.
+# ==============================================================
 
 if not st.session_state.authenticated:
-
     render_authentication()
-
     st.stop()
 
 
-# ==========================================================
-# Load Custom CSS
-# ==========================================================
+# ==============================================================
+# SECTION 05 - LOAD APPLICATION CSS
+# ==============================================================
+# Loads the external styles.css file and applies additional
+# application-specific Streamlit styling.
+# ==============================================================
 
 def load_css():
 
-    try:
+    custom_css = """
+/* GLOBAL FONT SIZE */
+.stApp {
+    font-size: 18px;
+}
 
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li,
+.stMarkdown span {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+[data-testid="stText"] {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* HEADINGS */
+h1 {
+    font-size: 34px !important;
+}
+
+h2 {
+    font-size: 28px !important;
+}
+
+h3 {
+    font-size: 23px !important;
+}
+
+/* INPUTS */
+input,
+textarea,
+select {
+    font-size: 17px !important;
+}
+
+[data-testid="stTextInput"] input {
+    font-size: 17px !important;
+}
+
+[data-testid="stTextArea"] textarea {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+}
+
+[data-testid="stSelectbox"] div {
+    font-size: 17px !important;
+}
+
+/* TEXT AREAS */
+textarea {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+}
+
+/* LABELS */
+label {
+    font-size: 17px !important;
+}
+
+[data-testid="stWidgetLabel"] {
+    font-size: 17px !important;
+}
+
+/* BUTTONS */
+button {
+    font-size: 16px !important;
+}
+
+/* ALERTS / INFO / WARNING / SUCCESS */
+[data-testid="stAlert"] p {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+}
+
+/* CAPTIONS */
+.stCaption,
+[data-testid="stCaptionContainer"] {
+    font-size: 15px !important;
+}
+
+/* METRICS */
+[data-testid="stMetricValue"] {
+    font-size: 28px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 16px !important;
+}
+
+/* JSON DISPLAY */
+[data-testid="stJson"] {
+    font-size: 16px !important;
+}
+
+/* EXPANDERS */
+[data-testid="stExpander"] {
+    margin-bottom: 18px !important;
+}
+
+[data-testid="stExpander"] p,
+[data-testid="stExpander"] li,
+[data-testid="stExpander"] span {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* CHUNK / RESULT SPACING */
+[data-testid="stVerticalBlock"] {
+    row-gap: 0.75rem;
+}
+
+/* CHAT / SOURCE RESULT SPACING */
+[data-testid="stChatMessage"] {
+    margin-bottom: 18px !important;
+}
+
+/* DIVIDERS */
+hr {
+    margin-top: 18px !important;
+    margin-bottom: 18px !important;
+}
+"""
+
+    try:
         with open(
             "assets/styles.css",
             encoding="utf-8"
         ) as css_file:
+            existing_css = css_file.read()
 
             st.markdown(
-                f"<style>{css_file.read()}</style>",
+                f"<style>{existing_css}{custom_css}</style>",
                 unsafe_allow_html=True
             )
 
     except FileNotFoundError:
+        st.markdown(
+            f"<style>{custom_css}</style>",
+            unsafe_allow_html=True
+        )
 
-        pass
 
+# ==============================================================
+# SECTION 06 - APPLY APPLICATION CSS
+# ==============================================================
 
 load_css()
 
 
-# ==========================================================
-# Sidebar Navigation
-# ==========================================================
+# ==============================================================
+# SECTION 07 - RENDER SIDEBAR AND DETERMINE ACTIVE PAGE
+# ==============================================================
 
 page = render_sidebar()
 
 
-# ==========================================================
-# Page Header
-# ==========================================================
+# ==============================================================
+# SECTION 08 - APPLICATION HEADER
+# ==============================================================
 
 st.title(
     "🤖 Enterprise AI Knowledge Assistant"
@@ -97,9 +245,9 @@ st.subheader(
 )
 
 
-# ==========================================================
-# HOME
-# ==========================================================
+# ==============================================================
+# SECTION 09 - HOME / DASHBOARD
+# ==============================================================
 
 if page == "Home":
 
@@ -108,7 +256,6 @@ if page == "Home":
     )
 
     try:
-
         health = get_health()
 
         st.success(
@@ -120,7 +267,6 @@ if page == "Home":
         )
 
     except Exception as error:
-
         st.error(
             "Cannot connect to FastAPI backend."
         )
@@ -130,9 +276,9 @@ if page == "Home":
         )
 
 
-# ==========================================================
-# UPLOAD DOCUMENTS
-# ==========================================================
+# ==============================================================
+# SECTION 10 - DOCUMENT UPLOAD
+# ==============================================================
 
 elif page == "Upload Documents":
 
@@ -141,22 +287,17 @@ elif page == "Upload Documents":
     )
 
     uploaded_file = st.file_uploader(
-
         "Choose a document",
-
         type=[
             "pdf",
             "docx",
             "pptx",
             "xlsx"
         ],
-
         key="upload"
-
     )
 
     if uploaded_file:
-
         st.write(
             f"Selected File : {uploaded_file.name}"
         )
@@ -164,27 +305,30 @@ elif page == "Upload Documents":
         if st.button(
             "Upload File"
         ):
-
             with st.spinner(
                 "Uploading document..."
             ):
-
                 result = upload_file(
                     uploaded_file
                 )
 
-            st.success(
-                "File uploaded successfully."
-            )
+            if result.get("duplicate"):
+                st.warning(
+                    result.get(
+                        "message",
+                        "Duplicate document detected. "
+                        "The file was not uploaded again."
+                    )
+                )
+            else:
+                st.success(
+                    "File uploaded successfully."
+                )
 
-            st.json(
-                result
-            )
 
-
-# ==========================================================
-# OCR
-# ==========================================================
+# ==============================================================
+# SECTION 11 - OCR TEXT EXTRACTION
+# ==============================================================
 
 elif page == "OCR":
 
@@ -193,22 +337,17 @@ elif page == "OCR":
     )
 
     uploaded_file = st.file_uploader(
-
         "Upload scanned PDF or Image",
-
         type=[
             "pdf",
             "png",
             "jpg",
             "jpeg"
         ],
-
         key="ocr"
-
     )
 
     if uploaded_file:
-
         st.write(
             f"Selected File : {uploaded_file.name}"
         )
@@ -216,11 +355,9 @@ elif page == "OCR":
         if st.button(
             "Extract Text"
         ):
-
             with st.spinner(
                 "Running OCR..."
             ):
-
                 result = extract_ocr(
                     uploaded_file
                 )
@@ -230,21 +367,16 @@ elif page == "OCR":
             )
 
             st.text_area(
-
                 "Extracted Text",
-
                 result["text"],
-
                 height=350,
-
                 key="ocr_extracted_text"
-
             )
 
 
-# ==========================================================
-# CHUNK VIEWER
-# ==========================================================
+# ==============================================================
+# SECTION 12 - CHUNK VIEWER
+# ==============================================================
 
 elif page == "Chunk Viewer":
 
@@ -253,22 +385,17 @@ elif page == "Chunk Viewer":
     )
 
     uploaded_file = st.file_uploader(
-
         "Upload document",
-
         type=[
             "pdf",
             "png",
             "jpg",
             "jpeg"
         ],
-
         key="chunk"
-
     )
 
     if uploaded_file:
-
         st.write(
             f"Selected File : {uploaded_file.name}"
         )
@@ -276,71 +403,70 @@ elif page == "Chunk Viewer":
         if st.button(
             "Generate Chunks"
         ):
-
             with st.spinner(
                 "Generating Chunks..."
             ):
-
                 result = generate_chunks(
                     uploaded_file
                 )
 
-            st.success(
-                f"Generated {result['total_chunks']} chunks"
+            chunks = result.get(
+                "chunks",
+                []
             )
 
-            for chunk_index, chunk in enumerate(
+            st.success(
+                f"Generated {len(chunks)} chunks"
+            )
 
-                result["chunks"]
-
-            ):
+            for chunk_index, chunk in enumerate(chunks):
 
                 with st.expander(
-
-                    f"Chunk {chunk['chunk_id']}"
-
+                    f"📄 Chunk {chunk['chunk_id']}",
+                    expanded=False
                 ):
-
                     st.write(
-                        f"Source : {chunk['source']}"
+                        f"**Source:** {chunk['source']}"
                     )
 
                     st.write(
-                        f"Start : {chunk['start_index']}"
+                        f"**Start:** {chunk['start_index']}"
                     )
 
                     st.write(
-                        f"End : {chunk['end_index']}"
+                        f"**End:** {chunk['end_index']}"
                     )
 
                     st.write(
-                        f"Length : {chunk['chunk_length']}"
+                        f"**Length:** {chunk['chunk_length']}"
                     )
 
                     chunk_key = (
-
                         f"chunk_"
                         f"{chunk_index}_"
                         f"{chunk['chunk_id']}"
-
                     )
 
                     st.text_area(
-
                         "Chunk Text",
-
-                        chunk["text"],
-
+                        chunk.get(
+                            "text",
+                            ""
+                        ),
                         height=180,
-
                         key=chunk_key
+                    )
 
+                if chunk_index < len(chunks) - 1:
+                    st.markdown(
+                        "<div style='height:18px;'></div>",
+                        unsafe_allow_html=True
                     )
 
 
-# ==========================================================
-# DOCUMENTS
-# ==========================================================
+# ==============================================================
+# SECTION 13 - DOCUMENT LIST
+# ==============================================================
 
 elif page == "Documents":
 
@@ -349,7 +475,6 @@ elif page == "Documents":
     )
 
     try:
-
         documents = get_documents()
 
         st.success(
@@ -361,7 +486,6 @@ elif page == "Documents":
         )
 
     except Exception as error:
-
         st.error(
             "Unable to fetch document list."
         )
@@ -371,9 +495,9 @@ elif page == "Documents":
         )
 
 
-# ==========================================================
-# EMBEDDING STATUS
-# ==========================================================
+# ==============================================================
+# SECTION 14 - EMBEDDING SERVICE STATUS
+# ==============================================================
 
 elif page == "Embedding Status":
 
@@ -384,9 +508,7 @@ elif page == "Embedding Status":
     if st.button(
         "Check Status"
     ):
-
         try:
-
             result = get_embedding_status()
 
             st.success(
@@ -398,7 +520,6 @@ elif page == "Embedding Status":
             )
 
         except Exception as error:
-
             st.error(
                 "Unable to fetch embedding status."
             )
@@ -408,9 +529,9 @@ elif page == "Embedding Status":
             )
 
 
-# ==========================================================
-# CREATE EMBEDDING
-# ==========================================================
+# ==============================================================
+# SECTION 15 - CREATE DOCUMENT EMBEDDINGS
+# ==============================================================
 
 elif page == "Create Embedding":
 
@@ -423,21 +544,14 @@ elif page == "Create Embedding":
     )
 
     filename = st.text_input(
-
         "Document Name",
-
         placeholder="sample_chunk_testing.pdf",
-
         key="embedding_filename"
-
     )
 
     if st.button(
-
         "Create Embeddings",
-
         key="create_embeddings_button"
-
     ):
 
         if filename.strip() == "":
@@ -456,16 +570,29 @@ elif page == "Create Embedding":
                     filename
                 )
 
-            if "detail" in result:
+            if result.get("duplicate"):
+
+                st.warning(
+                    "This document has already been indexed. "
+                    "No new embeddings were created."
+                )
+
+            elif result.get("error"):
 
                 st.error(
-                    result["detail"]
+                    result.get(
+                        "message",
+                        "Unable to create embeddings for this document."
+                    )
                 )
 
             else:
 
                 st.success(
-                    result["message"]
+                    result.get(
+                        "message",
+                        "Embeddings created successfully."
+                    )
                 )
 
                 col1, col2 = st.columns(2)
@@ -474,7 +601,7 @@ elif page == "Create Embedding":
 
                     st.metric(
                         "Chunks",
-                        result["total_chunks"]
+                        result["chunks"]
                     )
 
                     st.metric(
@@ -486,436 +613,345 @@ elif page == "Create Embedding":
 
                     st.metric(
                         "Stored Vectors",
-                        result["total_vectors"]
+                        result["faiss_vectors_after"]
                     )
 
                     st.write(
                         f"**Document:** "
-                        f"{result['document']}"
+                        f"{result['filename']}"
                     )
 
 
-# ==========================================================
-# SIMILARITY SEARCH
-# ==========================================================
+# ==============================================================
+# SECTION 16 - SIMILARITY SEARCH
+# ==============================================================
 
 elif page == "Similarity Search":
 
-    st.header(
-        "🔎 Similarity Search"
-    )
+    st.header("🔎 Similarity Search")
 
     st.info(
-        "Search semantically similar chunks "
-        "from all indexed documents."
+        "Search semantically similar chunks from all indexed documents."
     )
 
+    # STEP 1 - Search inputs
     query = st.text_input(
-
         "Enter Search Query",
-
         placeholder="Machine Learning",
-
-        key="similarity_query"
-
+        key="similarity_query",
     )
 
     top_k = st.slider(
-
         "Top K Results",
-
         min_value=1,
-
         max_value=10,
-
         value=5,
-
-        key="similarity_top_k"
-
+        key="similarity_top_k",
     )
 
-    if st.button(
+    # STEP 2 - Execute search
+    if st.button("Search", key="similarity_search_button"):
 
-        "Search",
-
-        key="similarity_search_button"
-
-    ):
-
-        if query.strip() == "":
-
-            st.warning(
-                "Please enter a query."
-            )
+        if not query.strip():
+            st.warning("Please enter a query.")
 
         else:
-
-            with st.spinner(
-                "Searching FAISS Vector Database..."
-            ):
-
+            with st.spinner("Searching FAISS Vector Database..."):
                 try:
-
-                    results = search_embeddings(
-                        query,
-                        top_k
-                    )
+                    results = search_embeddings(query.strip(), top_k)
 
                 except Exception as error:
-
-                    st.error(
-                        "Similarity search failed."
-                    )
-
-                    st.exception(
-                        error
-                    )
-
+                    st.error("Similarity search failed.")
+                    st.exception(error)
                     results = None
 
+            # STEP 3 - Validate API response
             if results is not None:
 
-                # ==================================================
-                # ERROR RESPONSE
-                # ==================================================
-
-                if "detail" in results:
-
+                if not isinstance(results, dict):
                     st.error(
-                        results["detail"]
+                        "The search API returned an unexpected response."
                     )
 
-                # ==================================================
-                # NO RESULTS
-                # ==================================================
-
-                elif results.get(
-                    "total_results",
-                    0
-                ) == 0:
-
-                    st.warning(
-                        "No matching chunks found."
-                    )
-
-                # ==================================================
-                # RESULTS FOUND
-                # ==================================================
+                elif results.get("detail"):
+                    st.error(str(results["detail"]))
 
                 else:
+                    search_results = results.get("results", [])
 
-                    search_results = (
-                        results["results"]
-                    )
+                    if not isinstance(search_results, list):
+                        st.error(
+                            "The search API returned an invalid results format."
+                        )
+                        search_results = []
 
-                    total_results = len(
-                        search_results
-                    )
-
-                    unique_documents = set()
+                    # STEP 4 - Prepare results without inventing boundaries
+                    valid_results = []
 
                     for item in search_results:
 
-                        document_name = item.get(
-                            "document"
+                        if not isinstance(item, dict):
+                            continue
+
+                        text = str(item.get("text") or "").strip()
+
+                        if not text:
+                            continue
+
+                        # Preserve existing line breaks.
+                        text = (
+                            text
+                            .replace("\r\n", "\n")
+                            .replace("\r", "\n")
                         )
 
-                        if document_name:
+                        # Normalize spaces within each line without
+                        # joining separate lines or creating list boundaries.
+                        text = "\n".join(
+                            re.sub(r"[ \t]+", " ", line).strip()
+                            for line in text.split("\n")
+                        ).strip()
 
-                            unique_documents.add(
-                                document_name
+                        prepared_item = dict(item)
+                        prepared_item["text"] = text
+
+                        valid_results.append(prepared_item)
+
+                    search_results = valid_results
+
+                    # STEP 5 - Handle empty results
+                    if not search_results:
+                        st.warning(
+                            "No matching chunks containing readable text were found."
+                        )
+
+                    else:
+                        # STEP 6 - Summary metrics
+                        unique_documents = {
+                            str(item.get("document") or item.get("source"))
+                            for item in search_results
+                            if item.get("document") or item.get("source")
+                        }
+
+                        st.success(
+                            "Similarity search completed successfully."
+                        )
+
+                        col1, col2 = st.columns(2)
+
+                        with col1:
+                            st.metric(
+                                "Total Results",
+                                len(search_results),
                             )
 
-                    documents_found = len(
-                        unique_documents
-                    )
+                        with col2:
+                            st.metric(
+                                "Documents Found",
+                                len(unique_documents),
+                            )
 
-                    # ----------------------------------------------
-                    # Search Summary
-                    # ----------------------------------------------
+                        # STEP 7 - Retrieved documents
+                        st.subheader("📚 Documents Retrieved")
 
-                    st.success(
-                        "Similarity search completed successfully."
-                    )
+                        for document in sorted(unique_documents):
+                            st.write(f"📄 {document}")
 
-                    col1, col2 = st.columns(2)
+                        # STEP 8 - Individual search results
+                        st.subheader("🔎 Search Results")
 
-                    with col1:
-
-                        st.metric(
-                            "Total Results",
-                            total_results
-                        )
-
-                    with col2:
-
-                        st.metric(
-                            "Documents Found",
-                            documents_found
-                        )
-
-                    # ----------------------------------------------
-                    # Document List
-                    # ----------------------------------------------
-
-                    st.subheader(
-                        "📚 Documents Retrieved"
-                    )
-
-                    for document in sorted(
-                        unique_documents
-                    ):
-
-                        st.write(
-                            f"📄 {document}"
-                        )
-
-                    # ----------------------------------------------
-                    # Search Results
-                    # ----------------------------------------------
-
-                    st.subheader(
-                        "🔎 Search Results"
-                    )
-
-                    for result_index, item in enumerate(
-
-                        search_results,
-
-                        start=1
-
-                    ):
-
-                        document = item.get(
-
-                            "document",
-
-                            "Unknown"
-
-                        )
-
-                        chunk_id = item.get(
-
-                            "chunk_id",
-
-                            "Unknown"
-
-                        )
-
-                        with st.expander(
-
-                            f"📄 {document} | "
-                            f"Chunk {chunk_id}",
-
-                            expanded=False
-
+                        for result_index, item in enumerate(
+                            search_results,
+                            start=1,
                         ):
-
-                            col1, col2 = st.columns(2)
-
-                            with col1:
-
-                                st.write(
-                                    f"**Document:** {document}"
-                                )
-
-                                st.write(
-                                    f"**Page:** "
-                                    f"{item.get('page', 1)}"
-                                )
-
-                                st.write(
-                                    f"**Source:** "
-                                    f"{item.get('source', document)}"
-                                )
-
-                                st.write(
-                                    f"**Chunk ID:** "
-                                    f"{chunk_id}"
-                                )
-
-                            with col2:
-
-                                st.write(
-                                    f"**Characters:** "
-                                    f"{item.get('chunk_length', 0)}"
-                                )
-
-                                st.write(
-                                    f"**Start Index:** "
-                                    f"{item.get('start_index', 0)}"
-                                )
-
-                                st.write(
-                                    f"**End Index:** "
-                                    f"{item.get('end_index', 0)}"
-                                )
-
-                                distance = float(
-
-                                    item.get(
-                                        "distance",
-                                        0
-                                    )
-
-                                )
-
-                                st.write(
-                                    f"**Distance:** "
-                                    f"{distance:.4f}"
-                                )
-
-                            # ------------------------------------------
-                            # Citation
-                            # ------------------------------------------
-
-                            citation = item.get(
-                                "citation"
+                            document = (
+                                item.get("document")
+                                or item.get("source")
+                                or "Unknown document"
                             )
 
-                            if citation:
-
-                                st.markdown(
-                                    "### 📌 Citation"
-                                )
-
-                                st.info(
-                                    citation
-                                )
-
-                            else:
-
-                                st.warning(
-                                    "Citation information "
-                                    "is not available."
-                                )
-
-                            # ------------------------------------------
-                            # Citation Details
-                            # ------------------------------------------
-
-                            citation_document = item.get(
-                                "citation_document"
+                            chunk_id = item.get("chunk_id")
+                            chunk_label = (
+                                chunk_id
+                                if chunk_id is not None
+                                else "Not available"
                             )
 
-                            citation_page = item.get(
-                                "citation_page"
-                            )
-
-                            citation_chunk = item.get(
-                                "citation_chunk"
-                            )
-
-                            if (
-                                citation_document
-                                is not None
+                            with st.expander(
+                                f"📄 Result {result_index}: "
+                                f"{document} | Chunk {chunk_label}",
+                                expanded=False,
                             ):
+                                col1, col2 = st.columns(2)
 
-                                with st.expander(
-                                    "Citation Details"
-                                ):
-
-                                    st.write(
-                                        f"**Document:** "
-                                        f"{citation_document}"
-                                    )
+                                # STEP 9 - Document metadata
+                                with col1:
+                                    st.write(f"**Document:** {document}")
 
                                     st.write(
                                         f"**Page:** "
-                                        f"{citation_page}"
+                                        f"{item.get('page') if item.get('page') is not None else 'Not available'}"
                                     )
 
                                     st.write(
-                                        f"**Chunk:** "
-                                        f"{citation_chunk}"
+                                        f"**Source:** "
+                                        f"{item.get('source') or document}"
                                     )
 
-                            # ------------------------------------------
-                            # Similarity Indicator
-                            # ------------------------------------------
-
-                            similarity_score = max(
-
-                                0.0,
-
-                                min(
-
-                                    1.0,
-
-                                    1 - (
-                                        distance / 2
+                                    st.write(
+                                        f"**Chunk ID:** {chunk_label}"
                                     )
 
+                                # STEP 10 - Chunk metadata
+                                chunk_text = item["text"]
+
+                                with col2:
+                                    chunk_length = item.get("chunk_length")
+
+                                    if chunk_length is None:
+                                        chunk_length = len(chunk_text)
+
+                                    st.write(
+                                        f"**Characters:** {chunk_length}"
+                                    )
+
+                                    start_index = item.get("start_index")
+                                    end_index = item.get("end_index")
+
+                                    st.write(
+                                        "**Start Index:** "
+                                        + (
+                                            str(start_index)
+                                            if start_index is not None
+                                            else "Not available"
+                                        )
+                                    )
+
+                                    st.write(
+                                        "**End Index:** "
+                                        + (
+                                            str(end_index)
+                                            if end_index is not None
+                                            else "Not available"
+                                        )
+                                    )
+
+                                    distance = item.get("distance")
+
+                                    try:
+                                        distance = float(distance)
+
+                                        st.write(
+                                            f"**Distance:** {distance:.4f}"
+                                        )
+
+                                        similarity_score = max(
+                                            0.0,
+                                            min(1.0, 1.0 - distance / 2.0),
+                                        )
+
+                                    except (TypeError, ValueError):
+                                        distance = None
+                                        similarity_score = None
+
+                                        st.write(
+                                            "**Distance:** Not available"
+                                        )
+
+                                # STEP 11 - Citation information
+                                citation = item.get("citation")
+                                citation_document = item.get(
+                                    "citation_document"
+                                )
+                                citation_page = item.get("citation_page")
+                                citation_chunk = item.get("citation_chunk")
+
+                                if citation:
+                                    st.markdown("### 📌 Citation")
+                                    st.info(str(citation))
+
+                                elif any(
+                                    value is not None
+                                    for value in (
+                                        citation_document,
+                                        citation_page,
+                                        citation_chunk,
+                                    )
+                                ):
+                                    st.markdown("### 📌 Citation Details")
+
+                                    if citation_document is not None:
+                                        st.write(
+                                            f"**Document:** {citation_document}"
+                                        )
+
+                                    if citation_page is not None:
+                                        st.write(
+                                            f"**Page:** {citation_page}"
+                                        )
+
+                                    if citation_chunk is not None:
+                                        st.write(
+                                            f"**Chunk:** {citation_chunk}"
+                                        )
+
+                                else:
+                                    st.caption(
+                                        "No citation metadata was returned "
+                                        "for this chunk."
+                                    )
+
+                                # STEP 12 - Distance indicator
+                                if similarity_score is not None:
+                                    st.progress(similarity_score)
+
+                                    st.caption(
+                                        "Approximate distance-based indicator: "
+                                        f"{similarity_score:.4f}. "
+                                        "This is not a calibrated probability."
+                                    )
+
+                                # STEP 13 - Display original returned chunk text
+                                st.text_area(
+                                    "Chunk Text",
+                                    value=chunk_text,
+                                    height=260,
+                                    key=(
+                                        f"search_chunk_{result_index}_"
+                                        f"{chunk_id}_{document}"
+                                    ),
                                 )
 
-                            )
-
-                            st.progress(
-                                similarity_score
-                            )
-
-                            st.caption(
-                                f"Similarity indicator: "
-                                f"{similarity_score:.4f}"
-                            )
-
-                            # ------------------------------------------
-                            # Chunk Text
-                            # ------------------------------------------
-
-                            st.text_area(
-
-                                "Chunk Text",
-
-                                item.get(
-                                    "text",
-                                    ""
-                                ),
-
-                                height=220,
-
-                                key=(
-
-                                    f"search_chunk_"
-                                    f"{result_index}_"
-                                    f"{chunk_id}_"
-                                    f"{document}"
-
-                                )
-
-                            )
-
-
-# ==========================================================
-# AI CHAT
-# ==========================================================
+# ==============================================================
+# SECTION 17 - RAG CHAT
+# ==============================================================
 
 elif page == "Chat":
 
     render_chat_page()
 
 
-# ==========================================================
-# INFORMATION EXTRACTION
-# ==========================================================
+# ==============================================================
+# SECTION 18 - INFORMATION EXTRACTION
+# ==============================================================
 
 elif page == "Information Extraction":
 
     render_extraction()
 
 
-# ==========================================================
-# MULTI-DOCUMENT SEARCH
-# ==========================================================
+# ==============================================================
+# SECTION 19 - DOCUMENT SEARCH
+# ==============================================================
 
 elif page == "Search":
 
     render_search()
 
 
-# ==========================================================
-# SETTINGS
-# ==========================================================
+# ==============================================================
+# SECTION 20 - APPLICATION SETTINGS
+# ==============================================================
 
 elif page == "Settings":
 
@@ -927,16 +963,16 @@ elif page == "Settings":
         "Application configuration and diagnostics."
     )
 
-    # ======================================================
-    # Backend Status
-    # ======================================================
+
+    # ==========================================================
+    # SECTION 20.1 - BACKEND STATUS
+    # ==========================================================
 
     st.subheader(
         "Backend Status"
     )
 
     try:
-
         health = get_health()
 
         st.success(
@@ -957,11 +993,12 @@ elif page == "Settings":
             error
         )
 
-    st.divider()
 
-    # ======================================================
-    # Embedding Service
-    # ======================================================
+    # ==========================================================
+    # SECTION 20.2 - EMBEDDING SERVICE
+    # ==========================================================
+
+    st.divider()
 
     st.subheader(
         "Embedding Service"
@@ -981,18 +1018,18 @@ elif page == "Settings":
             "Embedding service status unavailable."
         )
 
-    st.divider()
 
-    # ======================================================
-    # Application Information
-    # ======================================================
+    # ==========================================================
+    # SECTION 20.3 - APPLICATION INFORMATION
+    # ==============================================================
+
+    st.divider()
 
     st.subheader(
         "Application Information"
     )
 
     st.markdown("""
-
 **Enterprise AI Knowledge Assistant**
 
 ### Current Modules
@@ -1017,13 +1054,12 @@ elif page == "Settings":
 - FAISS
 - Ollama
 - Streamlit
-
 """)
 
 
-# ==========================================================
-# UNKNOWN PAGE FALLBACK
-# ==========================================================
+# ==============================================================
+# SECTION 21 - UNKNOWN PAGE HANDLER
+# ==============================================================
 
 else:
 

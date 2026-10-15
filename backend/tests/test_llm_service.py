@@ -1,23 +1,27 @@
+
+import pytest
+
 from app.services.llm_service import LLMService
 
 
-prompt = """
-You are an AI assistant.
+def test_llm_service_is_available():
+    """Verify that the configured Ollama server is reachable."""
 
-Question:
+    assert LLMService.is_available(), (
+        f"Ollama is unavailable at {LLMService.HEALTH_URL}. "
+        "Start Ollama and verify its configured URL."
+    )
 
-What is Artificial Intelligence?
 
-Answer:
-"""
+def test_llm_service_generates_response():
+    """Verify a real response from the configured Ollama model."""
 
-response = LLMService.generate_response(
-    prompt
-)
+    prompt = (
+        "What is Artificial Intelligence? "
+        "Answer in two concise sentences."
+    )
 
-print("\n")
-print("=" * 70)
-print("LLM RESPONSE")
-print("=" * 70)
-print(response)
-print("=" * 70)
+    response = LLMService.generate_response(prompt)
+
+    assert isinstance(response, str)
+    assert response.strip(), "Ollama returned an empty response."

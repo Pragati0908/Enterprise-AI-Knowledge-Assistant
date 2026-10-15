@@ -1,578 +1,263 @@
-"""
-==========================================================
-Enterprise AI Knowledge Assistant
-
-Metadata Store
-
-Responsibilities
-----------------
-• Store metadata for every embedding
-• Persist metadata to JSON
-• Load existing metadata automatically
-• Append metadata for multiple documents
-• Retrieve metadata by vector ID
-• Maintain FAISS vector-ID alignment
-
-Metadata is stored in the same order as vectors
-are added to FAISS.
-
-Example:
-
-    FAISS Vector ID 0
-            ↓
-    metadata[0]
-
-    FAISS Vector ID 1
-            ↓
-    metadata[1]
-
-    ...
-
-    FAISS Vector ID 12
-            ↓
-    metadata[12]
-
-For multiple documents:
-
-    Document A
-        ↓
-    vectors 0-11
-        ↓
-    metadata records 0-11
-
-    Document B
-        ↓
-    vectors 12-26
-        ↓
-    metadata records 12-26
-
-Therefore:
-
-    FAISS index.ntotal
-            ==
-    len(metadata)
-
-==========================================================
-"""
-
 import json
 from pathlib import Path
+from typing import Any, Dict, List, Optional
 
 
 class MetadataStore:
     """
-    Persistent metadata store.
+    Persistent metadata store for the shared FAISS vector index.
 
-    Metadata records are maintained in exactly
-    the same order as FAISS vector IDs.
+    Design:
+    - Metadata position == FAISS vector position.
+    - metadata[vector_id] belongs to FAISS vector_id.
+    - Vector IDs are always assigned sequentially.
+    - Existing metadata is preserved when new records are added.
     """
 
-    # ======================================================
-    # Constructor
-    # ======================================================
+    def __init__(self, path: str = "vector_db/metadata.json"):
 
-    def __init__(self):
-        """
-        Initialize the metadata store.
+        self.path = Path(path)
 
-        If metadata.json already exists, it is loaded
-        automatically.
+        if not self.path.is_absolute():
 
-        If it does not exist, an empty metadata list
-        is created.
-        """
+            if Path("/backend").exists():
 
-        self.metadata = []
+                self.path = (
+                    Path("/backend")
+                    / self.path
+                )
 
-        # ==================================================
-        # Project Root
-        # ==================================================
+        self.metadata: List[Dict[str, Any]] = []
 
-        self.project_root = (
-            Path(__file__).resolve().parents[3]
-        )
-
-        self.vector_db = (
-            self.project_root
-            / "backend"
-            / "vector_db"
-        )
-
-        self.vector_db.mkdir(
+        self.path.parent.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        self.default_metadata_path = (
-            self.vector_db
-            / "metadata.json"
-        )
+        if self.path.exists():
 
-        # ==================================================
-        # Load Existing Metadata
-        # ==================================================
+            self.load()
 
-        if self.default_metadata_path.exists():
+    # ------------------------------------------------------------------
+    # ADD
+    # ------------------------------------------------------------------
 
-            self._load_existing_metadata()
-
-        else:
-
-            print(
-                "\nNo existing metadata file found."
-            )
-
-            print(
-                "Starting with empty metadata store.\n"
-            )
-
-    # ======================================================
-    # Internal Metadata Loader
-    # ======================================================
-
-    def _load_existing_metadata(self):
+    def add(self, metadata: Dict[str, Any]) -> int:
         """
-        Internal method used by __init__() to load
-        existing metadata.
+        Add one metadata record.
 
-        This method does not raise FileNotFoundError
-        because the constructor has already checked
-        that the file exists.
+        The vector_id is always assigned from the current metadata
+        position. Any vector_id supplied by the caller is ignored so
+        that metadata order cannot accidentally become inconsistent.
         """
 
-        try:
+        vector_id = len(self.metadata)
 
-            with open(
-                self.default_metadata_path,
-                "r",
-                encoding="utf-8"
-            ) as file:
+        record = dict(metadata)
+        record["vector_id"] = vector_id
 
-                loaded_metadata = json.load(
-                    file
-                )
-
-            # ----------------------------------------------
-            # Validate JSON structure
-            # ----------------------------------------------
-
-            if not isinstance(
-                loaded_metadata,
-                list
-            ):
-
-                raise ValueError(
-                    "metadata.json must contain "
-                    "a JSON list."
-                )
-
-            self.metadata = loaded_metadata
-
-            print(
-                "\nExisting metadata loaded."
-            )
-
-            print(
-                f"Location : "
-                f"{self.default_metadata_path.resolve()}"
-            )
-
-            print(
-                f"Records  : "
-                f"{self.total()}\n"
-            )
-
-        except json.JSONDecodeError as error:
-
-            raise RuntimeError(
-                "metadata.json is not valid JSON."
-            ) from error
-
-        except Exception as error:
-
-            raise RuntimeError(
-                "Failed to load metadata: "
-                f"{error}"
-            ) from error
-
-    # ======================================================
-    # Add Single Metadata
-    # ======================================================
-
-    def add(
-        self,
-        metadata
-    ):
-        """
-        Append one metadata record.
-
-        The new record receives the next available
-        position, which corresponds to the next FAISS
-        vector ID.
-        """
-
-        if not isinstance(
-            metadata,
-            dict
-        ):
-
-            raise TypeError(
-                "Metadata must be a dictionary."
-            )
-
-        vector_id = len(
-            self.metadata
-        )
-
-        # --------------------------------------------------
-        # Preserve / assign vector ID
-        # --------------------------------------------------
-
-        metadata = dict(
-            metadata
-        )
-
-        metadata.setdefault(
-            "vector_id",
-            vector_id
-        )
-
-        self.metadata.append(
-            metadata
-        )
+        self.metadata.append(record)
 
         return vector_id
 
-    # ======================================================
-    # Add Multiple Metadata
-    # ======================================================
-
-    def add_many(
-        self,
-        metadata_list
-    ):
+    def add_many(self, records: List[Dict[str, Any]]) -> List[int]:
         """
-        Append multiple metadata records.
+        Add multiple metadata records.
 
-        Existing records are preserved.
-
-        New records are appended after the existing
-        records.
-
-        Example:
-
-            Existing records = 12
-
-            New records = 15
-
-            Result = 27 records
+        Vector IDs are assigned sequentially and always correspond
+        exactly to their positions in the metadata list.
         """
 
-        if metadata_list is None:
+        start_vector_id = len(self.metadata)
+        assigned_ids: List[int] = []
 
-            return
+        for offset, metadata in enumerate(records):
+            vector_id = start_vector_id + offset
 
-        if not isinstance(
-            metadata_list,
-            list
-        ):
+            record = dict(metadata)
+            record["vector_id"] = vector_id
 
-            raise TypeError(
-                "metadata_list must be a list."
+            self.metadata.append(record)
+            assigned_ids.append(vector_id)
+
+        return assigned_ids
+
+    # ------------------------------------------------------------------
+    # GET
+    # ------------------------------------------------------------------
+
+    def get(self, vector_id: int) -> Optional[Dict[str, Any]]:
+        """
+        Return metadata for a FAISS vector ID.
+
+        Because FAISS vector IDs are positional for IndexFlatL2,
+        vector_id directly maps to the metadata list position.
+        """
+
+        if vector_id < 0:
+            return None
+
+        if vector_id >= len(self.metadata):
+            return None
+
+        record = self.metadata[vector_id]
+
+        if record.get("vector_id") != vector_id:
+            raise ValueError(
+                f"Metadata alignment error: "
+                f"metadata position {vector_id} contains "
+                f"vector_id {record.get('vector_id')}."
             )
 
-        start_vector_id = len(
-            self.metadata
-        )
+        return record
 
-        for offset, metadata in enumerate(
-            metadata_list
-        ):
-
-            if not isinstance(
-                metadata,
-                dict
-            ):
-
-                raise TypeError(
-                    "Every metadata record "
-                    "must be a dictionary."
-                )
-
-            metadata = dict(
-                metadata
-            )
-
-            # ----------------------------------------------
-            # Assign sequential vector ID
-            # ----------------------------------------------
-
-            metadata.setdefault(
-                "vector_id",
-                start_vector_id + offset
-            )
-
-            self.metadata.append(
-                metadata
-            )
-
-        print(
-            "\nMetadata records added."
-        )
-
-        print(
-            f"Records before : "
-            f"{start_vector_id}"
-        )
-
-        print(
-            f"Records added  : "
-            f"{len(metadata_list)}"
-        )
-
-        print(
-            f"Records after  : "
-            f"{self.total()}\n"
-        )
-
-    # ======================================================
-    # Get Metadata Using Vector ID
-    # ======================================================
-
-    def get(
-        self,
-        vector_id
-    ):
-        """
-        Retrieve metadata corresponding to a FAISS
-        vector ID.
-        """
-
-        if (
-            0 <= vector_id
-            < len(self.metadata)
-        ):
-
-            return self.metadata[
-                vector_id
-            ]
-
-        return None
-
-    # ======================================================
-    # Get All Metadata
-    # ======================================================
-
-    def get_all(
-        self
-    ):
-        """
-        Return all metadata records.
-        """
+    def get_all(self) -> List[Dict[str, Any]]:
+        """Return all metadata records."""
 
         return self.metadata
 
-    # ======================================================
-    # Total Metadata Records
-    # ======================================================
-
-    def total(
-        self
-    ):
+    def get_by_document(self, filename: str) -> List[Dict[str, Any]]:
         """
-        Return the number of metadata records.
+        Return all metadata records belonging to a document.
+
+        Matching is case-insensitive and compares the stored
+        document filename with the supplied filename.
         """
 
-        return len(
-            self.metadata
-        )
+        if not filename:
+            return []
 
-    # ======================================================
-    # Check if Metadata Exists
-    # ======================================================
+        target = Path(filename).name.strip().lower()
 
-    def exists(
-        self
-    ) -> bool:
+        return [
+            record
+            for record in self.metadata
+            if Path(str(record.get("document", ""))).name.strip().lower()
+            == target
+        ]
+
+    # ------------------------------------------------------------------
+    # COUNTS / VALIDATION
+    # ------------------------------------------------------------------
+
+    def total(self) -> int:
+        """Return the number of metadata records."""
+
+        return len(self.metadata)
+
+    def exists(self, vector_id: int) -> bool:
+        """Return True if a valid metadata record exists for vector_id."""
+
+        if vector_id < 0 or vector_id >= len(self.metadata):
+            return False
+
+        return self.metadata[vector_id].get("vector_id") == vector_id
+
+    def validate_alignment(self) -> bool:
         """
-        Check whether metadata.json exists.
+        Verify that metadata vector IDs are sequential and positional.
+
+        Expected:
+
+            metadata[0]["vector_id"] == 0
+            metadata[1]["vector_id"] == 1
+            metadata[2]["vector_id"] == 2
+            ...
+
+        Returns True when the complete metadata list is aligned.
+        Raises ValueError when an inconsistency is found.
         """
 
-        return (
-            self.default_metadata_path.exists()
-        )
+        for expected_vector_id, record in enumerate(self.metadata):
+            actual_vector_id = record.get("vector_id")
 
-    # ======================================================
-    # Clear Metadata
-    # ======================================================
+            if actual_vector_id != expected_vector_id:
+                raise ValueError(
+                    f"Metadata alignment error at position "
+                    f"{expected_vector_id}: expected vector_id "
+                    f"{expected_vector_id}, found {actual_vector_id}."
+                )
 
-    def clear(
-        self
-    ):
+        return True
+
+    # ------------------------------------------------------------------
+    # CLEAR
+    # ------------------------------------------------------------------
+
+    def clear(self) -> None:
         """
-        Clear metadata from memory.
+        Clear the in-memory metadata.
 
-        IMPORTANT:
-        This does not automatically delete the
-        metadata.json file.
+        This does NOT delete the metadata file until save() is called.
         """
 
         self.metadata = []
 
-        print(
-            "Metadata store cleared in memory."
-        )
+    # ------------------------------------------------------------------
+    # SAVE / LOAD
+    # ------------------------------------------------------------------
 
-    # ======================================================
-    # Save Metadata
-    # ======================================================
-
-    def save(
-        self,
-        file_path=None
-    ):
+    def save(self) -> None:
         """
-        Save all metadata records to JSON.
+        Persist metadata to disk.
 
-        Existing records are preserved because the
-        metadata list itself is cumulative.
+        Alignment is validated before writing.
         """
 
-        if file_path is None:
+        self.validate_alignment()
 
-            file_path = (
-                self.default_metadata_path
-            )
+        self.path.parent.mkdir(parents=True, exist_ok=True)
 
-        else:
-
-            file_path = Path(
-                file_path
-            )
-
-        file_path.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
-
-        with open(
-            file_path,
-            "w",
-            encoding="utf-8"
-        ) as file:
-
+        with self.path.open("w", encoding="utf-8") as file:
             json.dump(
                 self.metadata,
                 file,
-                indent=4,
-                ensure_ascii=False
+                indent=2,
+                ensure_ascii=False,
             )
 
-        print(
-            "\nMetadata saved successfully."
-        )
-
-        print(
-            f"Location : "
-            f"{file_path.resolve()}"
-        )
-
-        print(
-            f"Records  : "
-            f"{self.total()}\n"
-        )
-
-    # ======================================================
-    # Load Metadata
-    # ======================================================
-
-    def load(
-        self,
-        file_path=None
-    ):
+    def load(self) -> None:
         """
-        Explicitly load metadata from disk.
-
-        Unlike the constructor, this method can be
-        used to load a different metadata file.
+        Load metadata from disk and validate its structure and alignment.
         """
 
-        if file_path is None:
-
-            file_path = (
-                self.default_metadata_path
-            )
-
-        else:
-
-            file_path = Path(
-                file_path
-            )
-
-        if not file_path.exists():
-
+        if not self.path.exists():
             self.metadata = []
-
-            print(
-                "\nMetadata file not found."
-            )
-
-            print(
-                f"Expected : "
-                f"{file_path.resolve()}\n"
-            )
-
             return
 
-        try:
+        with self.path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
 
-            with open(
-                file_path,
-                "r",
-                encoding="utf-8"
-            ) as file:
+        if not isinstance(data, list):
+            raise ValueError(
+                f"Invalid metadata file: expected a JSON list, "
+                f"found {type(data).__name__}."
+            )
 
-                loaded_metadata = json.load(
-                    file
-                )
+        validated_metadata: List[Dict[str, Any]] = []
 
-            if not isinstance(
-                loaded_metadata,
-                list
-            ):
-
+        for index, record in enumerate(data):
+            if not isinstance(record, dict):
                 raise ValueError(
-                    "Metadata file must contain "
-                    "a JSON list."
+                    f"Invalid metadata record at position {index}: "
+                    f"expected an object."
                 )
 
-            self.metadata = (
-                loaded_metadata
-            )
+            if "vector_id" not in record:
+                raise ValueError(
+                    f"Invalid metadata record at position {index}: "
+                    f"missing vector_id."
+                )
 
-            print(
-                "\nMetadata loaded successfully."
-            )
+            if record["vector_id"] != index:
+                raise ValueError(
+                    f"Metadata alignment error at position {index}: "
+                    f"expected vector_id {index}, "
+                    f"found {record['vector_id']}."
+                )
 
-            print(
-                f"Location : "
-                f"{file_path.resolve()}"
-            )
+            validated_metadata.append(record)
 
-            print(
-                f"Records  : "
-                f"{self.total()}\n"
-            )
+        self.metadata = validated_metadata
 
-        except json.JSONDecodeError as error:
-
-            raise RuntimeError(
-                "Metadata file contains invalid JSON."
-            ) from error
-
-        except Exception as error:
-
-            raise RuntimeError(
-                "Failed to load metadata: "
-                f"{error}"
-            ) from error
+        self.validate_alignment()

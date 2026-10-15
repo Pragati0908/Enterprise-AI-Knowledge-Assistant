@@ -74,7 +74,7 @@ def test_similarity_search():
 
         chunk_size=800,
 
-        overlap=150
+        overlap=0
 
     )
 

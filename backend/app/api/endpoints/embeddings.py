@@ -60,6 +60,8 @@ from app.services.document_processing_service import (
     process_document_file,
 )
 
+from app.services.retriever import Retriever
+
 
 # ==========================================================
 # Router
@@ -418,10 +420,15 @@ def create_embeddings(
             )
         )
 
-    except Exception:
+    except Exception as error:
 
-        existing_records = []
-
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "Failed to check whether the document "
+                f"has already been indexed: {error}"
+            ),
+        )
 
     if existing_records:
 
@@ -438,7 +445,6 @@ def create_embeddings(
                 ),
             },
         )
-
 
     # ======================================================
     # Validate Current Database Alignment
@@ -521,7 +527,7 @@ def create_embeddings(
         )
 
 
-    # ======================================================
+        # ======================================================
     # Validate Processing Result
     # ======================================================
 
@@ -548,6 +554,19 @@ def create_embeddings(
         []
     )
 
+    print("\n--- CHUNK BOUNDARY DIAGNOSTIC ---")
+
+    for chunk in chunks:
+
+        if isinstance(chunk, dict):
+
+            print(
+                f"Chunk {chunk.get('chunk_id')}: "
+                f"{repr(str(chunk.get('text', ''))[:180])}"
+            )
+
+    print("--- END CHUNK BOUNDARY DIAGNOSTIC ---\n")
+
     if not chunks:
 
         raise HTTPException(
@@ -567,6 +586,10 @@ def create_embeddings(
 
     for chunk in chunks:
 
+        # --------------------------------------------------
+        # Extract Text from Dictionary-Based Chunks
+        # --------------------------------------------------
+
         if isinstance(
             chunk,
             dict
@@ -577,16 +600,28 @@ def create_embeddings(
                 ""
             )
 
+        # --------------------------------------------------
+        # Handle String-Based Chunks
+        # --------------------------------------------------
+
         else:
 
             chunk_text = str(
                 chunk
             )
 
+        # --------------------------------------------------
+        # Clean and Validate Chunk Text
+        # --------------------------------------------------
+
         chunk_text = (
             chunk_text
             .strip()
         )
+
+        # --------------------------------------------------
+        # Append Non-Empty Chunk Text
+        # --------------------------------------------------
 
         if chunk_text:
 
@@ -772,7 +807,7 @@ def create_embeddings(
         )
 
 
-    # ======================================================
+        # ======================================================
     # Verify FAISS Addition
     # ======================================================
 
@@ -810,88 +845,82 @@ def create_embeddings(
 
     metadata_records = []
 
-    for index, chunk in enumerate(
-        chunks
-    ):
+    for chunk in chunks:
 
-        if isinstance(
-            chunk,
-            dict
-        ):
+        # --------------------------------------------------
+        # Handle Dictionary-Based Chunks
+        # --------------------------------------------------
 
-            text = chunk.get(
-                "text",
-                ""
-            )
-
-            text = (
-                text
-                .strip()
-            )
-
-            if not text:
-
-                continue
-
-            metadata_record = {
-                "vector_id": (
-                    starting_vector_id
-                    + len(
-                        metadata_records
-                    )
-                ),
-                "chunk_id": chunk.get(
-                    "chunk_id",
-                    (
-                        starting_vector_id
-                        + len(
-                            metadata_records
-                        )
-                    ),
-                ),
-                "document": chunk.get(
-                    "document",
-                    filename,
-                ),
-                "source": chunk.get(
-                    "source",
-                    filename,
-                ),
-                "page": chunk.get(
-                    "page",
-                    1,
-                ),
-                "text": text,
-            }
-
-        else:
+        if isinstance(chunk, dict):
 
             text = str(
-                chunk
+                chunk.get("text") or ""
             ).strip()
 
             if not text:
-
                 continue
+
+            record_index = len(metadata_records)
 
             metadata_record = {
                 "vector_id": (
                     starting_vector_id
-                    + len(
-                        metadata_records
-                    )
+                    + record_index
                 ),
-                "chunk_id": (
+                "chunk_id": chunk.get(
+                    "chunk_id",
+                    record_index + 1,
+                ),
+                "document": (
+                    chunk.get("document")
+                    or filename
+                ),
+                "source": (
+                    chunk.get("source")
+                    or filename
+                ),
+                "page": chunk.get("page", 1),
+                "text": text,
+                "start_index": chunk.get(
+                    "start_index"
+                ),
+                "end_index": chunk.get(
+                    "end_index"
+                ),
+                "chunk_length": len(text),
+            }
+
+        # --------------------------------------------------
+        # Handle String-Based Chunks
+        # --------------------------------------------------
+
+        else:
+
+            text = str(chunk).strip()
+
+            if not text:
+                continue
+
+            record_index = len(metadata_records)
+
+            metadata_record = {
+                "vector_id": (
                     starting_vector_id
-                    + len(
-                        metadata_records
-                    )
+                    + record_index
                 ),
+                "chunk_id": record_index + 1,
                 "document": filename,
                 "source": filename,
                 "page": 1,
                 "text": text,
+                "start_index": None,
+                "end_index": None,
+                "chunk_length": len(text),
             }
+
+        # --------------------------------------------------
+        # Append Metadata Record
+        # --------------------------------------------------
 
         metadata_records.append(
             metadata_record
@@ -1106,15 +1135,13 @@ def create_embeddings(
 # SEARCH EMBEDDINGS
 # ==========================================================
 
-@router.post(
-    "/search"
-)
+@router.post("/search")
 def search_embeddings(
     query: str,
     top_k: int = 5,
 ):
     """
-    Search the FAISS vector database.
+    Search FAISS and return only relevant chunks with metadata.
     """
 
     # ======================================================
@@ -1122,61 +1149,46 @@ def search_embeddings(
     # ======================================================
 
     if not query or not query.strip():
-
         raise HTTPException(
             status_code=400,
             detail="Query is required.",
         )
 
+    query = query.strip()
 
     # ======================================================
     # Validate Top K
     # ======================================================
 
     if top_k <= 0:
-
         raise HTTPException(
             status_code=400,
-            detail=(
-                "top_k must be greater than zero."
-            ),
+            detail="top_k must be greater than zero.",
         )
 
-
     # ======================================================
-    # Validate Alignment
+    # Validate FAISS and Metadata Alignment
     # ======================================================
 
-    vector_count, metadata_count = (
-        get_database_counts()
-    )
+    vector_count, metadata_count = get_database_counts()
 
-    if (
-        vector_count
-        != metadata_count
-    ):
-
+    if vector_count != metadata_count:
         raise HTTPException(
             status_code=409,
             detail={
                 "message": (
-                    "FAISS vector count and "
-                    "metadata count do not match."
+                    "FAISS vector count and metadata count do not match."
                 ),
-                "faiss_vectors":
-                    vector_count,
-                "metadata_records":
-                    metadata_count,
+                "faiss_vectors": vector_count,
+                "metadata_records": metadata_count,
             },
         )
 
-
     # ======================================================
-    # Validate Empty Database
+    # Handle Empty Database
     # ======================================================
 
     if vector_count == 0:
-
         return {
             "success": True,
             "query": query,
@@ -1185,109 +1197,78 @@ def search_embeddings(
             "total_results": 0,
         }
 
-
     # ======================================================
-    # Generate Query Embedding
-    # ======================================================
-
-    try:
-
-        query_embedding = (
-            EmbeddingService
-            .generate_embedding(
-                query
-            )
-        )
-
-    except Exception as error:
-
-        raise HTTPException(
-            status_code=500,
-            detail=(
-                "Query embedding generation failed: "
-                f"{error}"
-            ),
-        )
-
-
-    # ======================================================
-    # Search FAISS
+    # Retrieve Relevant Chunks
     # ======================================================
 
     try:
+        retriever = Retriever(
+            vector_store=vector_store,
+            metadata_store=metadata_store,
+        )
 
-        results = (
-            vector_store.search(
-                query_embedding,
-                top_k
-            )
+        search_results = retriever.retrieve(
+            query=query,
+            top_k=top_k,
         )
 
     except Exception as error:
-
         raise HTTPException(
             status_code=500,
-            detail=(
-                "FAISS search failed: "
-                f"{error}"
-            ),
-        )
-
+            detail=f"Similarity search failed: {error}",
+        ) from error
 
     # ======================================================
-    # Map Results to Metadata
+    # Normalize Result Metadata
     # ======================================================
 
-    search_results = []
+    formatted_results = []
 
-    for result in results:
+    for item in search_results:
 
-        vector_id = result.get(
-            "vector_id"
-        )
+        text = str(item.get("text") or "").strip()
 
-        distance = result.get(
-            "distance"
-        )
-
-
-        metadata = (
-            metadata_store.get(
-                vector_id
-            )
-        )
-
-        if metadata is None:
-
+        # Ignore empty chunks.
+        if not text:
             continue
 
+        chunk_length = item.get("chunk_length")
 
-        search_results.append(
+        if chunk_length is None:
+            chunk_length = len(text)
+
+        document = (
+            item.get("document")
+            or item.get("source")
+            or "Unknown document"
+        )
+
+        formatted_results.append(
             {
-                "vector_id": vector_id,
-                "chunk_id": metadata.get(
-                    "chunk_id"
-                ),
-                "document": metadata.get(
-                    "document"
-                ),
-                "source": metadata.get(
-                    "source",
-                    metadata.get(
-                        "document"
-                    )
-                ),
-                "page": metadata.get(
-                    "page",
-                    1
-                ),
-                "text": metadata.get(
-                    "text",
-                    ""
-                ),
-                "distance": distance,
+                "vector_id": item.get("vector_id"),
+                "chunk_id": item.get("chunk_id"),
+                "document": document,
+                "source": item.get("source") or document,
+                "page": item.get("page", 1),
+                "text": text,
+                "distance": item.get("distance"),
+                "start_index": item.get("start_index"),
+                "end_index": item.get("end_index"),
+                "chunk_length": chunk_length,
             }
         )
+
+    # ======================================================
+    # Return Search Response
+    # ======================================================
+
+    return {
+        "success": True,
+        "query": query,
+        "top_k": top_k,
+        "results": formatted_results,
+        "total_results": len(formatted_results),
+    }
 
 
     # ======================================================

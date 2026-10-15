@@ -1,22 +1,49 @@
+import os
 import requests
 
 
 class LLMService:
     """
     Handles communication with the local Ollama LLM.
+
+    When running inside Docker, Ollama is accessed through
+    host.docker.internal because localhost refers to the
+    backend container itself.
     """
 
-    BASE_URL = "http://localhost:11434/api/generate"
+    # -------------------------------------------------------
+    # Configuration
+    # -------------------------------------------------------
 
-    MODEL = "llama3.2"
+    BASE_URL = os.getenv(
+        "OLLAMA_BASE_URL",
+        "http://host.docker.internal:11434/api/generate"
+    )
+
+    HEALTH_URL = os.getenv(
+        "OLLAMA_HEALTH_URL",
+        "http://host.docker.internal:11434"
+    )
+
+    MODEL = os.getenv(
+        "OLLAMA_MODEL",
+        "llama3.2"
+    )
 
     TIMEOUT = 120
+
+    # -------------------------------------------------------
+    # Generate Response
+    # -------------------------------------------------------
 
     @classmethod
     def generate(cls, prompt: str) -> str:
         """
         Send a prompt to Ollama and return the generated response.
         """
+
+        if not prompt or not prompt.strip():
+            raise ValueError("Prompt cannot be empty.")
 
         payload = {
             "model": cls.MODEL,
@@ -36,16 +63,19 @@ class LLMService:
 
             data = response.json()
 
-            return data.get(
-                "response",
-                ""
-            ).strip()
+            result = data.get("response", "")
+
+            if result is None:
+                result = ""
+
+            return str(result).strip()
 
         except requests.exceptions.ConnectionError:
 
             raise RuntimeError(
                 "Cannot connect to Ollama. "
-                "Make sure Ollama is installed and running."
+                "Make sure Ollama is installed and running on the host "
+                "and that the Ollama service is accessible from Docker."
             )
 
         except requests.exceptions.Timeout:
@@ -66,6 +96,12 @@ class LLMService:
                 f"LLM request failed: {e}"
             )
 
+        except ValueError:
+
+            raise RuntimeError(
+                "Ollama returned an invalid JSON response."
+            )
+
     # -------------------------------------------------------
     # Backward Compatibility
     # -------------------------------------------------------
@@ -74,8 +110,10 @@ class LLMService:
     def generate_response(cls, prompt: str) -> str:
         """
         Backward-compatible wrapper.
+
         Existing code can continue calling generate_response().
         """
+
         return cls.generate(prompt)
 
     # -------------------------------------------------------
@@ -90,13 +128,13 @@ class LLMService:
 
         try:
 
-            requests.get(
-                "http://localhost:11434",
+            response = requests.get(
+                cls.HEALTH_URL,
                 timeout=3
             )
 
-            return True
+            return response.status_code < 500
 
-        except Exception:
+        except requests.exceptions.RequestException:
 
             return False

@@ -1,9 +1,9 @@
 """
-===============================================================
+
 Enterprise AI Knowledge Assistant
 
 Authentication Component
-===============================================================
+
 """
 
 import streamlit as st
@@ -14,34 +14,35 @@ from api_client import (
     get_current_user
 )
 
-
 # ==============================================================
+
 # Initialize Authentication State
+
 # ==============================================================
 
 def initialize_auth_state():
 
-    # ----------------------------------------------------------
-    # Authentication Status
-    # ----------------------------------------------------------
+
+# ----------------------------------------------------------
+# Authentication Status
+# ----------------------------------------------------------
 
     if "authenticated" not in st.session_state:
 
+
         st.session_state.authenticated = False
 
-
-    # ----------------------------------------------------------
-    # JWT Access Token
-    # ----------------------------------------------------------
+# ----------------------------------------------------------
+# JWT Access Token
+# ----------------------------------------------------------
 
     if "access_token" not in st.session_state:
 
         st.session_state.access_token = None
 
-
-    # ----------------------------------------------------------
-    # Current User Information
-    # ----------------------------------------------------------
+# ----------------------------------------------------------
+# Current User Information
+# ----------------------------------------------------------
 
     if "current_user" not in st.session_state:
 
@@ -49,17 +50,15 @@ def initialize_auth_state():
 
 
 # ==============================================================
+
 # Login Page
+
 # ==============================================================
 
 def render_login():
-
-    # ----------------------------------------------------------
     # Initialize Authentication State
-    # ----------------------------------------------------------
 
     initialize_auth_state()
-
 
     # ----------------------------------------------------------
     # Page Title
@@ -69,69 +68,64 @@ def render_login():
         "🔐 Login"
     )
 
-
     # ----------------------------------------------------------
-    # Username Input
-    # ----------------------------------------------------------
-
-    username = st.text_input(
-
-        "Username",
-
-        key="login_username"
-
-    )
-
-
-    # ----------------------------------------------------------
-    # Password Input
+    # Login Form
     # ----------------------------------------------------------
 
-    password = st.text_input(
-
-        "Password",
-
-        type="password",
-
-        key="login_password"
-
-    )
-
-
-    # ----------------------------------------------------------
-    # Login Button
-    # ----------------------------------------------------------
-
-    if st.button(
-
-        "Login",
-
-        use_container_width=True
-
+    with st.form(
+        "login_form",
+        clear_on_submit=False
     ):
+
+        # ------------------------------------------------------
+        # Username Input
+        # ------------------------------------------------------
+
+        username = st.text_input(
+            "Username",
+            key="login_username"
+        )
+
+        # ------------------------------------------------------
+        # Password Input
+        # ------------------------------------------------------
+
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="login_password"
+        )
+
+        # ------------------------------------------------------
+        # Login Button
+        # ------------------------------------------------------
+
+        login_clicked = st.form_submit_button(
+            "Login",
+            use_container_width=True
+        )
+
+    # ----------------------------------------------------------
+    # Process Login
+    # ----------------------------------------------------------
+
+    if login_clicked:
 
         # ------------------------------------------------------
         # Validate Input
         # ------------------------------------------------------
 
         if (
-
             username.strip() == ""
-
             or
-
             password.strip() == ""
-
         ):
 
             st.warning(
-
                 "Please enter username and password."
-
             )
 
             return
-
 
         try:
 
@@ -140,55 +134,39 @@ def render_login():
             # ==================================================
 
             result = login_user(
-
                 username,
-
                 password
-
             )
-
 
             # ==================================================
             # Store JWT Token
             # ==================================================
 
             access_token = (
-
                 result[
                     "access_token"
                 ]
-
             )
-
 
             st.session_state.access_token = (
-
                 access_token
-
             )
-
 
             # ==================================================
             # Get Current User Information
             # ==================================================
 
             current_user = get_current_user(
-
                 access_token
-
             )
-
 
             # ==================================================
             # Store Current User
             # ==================================================
 
             st.session_state.current_user = (
-
                 current_user
-
             )
-
 
             # ==================================================
             # Mark User as Authenticated
@@ -196,25 +174,20 @@ def render_login():
 
             st.session_state.authenticated = True
 
-
             # ==================================================
             # Success Message
             # ==================================================
 
             st.success(
-
                 f"Login successful. Welcome "
                 f"{current_user['username']}!"
-
             )
-
 
             # ==================================================
             # Reload Application
             # ==================================================
 
             st.rerun()
-
 
         except Exception as error:
 
@@ -228,13 +201,9 @@ def render_login():
 
             st.session_state.current_user = None
 
-
             st.error(
-
                 f"Login failed: {error}"
-
             )
-
 
 # ==============================================================
 # Registration Page
@@ -250,86 +219,75 @@ def render_registration():
         "📝 Create Account"
     )
 
-
     # ----------------------------------------------------------
-    # Username Input
-    # ----------------------------------------------------------
-
-    username = st.text_input(
-
-        "Username",
-
-        key="register_username"
-
-    )
-
-
-    # ----------------------------------------------------------
-    # Email Input
+    # Registration Form
     # ----------------------------------------------------------
 
-    email = st.text_input(
-
-        "Email",
-
-        key="register_email"
-
-    )
-
-
-    # ----------------------------------------------------------
-    # Password Input
-    # ----------------------------------------------------------
-
-    password = st.text_input(
-
-        "Password",
-
-        type="password",
-
-        key="register_password"
-
-    )
-
-
-    # ----------------------------------------------------------
-    # Create Account Button
-    # ----------------------------------------------------------
-
-    if st.button(
-
-        "Create Account",
-
-        use_container_width=True
-
+    with st.form(
+        "registration_form",
+        clear_on_submit=False
     ):
+
+        # ------------------------------------------------------
+        # Username Input
+        # ------------------------------------------------------
+
+        username = st.text_input(
+            "Username",
+            key="register_username"
+        )
+
+        # ------------------------------------------------------
+        # Email Input
+        # ------------------------------------------------------
+
+        email = st.text_input(
+            "Email",
+            key="register_email"
+        )
+
+        # ------------------------------------------------------
+        # Password Input
+        # ------------------------------------------------------
+
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="register_password"
+        )
+
+        # ------------------------------------------------------
+        # Create Account Button
+        # ------------------------------------------------------
+
+        register_clicked = st.form_submit_button(
+            "Create Account",
+            use_container_width=True
+        )
+
+    # ----------------------------------------------------------
+    # Process Registration
+    # ----------------------------------------------------------
+
+    if register_clicked:
 
         # ------------------------------------------------------
         # Validate Input
         # ------------------------------------------------------
 
         if (
-
             username.strip() == ""
-
             or
-
             email.strip() == ""
-
             or
-
             password.strip() == ""
-
         ):
 
             st.warning(
-
                 "Please complete all fields."
-
             )
 
             return
-
 
         try:
 
@@ -338,41 +296,28 @@ def render_registration():
             # ==================================================
 
             result = register_user(
-
                 username,
-
                 email,
-
                 password
-
             )
-
 
             # ==================================================
             # Success Message
             # ==================================================
 
             st.success(
-
                 f"Account created for "
                 f"{result['username']}."
-
             )
-
 
             st.info(
-
                 "You can now log in."
-
             )
-
 
         except Exception as error:
 
             st.error(
-
                 f"Registration failed: {error}"
-
             )
 
 
@@ -388,23 +333,16 @@ def render_authentication():
 
     initialize_auth_state()
 
-
     # ----------------------------------------------------------
     # Create Tabs
     # ----------------------------------------------------------
 
     login_tab, register_tab = st.tabs(
-
         [
-
             "🔐 Login",
-
             "📝 Register"
-
         ]
-
     )
-
 
     # ----------------------------------------------------------
     # Login Tab
@@ -413,7 +351,6 @@ def render_authentication():
     with login_tab:
 
         render_login()
-
 
     # ----------------------------------------------------------
     # Registration Tab
@@ -436,13 +373,11 @@ def logout():
 
     st.session_state.authenticated = False
 
-
     # ----------------------------------------------------------
     # Clear JWT Token
     # ----------------------------------------------------------
 
     st.session_state.access_token = None
-
 
     # ----------------------------------------------------------
     # Clear Current User
@@ -450,9 +385,9 @@ def logout():
 
     st.session_state.current_user = None
 
-
     # ----------------------------------------------------------
     # Reload Application
     # ----------------------------------------------------------
 
     st.rerun()
+

@@ -59,7 +59,7 @@ chunks = TextChunker.chunk_text(
 
     chunk_size=800,
 
-    overlap=150
+    overlap=0
 
 )
 

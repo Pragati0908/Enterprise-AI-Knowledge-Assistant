@@ -260,13 +260,19 @@ def process_document_file(
 
     # ------------------------------------------------------
     # Generate text chunks
+    #
+    # Chunking rules:
+    # - Maximum preferred size: 500 characters
+    # - Zero overlap
+    # - Complete sentences only
+    # - No sentence is split between chunks
     # ------------------------------------------------------
 
     chunks = TextChunker.chunk_text(
         text=cleaned_text,
         source=filename,
         chunk_size=500,
-        overlap=100,
+        overlap=0,
     )
 
     # ------------------------------------------------------

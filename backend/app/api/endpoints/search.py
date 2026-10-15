@@ -12,10 +12,11 @@ Responsibilities
 ----------------
 1. Authenticate user using JWT
 2. Receive search query
-3. Call SearchService
-4. Generate citations
-5. Record search analytics
-6. Return search results
+3. Create a fresh Retriever for the current search request
+4. Call SearchService
+5. Generate citations
+6. Record search analytics
+7. Return search results
 ===============================================================
 """
 
@@ -75,17 +76,27 @@ router = APIRouter(
 
 
 # ==========================================================
-# Initialize Services
+# Search Service Factory
+# ==========================================================
+#
+# IMPORTANT:
+# A Retriever loads the FAISS index and metadata into memory.
+#
+# Creating the Retriever at module level would keep an old
+# in-memory FAISS index after new embeddings are created.
+#
+# Therefore, a fresh Retriever is created for each search
+# request so that the latest FAISS index and metadata are
+# loaded from disk.
 # ==========================================================
 
-retriever = Retriever()
+def get_search_service():
 
+    return SearchService(
 
-search_service = SearchService(
+        retriever=Retriever()
 
-    retriever=retriever
-
-)
+    )
 
 
 # ==========================================================
@@ -118,6 +129,21 @@ def search_documents(
     )
 
 ):
+
+    # ======================================================
+    # Create Fresh Search Service
+    # ======================================================
+    #
+    # This reloads:
+    #
+    #   FAISS index
+    #   metadata.json
+    #
+    # from the current files on disk.
+    # ======================================================
+
+    search_service = get_search_service()
+
 
     # ======================================================
     # Perform Search
