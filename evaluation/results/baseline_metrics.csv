@@ -1,0 +1,13 @@
+﻿metric_name,baseline_value,measurement_status,remarks
+retrieval_relevance,,pending,To be measured using existing RAG
+retrieval_accuracy,,pending,To be measured using expected source documents
+context_relevance,,pending,Requires evaluation
+answer_correctness,,pending,Requires evaluation
+citation_accuracy,,pending,Requires evaluation
+faithfulness,,pending,Requires evaluation
+hallucination_rate,,pending,Requires evaluation
+extraction_accuracy,,pending,Existing extraction to be evaluated
+comparison_accuracy,,not_available,New functionality
+risk_detection_accuracy,,not_available,New functionality
+verification_accuracy,,not_available,New functionality
+response_latency,,pending,Requires timed execution

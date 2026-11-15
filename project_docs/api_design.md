@@ -1,5 +1,4 @@
-@'
-# Project 2 - FastAPI Endpoint Design
+﻿# Project 2 - FastAPI Endpoint Design
 
 ## 1. Purpose
 
@@ -356,4 +355,3 @@ Example:
 - Use database migrations for new tables.
 - Keep long-running agent tasks traceable.
 - Preserve source document and passage references.
-'@ | Set-Content -Path ".\project_docs\api_design.md" -Encoding utf8

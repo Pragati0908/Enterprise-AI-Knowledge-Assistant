@@ -1,5 +1,4 @@
-@'
-# Project 2 - Specialised AI Agent Design
+﻿# Project 2 - Specialised AI Agent Design
 
 ## 1. Objective
 
@@ -362,4 +361,3 @@ Human decisions must be recorded separately from AI outputs.
 - Keep agents independently testable.
 - Do not trust LLM outputs without verification.
 - Implement only after inspecting the existing project structure.
-'@ | Set-Content -Path ".\project_docs\agent_design.md" -Encoding utf8

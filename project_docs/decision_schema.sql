@@ -1,5 +1,4 @@
-@'
--- ============================================================
+﻿-- ============================================================
 -- PROJECT 2: ENTERPRISE AI DECISION INTELLIGENCE
 -- PROPOSED DATABASE EXTENSION
 --
@@ -116,4 +115,3 @@ CREATE TABLE IF NOT EXISTS evaluation_results (
     evaluated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-'@ | Set-Content -Path ".\project_docs\decision_schema.sql" -Encoding utf8
