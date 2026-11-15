@@ -1,0 +1,48 @@
+@'
+flowchart TD
+
+    A["Upload Enterprise Documents"] --> B["Document Agent"]
+
+    B --> C["Document Classification and Key Information"]
+
+    C --> D["Retrieval Agent"]
+
+    D --> E["Retrieve Relevant Evidence"]
+
+    E --> F["Analysis Agent"]
+
+    F --> G["Structured Findings and Comparisons"]
+
+    G --> H["Risk Agent"]
+
+    H --> I["Risk Classification and Recommendations"]
+
+    I --> J["Verification Agent"]
+
+    J --> K{"Evidence Supports Finding?"}
+
+    K -->|Yes| L["Report Agent"]
+
+    K -->|No| M["Flag Unsupported or Inconclusive Finding"]
+
+    M --> N["Human Review / Further Investigation"]
+
+    L --> O["Decision Support Report"]
+
+    O --> P["Human Review"]
+
+    P --> Q{"Reviewer Decision"}
+
+    Q -->|Approve| R["Approved Finding"]
+
+    Q -->|Reject| S["Rejected Finding"]
+
+    Q -->|Modify| T["Modified Finding"]
+
+    R --> U["Audit Log"]
+    S --> U
+    T --> U
+
+    U --> V["Power BI Dashboard"]
+
+'@ | Set-Content -Path ".\project_docs\agent_workflow.mmd" -Encoding utf8

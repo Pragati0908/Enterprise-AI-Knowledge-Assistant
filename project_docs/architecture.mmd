@@ -1,0 +1,48 @@
+@'
+flowchart TD
+
+    A["Enterprise User"] --> B["Streamlit Frontend"]
+
+    B --> C["FastAPI Backend"]
+
+    C --> D["Authentication and Permissions"]
+
+    C --> E["Document Intelligence Layer"]
+
+    E --> E1["Document Parsing"]
+    E --> E2["OCR and Metadata"]
+    E --> E3["Chunking"]
+    E --> E4["Hybrid Retrieval and Reranking"]
+
+    E3 --> F["FAISS / Chroma Vector Store"]
+    E4 --> F
+
+    C --> G["SQLite / PostgreSQL"]
+
+    C --> H["AI Analysis and Agentic Layer"]
+
+    H --> H1["Document Agent"]
+    H --> H2["Retrieval Agent"]
+    H --> H3["Analysis Agent"]
+    H --> H4["Risk Agent"]
+    H --> H5["Verification Agent"]
+    H --> H6["Report Agent"]
+
+    H1 --> H2
+    H2 --> H3
+    H3 --> H4
+    H4 --> H5
+    H5 --> H6
+
+    F --> H2
+    G --> H
+
+    H6 --> I["Human Review"]
+    I --> J["Audit Trail"]
+
+    G --> J
+
+    J --> K["Power BI Decision Intelligence Dashboard"]
+    G --> K
+
+'@ | Set-Content -Path ".\project_docs\architecture.mmd" -Encoding utf8
