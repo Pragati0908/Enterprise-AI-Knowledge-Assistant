@@ -31,8 +31,8 @@ from app.schemas.search import (
     SearchRequest
 )
 
-from app.services.retriever import (
-    Retriever
+from app.services.hybrid_retriever import (
+    HybridRetriever
 )
 
 from app.services.search_service import (
@@ -94,7 +94,7 @@ def get_search_service():
 
     return SearchService(
 
-        retriever=Retriever()
+        retriever = HybridRetriever()
 
     )
 

@@ -460,5 +460,49 @@
     "start_index": 2933,
     "end_index": 3069,
     "chunk_length": 136
+  },
+  {
+    "document": "PO-1001.docx",
+    "source": "PO-1001.docx",
+    "page": 1,
+    "chunk_id": 1,
+    "text": "PURCHASE ORDER PO Number PO-1001 Organisation ABC Manufacturing Supplier XYZ Supplies Order Date 01 November 2026 Product Industrial Components Quantity 100 units Unit Price INR 1000 Total Amount INR 100000 Delivery Deadline 20 November 2026",
+    "start_index": 0,
+    "end_index": 241,
+    "chunk_length": 241,
+    "vector_id": 42
+  },
+  {
+    "document": "INV-1001.docx",
+    "source": "INV-1001.docx",
+    "page": 1,
+    "chunk_id": 1,
+    "text": "SUPPLIER INVOICE Invoice Number INV-1001 Purchase Order Reference PO-1001 Supplier XYZ Supplies Invoice Date 05 November 2026 Product Industrial Components Quantity 100 units Unit Price INR 1200 Total Amount INR 120000 Payment Due 05 December 2026",
+    "start_index": 0,
+    "end_index": 247,
+    "chunk_length": 247,
+    "vector_id": 43
+  },
+  {
+    "document": "CP-1001.docx",
+    "source": "CP-1001.docx",
+    "page": 1,
+    "chunk_id": 1,
+    "text": "PROCUREMENT COMPLIANCE POLICY Policy Number CP-1001 Organisation ABC Manufacturing Policy Procurement and Invoice Verification Maximum Approved Unit Price INR 1000 Invoice must reference an approved purchase order. Invoice quantity must match the approved purchase order. Invoice value must match the approved purchase order. Any price or value exception requires prior approval.",
+    "start_index": 0,
+    "end_index": 379,
+    "chunk_length": 379,
+    "vector_id": 44
+  },
+  {
+    "document": "CT-1001.docx",
+    "source": "CT-1001.docx",
+    "page": 1,
+    "chunk_id": 1,
+    "text": "SUPPLY AGREEMENT Contract Number CT-1001 Organisation ABC Manufacturing Supplier XYZ Supplies Product Industrial Components Contracted Unit Price INR 1000 Payment Terms 30 days Contract Start Date 01 November 2026 Renewal Date 31 December 2026",
+    "start_index": 0,
+    "end_index": 243,
+    "chunk_length": 243,
+    "vector_id": 45
   }
 ]

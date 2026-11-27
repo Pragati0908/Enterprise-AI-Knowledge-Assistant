@@ -1,0 +1,357 @@
+{
+    "week": 3,
+    "retrieval_method": "existing_semantic",
+    "evaluation_date": "2026-11-25",
+    "top_k": 5,
+    "relevance_granularity": "document_level_chunk_approximation",
+    "total_questions": 8,
+    "vector_database": {
+        "faiss_vectors": 46,
+        "embedding_dimension": 384
+    },
+    "metrics": {
+        "precision_at_5": 0.675,
+        "recall_at_5": 1.0,
+        "mrr": 1.0
+    },
+    "queries": [
+        {
+            "id": "Q001",
+            "category": "document_retrieval",
+            "question": "What is the purchase order number?",
+            "source_documents": [
+                "PO-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 0.9912184476852417
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 1.0797419548034668
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.0972462892532349
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.1927764415740967
+                }
+            ],
+            "precision_at_5": 0.8,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q002",
+            "category": "information_extraction",
+            "question": "What is the invoice amount?",
+            "source_documents": [
+                "INV-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 0.8930408954620361
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.1586408615112305
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 1.2671525478363037
+                }
+            ],
+            "precision_at_5": 0.6,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q003",
+            "category": "cross_document_analysis",
+            "question": "What is the unit price difference between the invoice and purchase order?",
+            "source_documents": [
+                "INV-1001.docx",
+                "PO-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 0.8945006132125854
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.1471812725067139
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 1.189378261566162
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.2934541702270508
+                }
+            ],
+            "precision_at_5": 0.8,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q004",
+            "category": "risk_detection",
+            "question": "Identify the financial discrepancy between the invoice and purchase order.",
+            "source_documents": [
+                "INV-1001.docx",
+                "PO-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 1.018219232559204
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.215361475944519
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 1.2816455364227295
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.4324378967285156
+                }
+            ],
+            "precision_at_5": 0.8,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q005",
+            "category": "compliance",
+            "question": "Does the invoice comply with the maximum approved unit price?",
+            "source_documents": [
+                "INV-1001.docx",
+                "CP-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 0.9077363014221191
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 1.1212162971496582
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.3474454879760742
+                }
+            ],
+            "precision_at_5": 0.6,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q006",
+            "category": "contract_analysis",
+            "question": "What are the payment terms in the contract?",
+            "source_documents": [
+                "CT-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.0694420337677002
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 1.3596580028533936
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 1.4453108310699463
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.4558390378952026
+                }
+            ],
+            "precision_at_5": 0.8,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q007",
+            "category": "contract_analysis",
+            "question": "When does the contract renew?",
+            "source_documents": [
+                "CT-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 0.9146846532821655
+                }
+            ],
+            "precision_at_5": 0.2,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        },
+        {
+            "id": "Q008",
+            "category": "cross_document_analysis",
+            "question": "Does the invoice quantity match the purchase order quantity?",
+            "source_documents": [
+                "INV-1001.docx",
+                "PO-1001.docx"
+            ],
+            "expected_chunk_ids": [
+                "1"
+            ],
+            "retrieved_chunk_ids": [
+                "1",
+                "1",
+                "1",
+                "1"
+            ],
+            "retrieved_results": [
+                {
+                    "chunk_id": "1",
+                    "document": "INV-1001.docx",
+                    "page": 1,
+                    "distance": 0.8915362358093262
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CP-1001.docx",
+                    "page": 1,
+                    "distance": 1.127211332321167
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "PO-1001.docx",
+                    "page": 1,
+                    "distance": 1.2080633640289307
+                },
+                {
+                    "chunk_id": "1",
+                    "document": "CT-1001.docx",
+                    "page": 1,
+                    "distance": 1.3214285373687744
+                }
+            ],
+            "precision_at_5": 0.8,
+            "recall_at_5": 1.0,
+            "mrr": 1.0
+        }
+    ],
+    "notes": "Measured using existing FAISS semantic retrieval. Relevant passages are approximated using source document membership. These are document-level chunk relevance metrics, not manually verified passage-level relevance metrics."
+}
