@@ -1,0 +1,401 @@
+{
+    "evaluation": "Week 4 Day 3",
+    "generated_at_utc": "2026-12-02T13:39:40.650286+00:00",
+    "dataset": {
+        "questions_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\datasets\\week4_evaluation_questions.jsonl",
+        "judgements_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\datasets\\week4_relevance_judgements.jsonl",
+        "question_count": 10,
+        "reviewed_judgement_count": 10
+    },
+    "configuration": {
+        "top_k": 5,
+        "dense_candidates": 20,
+        "lexical_candidates": 20,
+        "max_fused_candidates": 30,
+        "max_reranked_candidates": 30,
+        "rrf_k": 60,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "method_count": 3,
+    "evaluation_run_count": 30,
+    "methods": {
+        "existing_semantic": {
+            "precision_at_k": 0.26,
+            "recall_at_k": 0.95,
+            "ndcg_at_k": 0.9626596181287347,
+            "graded_context_relevance_at_k": 0.26,
+            "source_accuracy_at_k": 0.5583333333333333,
+            "mrr": 1.0
+        },
+        "hybrid_rrf": {
+            "precision_at_k": 0.28,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 0.9795272167642555,
+            "graded_context_relevance_at_k": 0.2733333333333333,
+            "source_accuracy_at_k": 0.29333333333333333,
+            "mrr": 1.0
+        },
+        "hybrid_rrf_reranked": {
+            "precision_at_k": 0.28,
+            "recall_at_k": 1.0,
+            "ndcg_at_k": 0.9342683396580721,
+            "graded_context_relevance_at_k": 0.2733333333333333,
+            "source_accuracy_at_k": 0.29333333333333333,
+            "mrr": 0.9
+        }
+    },
+    "per_query_metrics": {
+        "existing_semantic": [
+            {
+                "query_id": "W4Q001",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.25
+                }
+            },
+            {
+                "query_id": "W4Q002",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 0.5,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.7871546029909718,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.5
+                }
+            },
+            {
+                "query_id": "W4Q003",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 1.0
+                }
+            },
+            {
+                "query_id": "W4Q004",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.9197207891481876,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.5
+                }
+            },
+            {
+                "query_id": "W4Q005",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.6666666666666666
+                }
+            },
+            {
+                "query_id": "W4Q006",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.5
+                }
+            },
+            {
+                "query_id": "W4Q007",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 1.0
+                }
+            },
+            {
+                "query_id": "W4Q008",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.9197207891481876,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.5
+                }
+            },
+            {
+                "query_id": "W4Q009",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.3333333333333333
+                }
+            },
+            {
+                "query_id": "W4Q010",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.3333333333333333
+                }
+            }
+        ],
+        "hybrid_rrf": [
+            {
+                "query_id": "W4Q001",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q002",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.95583058934618,
+                    "graded_context_relevance_at_k": 0.3333333333333333,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q003",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q004",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.9197207891481876,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q005",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q006",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q007",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.3333333333333333
+                }
+            },
+            {
+                "query_id": "W4Q008",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.9197207891481876,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q009",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q010",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            }
+        ],
+        "hybrid_rrf_reranked": [
+            {
+                "query_id": "W4Q001",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q002",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 0.95583058934618,
+                    "graded_context_relevance_at_k": 0.3333333333333333,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q003",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q004",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 0.5,
+                    "ndcg_at_k": 0.6934264036172708,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q005",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q006",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q007",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.3333333333333333
+                }
+            },
+            {
+                "query_id": "W4Q008",
+                "metrics": {
+                    "precision_at_k": 0.4,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 0.5,
+                    "ndcg_at_k": 0.6934264036172708,
+                    "graded_context_relevance_at_k": 0.4,
+                    "source_accuracy_at_k": 0.4
+                }
+            },
+            {
+                "query_id": "W4Q009",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            },
+            {
+                "query_id": "W4Q010",
+                "metrics": {
+                    "precision_at_k": 0.2,
+                    "recall_at_k": 1.0,
+                    "reciprocal_rank": 1.0,
+                    "ndcg_at_k": 1.0,
+                    "graded_context_relevance_at_k": 0.2,
+                    "source_accuracy_at_k": 0.2
+                }
+            }
+        ]
+    },
+    "reranking": {
+        "status_counts": {
+            "success": 10
+        },
+        "all_queries_successfully_reranked": true
+    },
+    "notes": [
+        "Metrics are calculated against reviewed passage-level judgements.",
+        "Precision@5 and graded context relevance use their implemented denominators.",
+        "Source accuracy measures expected document identity, not passage relevance.",
+        "The existing semantic retriever is evaluated without changing its behaviour.",
+        "Pure hybrid RRF is evaluated before heuristic reranking.",
+        "Cross-encoder reranking receives the same RRF-fused candidates.",
+        "A fallback reranking status does not count as successful cross-encoder execution.",
+        "Aggregate values are macro averages across the evaluated questions."
+    ]
+}

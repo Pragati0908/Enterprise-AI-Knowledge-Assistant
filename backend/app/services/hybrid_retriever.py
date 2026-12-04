@@ -154,22 +154,20 @@ class HybridRetriever:
 
             return candidates
 
-    def retrieve_with_status(
+    
+    def _retrieve_fused_with_status(
         self,
         query,
-        top_k=5,
-        candidate_k=None,
+        top_k=30,
+        candidate_k=20,
     ):
         """
-        Retrieve using dense and lexical methods independently.
+        Retrieve dense and lexical candidates and combine them
+        using Reciprocal Rank Fusion.
 
-        Returns:
-            {
-                "results": [...],
-                "dense_status": "success|empty|fallback",
-                "lexical_status": "success|empty|fallback",
-                "retrieval_status": "success|partial|fallback|empty"
-            }
+        IMPORTANT:
+        This method returns the pure RRF ranking.
+        It does NOT apply the existing heuristic reranking.
         """
 
         if not isinstance(query, str) or not query.strip():
@@ -181,17 +179,10 @@ class HybridRetriever:
             }
 
         if top_k <= 0:
-            raise ValueError(
-                "top_k must be greater than zero."
-            )
+            raise ValueError("top_k must be greater than zero.")
 
-        if candidate_k is None:
-            candidate_k = max(top_k * 4, 20)
-
-        if candidate_k <= 0:
-            raise ValueError(
-                "candidate_k must be greater than zero."
-            )
+        if candidate_k is None or candidate_k <= 0:
+            raise ValueError("candidate_k must be greater than zero.")
 
         dense_results = []
         lexical_results = []
@@ -200,11 +191,10 @@ class HybridRetriever:
         lexical_status = "success"
 
         # --------------------------------------------------
-        # 1. Dense retrieval - independent failure handling
+        # 1. Dense retrieval
         # --------------------------------------------------
 
         try:
-
             dense_results = self.dense_retriever.retrieve(
                 query=query,
                 top_k=candidate_k,
@@ -222,7 +212,6 @@ class HybridRetriever:
                 dense_status = "empty"
 
         except Exception:
-
             dense_status = "fallback"
 
             logger.exception(
@@ -231,11 +220,10 @@ class HybridRetriever:
             )
 
         # --------------------------------------------------
-        # 2. Lexical retrieval - independent failure handling
+        # 2. Lexical retrieval
         # --------------------------------------------------
 
         try:
-
             lexical_results = self.lexical_retriever.retrieve(
                 query=query,
                 top_k=candidate_k,
@@ -253,7 +241,6 @@ class HybridRetriever:
                 lexical_status = "empty"
 
         except Exception:
-
             lexical_status = "fallback"
 
             logger.exception(
@@ -265,7 +252,10 @@ class HybridRetriever:
         # 3. Determine retrieval status
         # --------------------------------------------------
 
-        if dense_status == "fallback" and lexical_status == "fallback":
+        if (
+            dense_status == "fallback"
+            and lexical_status == "fallback"
+        ):
             retrieval_status = "fallback"
 
         elif (
@@ -281,7 +271,6 @@ class HybridRetriever:
             retrieval_status = "success"
 
         if not dense_results and not lexical_results:
-
             return {
                 "results": [],
                 "dense_status": dense_status,
@@ -295,11 +284,11 @@ class HybridRetriever:
 
         fused = {}
 
+        # Dense candidates
         for rank, result in enumerate(
             dense_results,
             start=1,
         ):
-
             if not isinstance(result, dict):
                 logger.warning(
                     "Skipping invalid dense candidate."
@@ -316,7 +305,6 @@ class HybridRetriever:
                 continue
 
             if key not in fused:
-
                 fused[key] = dict(result)
 
                 fused[key]["rrf_score"] = 0.0
@@ -333,11 +321,11 @@ class HybridRetriever:
             if "dense" not in fused[key]["retrieval_methods"]:
                 fused[key]["retrieval_methods"].append("dense")
 
+        # Lexical candidates
         for rank, result in enumerate(
             lexical_results,
             start=1,
         ):
-
             if not isinstance(result, dict):
                 logger.warning(
                     "Skipping invalid lexical candidate."
@@ -354,7 +342,6 @@ class HybridRetriever:
                 continue
 
             if key not in fused:
-
                 fused[key] = dict(result)
 
                 fused[key]["rrf_score"] = 0.0
@@ -375,6 +362,10 @@ class HybridRetriever:
             if "lexical" not in fused[key]["retrieval_methods"]:
                 fused[key]["retrieval_methods"].append("lexical")
 
+        # --------------------------------------------------
+        # 5. Sort by RRF score
+        # --------------------------------------------------
+
         candidates = list(fused.values())
 
         candidates.sort(
@@ -382,27 +373,101 @@ class HybridRetriever:
             reverse=True,
         )
 
-        # --------------------------------------------------
-        # 5. Existing bounded candidate output
-        # --------------------------------------------------
-
+        # Return bounded RRF candidates WITHOUT heuristic reranking.
         candidates = candidates[:top_k]
 
-        # --------------------------------------------------
-        # 6. Existing heuristic reranking
-        # --------------------------------------------------
+        return {
+            "results": candidates,
+            "dense_status": dense_status,
+            "lexical_status": lexical_status,
+            "retrieval_status": retrieval_status,
+        }
 
+    # ======================================================
+    # PUBLIC METHOD 1: PURE RRF RETRIEVAL
+    # ======================================================
+
+    def retrieve_fused_with_status(
+        self,
+        query,
+        top_k=30,
+        candidate_k=20,
+    ):
+        """
+        Return pure RRF candidates and retrieval status.
+
+        No heuristic reranking is applied.
+        """
+
+        return self._retrieve_fused_with_status(
+            query=query,
+            top_k=top_k,
+            candidate_k=candidate_k,
+        )
+
+    def retrieve_fused(
+        self,
+        query,
+        top_k=30,
+        candidate_k=20,
+    ):
+        """
+        Backward-independent list interface for pure RRF.
+        """
+
+        result = self.retrieve_fused_with_status(
+            query=query,
+            top_k=top_k,
+            candidate_k=candidate_k,
+        )
+
+        return result["results"]
+
+    # ======================================================
+    # PUBLIC METHOD 2: EXISTING HYBRID WITH HEURISTIC RERANK
+    # ======================================================
+
+    def retrieve_with_status(
+        self,
+        query,
+        top_k=5,
+        candidate_k=None,
+    ):
+        """
+        Backward-compatible hybrid retrieval.
+
+        Performs:
+        1. Dense retrieval
+        2. Lexical retrieval
+        3. RRF fusion
+        4. Existing heuristic reranking
+
+        Existing callers retain the same result structure.
+        """
+
+        if candidate_k is None:
+            candidate_k = max(top_k * 4, 20)
+
+        result = self._retrieve_fused_with_status(
+            query=query,
+            top_k=top_k,
+            candidate_k=candidate_k,
+        )
+
+        candidates = result["results"]
+
+        if not candidates:
+            return result
+
+        # Retain the existing heuristic reranking behaviour.
         candidates = self.rerank(
             query=query,
             candidates=candidates,
         )
 
-        return {
-            "results": candidates[:top_k],
-            "dense_status": dense_status,
-            "lexical_status": lexical_status,
-            "retrieval_status": retrieval_status,
-        }
+        result["results"] = candidates[:top_k]
+
+        return result
 
     def retrieve(
         self,
@@ -411,10 +476,9 @@ class HybridRetriever:
         candidate_k=None,
     ):
         """
-        Backward-compatible interface.
+        Backward-compatible list interface.
 
-        Existing callers still receive a list.
-        New orchestration code can use retrieve_with_status().
+        Existing application callers still receive a list.
         """
 
         result = self.retrieve_with_status(

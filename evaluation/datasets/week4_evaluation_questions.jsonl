@@ -1,0 +1,10 @@
+{"query_id":"W4Q001","query":"What is the unit price stated in invoice INV-1001?","expected_documents":["INV-1001"],"category":"exact_identifier"}
+{"query_id":"W4Q002","query":"Which purchase order is referenced by invoice INV-1001?","expected_documents":["INV-1001","PO-1001"],"category":"cross_document"}
+{"query_id":"W4Q003","query":"What is the approved maximum unit price under compliance policy CP-1001?","expected_documents":["CP-1001"],"category":"policy_lookup"}
+{"query_id":"W4Q004","query":"Compare the invoice unit price with the purchase order unit price.","expected_documents":["INV-1001","PO-1001"],"category":"numerical_comparison"}
+{"query_id":"W4Q005","query":"What is the total financial difference between invoice INV-1001 and purchase order PO-1001?","expected_documents":["INV-1001","PO-1001"],"category":"financial_analysis"}
+{"query_id":"W4Q006","query":"What are the payment terms in contract CT-1001?","expected_documents":["CT-1001"],"category":"contract_lookup"}
+{"query_id":"W4Q007","query":"When does contract CT-1001 renew?","expected_documents":["CT-1001"],"category":"date_lookup"}
+{"query_id":"W4Q008","query":"Does the invoice quantity match the purchase order quantity?","expected_documents":["INV-1001","PO-1001"],"category":"cross_document"}
+{"query_id":"W4Q009","query":"What approval is required when an invoice price exceeds the approved purchase order price?","expected_documents":["CP-1001"],"category":"compliance"}
+{"query_id":"W4Q010","query":"What delivery deadline is specified in purchase order PO-1001?","expected_documents":["PO-1001"],"category":"date_lookup"}

@@ -1,0 +1,354 @@
+{
+    "week": 4,
+    "objective": "Controlled retrieval parameter optimisation",
+    "baseline_configuration": {
+        "dense_candidates": 20,
+        "lexical_candidates": 20,
+        "maximum_fused_candidates": 30,
+        "maximum_reranked_candidates": 30,
+        "final_passages": 5,
+        "rrf_k": 60
+    },
+    "experiments": [
+        {
+            "experiment_id": "EXP-01",
+            "description": "Baseline configuration",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.931452,
+                "mean_reranking_latency_seconds": 1.833551,
+                "mean_total_pipeline_latency_seconds": 2.765003,
+                "total_queries": 10
+            },
+            "fallback_count": 0,
+            "status": "completed",
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "query_count": 10
+        },
+        {
+            "experiment_id": "EXP-02",
+            "description": "Increase candidate counts",
+            "configuration": {
+                "dense_candidates": 30,
+                "lexical_candidates": 30,
+                "maximum_fused_candidates": 40,
+                "maximum_reranked_candidates": 40,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.023831,
+                "mean_reranking_latency_seconds": 1.065204,
+                "mean_total_pipeline_latency_seconds": 1.089035,
+                "total_queries": 10
+            },
+            "fallback_count": 0,
+            "status": "completed",
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "query_count": 10
+        },
+        {
+            "experiment_id": "EXP-03",
+            "description": "Reduce candidate counts",
+            "configuration": {
+                "dense_candidates": 10,
+                "lexical_candidates": 10,
+                "maximum_fused_candidates": 20,
+                "maximum_reranked_candidates": 20,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.022982,
+                "mean_reranking_latency_seconds": 0.414379,
+                "mean_total_pipeline_latency_seconds": 0.437361,
+                "total_queries": 10
+            },
+            "fallback_count": 0,
+            "status": "completed",
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "query_count": 10
+        },
+        {
+            "experiment_id": "EXP-04",
+            "description": "Increase RRF constant",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 80
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.019796,
+                "mean_reranking_latency_seconds": 0.725188,
+                "mean_total_pipeline_latency_seconds": 0.744984,
+                "total_queries": 10
+            },
+            "fallback_count": 0,
+            "status": "completed",
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "query_count": 10
+        },
+        {
+            "experiment_id": "EXP-05",
+            "description": "Decrease RRF constant",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 40
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.018966,
+                "mean_reranking_latency_seconds": 0.651254,
+                "mean_total_pipeline_latency_seconds": 0.67022,
+                "total_queries": 10
+            },
+            "fallback_count": 0,
+            "status": "completed",
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "query_count": 10
+        }
+    ],
+    "selection_criteria": [
+        "Prioritise nDCG@5 and Recall@5.",
+        "Review Precision@5 and MRR.",
+        "Check source accuracy and graded context relevance.",
+        "Record retrieval latency and reranking latency.",
+        "Record candidate counts and reranking fallback frequency.",
+        "Use all ten evaluation questions.",
+        "Do not select a configuration based on one query alone.",
+        "Keep production configuration unchanged until approval."
+    ],
+    "selected_experiment": null,
+    "recommended_configuration": null,
+    "experiment_summaries": [
+        {
+            "experiment_id": "EXP-01",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.931452,
+                "mean_reranking_latency_seconds": 1.833551,
+                "mean_total_pipeline_latency_seconds": 2.765003,
+                "total_queries": 10
+            },
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "rerank_fallback_count": 0,
+            "query_count": 10,
+            "status": "completed"
+        },
+        {
+            "experiment_id": "EXP-02",
+            "configuration": {
+                "dense_candidates": 30,
+                "lexical_candidates": 30,
+                "maximum_fused_candidates": 40,
+                "maximum_reranked_candidates": 40,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.023831,
+                "mean_reranking_latency_seconds": 1.065204,
+                "mean_total_pipeline_latency_seconds": 1.089035,
+                "total_queries": 10
+            },
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "rerank_fallback_count": 0,
+            "query_count": 10,
+            "status": "completed"
+        },
+        {
+            "experiment_id": "EXP-03",
+            "configuration": {
+                "dense_candidates": 10,
+                "lexical_candidates": 10,
+                "maximum_fused_candidates": 20,
+                "maximum_reranked_candidates": 20,
+                "final_passages": 5,
+                "rrf_k": 60
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.022982,
+                "mean_reranking_latency_seconds": 0.414379,
+                "mean_total_pipeline_latency_seconds": 0.437361,
+                "total_queries": 10
+            },
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "rerank_fallback_count": 0,
+            "query_count": 10,
+            "status": "completed"
+        },
+        {
+            "experiment_id": "EXP-04",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 80
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.019796,
+                "mean_reranking_latency_seconds": 0.725188,
+                "mean_total_pipeline_latency_seconds": 0.744984,
+                "total_queries": 10
+            },
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "rerank_fallback_count": 0,
+            "query_count": 10,
+            "status": "completed"
+        },
+        {
+            "experiment_id": "EXP-05",
+            "configuration": {
+                "dense_candidates": 20,
+                "lexical_candidates": 20,
+                "maximum_fused_candidates": 30,
+                "maximum_reranked_candidates": 30,
+                "final_passages": 5,
+                "rrf_k": 40
+            },
+            "metrics": {
+                "precision_at_5": 0.28,
+                "recall_at_5": 1.0,
+                "ndcg_at_5": 0.934268,
+                "graded_context_relevance_at_5": 0.273333,
+                "source_accuracy_at_5": 0.0,
+                "mrr": 0.9
+            },
+            "latency": {
+                "mean_retrieval_latency_seconds": 0.018966,
+                "mean_reranking_latency_seconds": 0.651254,
+                "mean_total_pipeline_latency_seconds": 0.67022,
+                "total_queries": 10
+            },
+            "rerank_status_counts": {
+                "success": 10
+            },
+            "retrieval_failure_count": 0,
+            "rerank_fallback_count": 0,
+            "query_count": 10,
+            "status": "completed"
+        }
+    ],
+    "total_query_runs": 50
+}
