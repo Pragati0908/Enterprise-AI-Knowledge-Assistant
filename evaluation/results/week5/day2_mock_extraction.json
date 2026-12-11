@@ -1,0 +1,38 @@
+{
+    "document_type": "invoice",
+    "schema_version": "1.0",
+    "source_document": "INV-1001.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "invoice_number": "INV-1001",
+        "invoice_date": "2026-11-05",
+        "due_date": "2026-12-05",
+        "vendor_name": "XYZ Supplies",
+        "buyer_name": "ABC Manufacturing",
+        "purchase_order_number": "PO-1001",
+        "currency": "INR",
+        "subtotal": "120000",
+        "tax_amount": null,
+        "total_amount": "120000",
+        "quantity": "100",
+        "unit_price": "1200",
+        "payment_terms": "Due 5 December 2026"
+    },
+    "field_status": {
+        "invoice_number": "extracted",
+        "invoice_date": "extracted",
+        "due_date": "extracted",
+        "vendor_name": "extracted",
+        "buyer_name": "extracted",
+        "purchase_order_number": "extracted",
+        "currency": "extracted",
+        "subtotal": "extracted",
+        "tax_amount": "missing",
+        "total_amount": "extracted",
+        "quantity": "extracted",
+        "unit_price": "extracted",
+        "payment_terms": "extracted"
+    },
+    "field_evidence": {},
+    "validation_errors": []
+}

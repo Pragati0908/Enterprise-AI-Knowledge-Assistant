@@ -1,0 +1,269 @@
+{
+    "document_type": "invoice",
+    "schema_version": "1.0",
+    "source_document": "INV-1001.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "invoice_number": "INV-1001",
+        "invoice_date": "2026-11-05",
+        "due_date": "2026-12-05",
+        "vendor_name": "Supplier XYZ Supplies",
+        "buyer_name": null,
+        "purchase_order_number": "PO-1001",
+        "currency": "INR",
+        "subtotal": "120000",
+        "tax_amount": null,
+        "total_amount": "120000",
+        "quantity": "100",
+        "unit_price": "1200",
+        "payment_terms": null
+    },
+    "field_status": {
+        "invoice_number": "extracted",
+        "invoice_date": "extracted",
+        "due_date": "extracted",
+        "vendor_name": "extracted",
+        "buyer_name": "missing",
+        "purchase_order_number": "extracted",
+        "currency": "extracted",
+        "subtotal": "extracted",
+        "tax_amount": "missing",
+        "total_amount": "extracted",
+        "quantity": "extracted",
+        "unit_price": "extracted",
+        "payment_terms": "missing"
+    },
+    "field_evidence": {
+        "invoice_number": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Invoice Number INV-1001",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "invoice_date": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Invoice Date 05 November 2026",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "due_date": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Payment Due 05 December 2026",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "vendor_name": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Supplier XYZ Supplies",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "buyer_name": [],
+        "purchase_order_number": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Purchase Order Reference PO-1001",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "currency": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Unit Price INR 1200",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "subtotal": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Total Amount INR 120000",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "tax_amount": [],
+        "total_amount": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Total Amount INR 120000",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "quantity": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Quantity 100 units",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "unit_price": [
+            {
+                "source_document": "INV-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Unit Price INR 1200",
+                "document_id": "DOC-INV-1001",
+                "vector_id": null,
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 247,
+                    "source": "INV-1001.docx"
+                }
+            }
+        ],
+        "payment_terms": []
+    },
+    "validation_errors": [],
+    "extraction_warnings": [],
+    "validation_status": "success",
+    "missing_required_fields": [],
+    "document_id": "DOC-INV-1001",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}

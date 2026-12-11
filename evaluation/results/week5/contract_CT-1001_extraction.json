@@ -1,0 +1,218 @@
+{
+    "document_type": "contract",
+    "schema_version": "1.0",
+    "source_document": "CT-1001.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "contract_number": "CT-1001",
+        "party_a": "Organisation ABC Manufacturing",
+        "party_b": "Supplier XYZ Supplies",
+        "effective_date": "2026-11-01",
+        "expiry_date": "2026-12-31",
+        "renewal_date": "2026-12-31",
+        "contract_value": null,
+        "unit_price": "1000",
+        "payment_terms": "30 days",
+        "termination_clause": null
+    },
+    "field_status": {
+        "contract_number": "extracted",
+        "party_a": "extracted",
+        "party_b": "extracted",
+        "effective_date": "extracted",
+        "expiry_date": "extracted",
+        "renewal_date": "extracted",
+        "contract_value": "missing",
+        "unit_price": "extracted",
+        "payment_terms": "extracted",
+        "termination_clause": "missing"
+    },
+    "field_evidence": {
+        "contract_number": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "party_a": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Organisation ABC Manufacturing",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "party_b": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Supplier XYZ Supplies",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "effective_date": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Contract Start Date 01 November 2026",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "expiry_date": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Renewal Date 31 December 2026",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "renewal_date": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Renewal Date 31 December 2026",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "contract_value": [],
+        "unit_price": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Contracted Unit Price INR 1000",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "payment_terms": [
+            {
+                "source_document": "CT-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Payment Terms 30 days",
+                "document_id": "DOC-CT-1001",
+                "vector_id": null,
+                "evidence_id": "23a7121df7a3680556b32666",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 243,
+                    "source": "CT-1001.docx"
+                }
+            }
+        ],
+        "termination_clause": []
+    },
+    "validation_errors": [],
+    "extraction_warnings": [],
+    "validation_status": "success",
+    "missing_required_fields": [],
+    "document_id": "DOC-CT-1001",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}

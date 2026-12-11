@@ -1,0 +1,218 @@
+{
+    "week": 5,
+    "day": 5,
+    "audit_name": "Structured Extraction End-to-End Quality Audit",
+    "evidence_text_basis": "canonical_cleaned_document_text",
+    "documents_checked": 4,
+    "passed": 4,
+    "review_required": 0,
+    "errors": 0,
+    "evidence_summary": {
+        "total_evidence_records": 36,
+        "valid_evidence_quotes": 36,
+        "invalid_evidence_quotes": 0,
+        "missing_evidence_quotes": 0,
+        "complete_required_traceability_records": 36,
+        "incomplete_required_traceability_records": 0,
+        "records_with_unavailable_optional_identifiers": 36
+    },
+    "overall_status": "passed",
+    "documents": [
+        {
+            "document_type": "invoice",
+            "source_document": "INV-1001.docx",
+            "result_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\results\\week5\\invoice_INV-1001_extraction.json",
+            "extraction_status": "partial",
+            "validation_status": "success",
+            "traceability_status": "attached",
+            "evidence_text_basis": "canonical_cleaned_document_text",
+            "cleaned_document_text_length": 247,
+            "extracted_field_count": 13,
+            "evidence_record_count": 10,
+            "valid_evidence_quote_count": 10,
+            "invalid_evidence_quote_count": 0,
+            "missing_evidence_quote_count": 0,
+            "traceability_complete_record_count": 10,
+            "traceability_incomplete_record_count": 0,
+            "required_traceability_identifiers": [
+                "document_id",
+                "chunk_id",
+                "evidence_id"
+            ],
+            "optional_traceability_identifiers": [
+                "page_number",
+                "vector_id"
+            ],
+            "missing_required_identifier_counts": {
+                "document_id": 0,
+                "chunk_id": 0,
+                "evidence_id": 0
+            },
+            "records_with_unavailable_optional_identifiers": 10,
+            "unavailable_optional_identifier_counts": {
+                "page_number": 10,
+                "vector_id": 10
+            },
+            "invalid_evidence_record_count": 0,
+            "invalid_evidence_collection_count": 0,
+            "fields_without_evidence": [],
+            "fields_without_valid_evidence": [],
+            "validation_errors": [],
+            "evidence_warnings": [],
+            "audit_status": "passed",
+            "review_items": [],
+            "informational_items": [
+                "page_number unavailable in 10 evidence record(s); optional identifier",
+                "vector_id unavailable in 10 evidence record(s); optional identifier",
+                "10 evidence record(s) contain unavailable optional traceability identifiers"
+            ]
+        },
+        {
+            "document_type": "purchase_order",
+            "source_document": "PO-1001.docx",
+            "result_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\results\\week5\\purchase_order_PO-1001_extraction.json",
+            "extraction_status": "partial",
+            "validation_status": "success",
+            "traceability_status": "attached",
+            "evidence_text_basis": "canonical_cleaned_document_text",
+            "cleaned_document_text_length": 241,
+            "extracted_field_count": 11,
+            "evidence_record_count": 10,
+            "valid_evidence_quote_count": 10,
+            "invalid_evidence_quote_count": 0,
+            "missing_evidence_quote_count": 0,
+            "traceability_complete_record_count": 10,
+            "traceability_incomplete_record_count": 0,
+            "required_traceability_identifiers": [
+                "document_id",
+                "chunk_id",
+                "evidence_id"
+            ],
+            "optional_traceability_identifiers": [
+                "page_number",
+                "vector_id"
+            ],
+            "missing_required_identifier_counts": {
+                "document_id": 0,
+                "chunk_id": 0,
+                "evidence_id": 0
+            },
+            "records_with_unavailable_optional_identifiers": 10,
+            "unavailable_optional_identifier_counts": {
+                "page_number": 10,
+                "vector_id": 10
+            },
+            "invalid_evidence_record_count": 0,
+            "invalid_evidence_collection_count": 0,
+            "fields_without_evidence": [],
+            "fields_without_valid_evidence": [],
+            "validation_errors": [],
+            "evidence_warnings": [],
+            "audit_status": "passed",
+            "review_items": [],
+            "informational_items": [
+                "page_number unavailable in 10 evidence record(s); optional identifier",
+                "vector_id unavailable in 10 evidence record(s); optional identifier",
+                "10 evidence record(s) contain unavailable optional traceability identifiers"
+            ]
+        },
+        {
+            "document_type": "contract",
+            "source_document": "CT-1001.docx",
+            "result_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\results\\week5\\contract_CT-1001_extraction.json",
+            "extraction_status": "partial",
+            "validation_status": "success",
+            "traceability_status": "attached",
+            "evidence_text_basis": "canonical_cleaned_document_text",
+            "cleaned_document_text_length": 243,
+            "extracted_field_count": 10,
+            "evidence_record_count": 8,
+            "valid_evidence_quote_count": 8,
+            "invalid_evidence_quote_count": 0,
+            "missing_evidence_quote_count": 0,
+            "traceability_complete_record_count": 8,
+            "traceability_incomplete_record_count": 0,
+            "required_traceability_identifiers": [
+                "document_id",
+                "chunk_id",
+                "evidence_id"
+            ],
+            "optional_traceability_identifiers": [
+                "page_number",
+                "vector_id"
+            ],
+            "missing_required_identifier_counts": {
+                "document_id": 0,
+                "chunk_id": 0,
+                "evidence_id": 0
+            },
+            "records_with_unavailable_optional_identifiers": 8,
+            "unavailable_optional_identifier_counts": {
+                "page_number": 8,
+                "vector_id": 8
+            },
+            "invalid_evidence_record_count": 0,
+            "invalid_evidence_collection_count": 0,
+            "fields_without_evidence": [],
+            "fields_without_valid_evidence": [],
+            "validation_errors": [],
+            "evidence_warnings": [],
+            "audit_status": "passed",
+            "review_items": [],
+            "informational_items": [
+                "page_number unavailable in 8 evidence record(s); optional identifier",
+                "vector_id unavailable in 8 evidence record(s); optional identifier",
+                "8 evidence record(s) contain unavailable optional traceability identifiers"
+            ]
+        },
+        {
+            "document_type": "compliance",
+            "source_document": "CP-1001.docx",
+            "result_file": "C:\\Projects\\Enterprise-AI-Knowledge-Assistant\\evaluation\\results\\week5\\compliance_CP-1001_extraction.json",
+            "extraction_status": "partial",
+            "validation_status": "success",
+            "traceability_status": "attached",
+            "evidence_text_basis": "canonical_cleaned_document_text",
+            "cleaned_document_text_length": 379,
+            "extracted_field_count": 9,
+            "evidence_record_count": 8,
+            "valid_evidence_quote_count": 8,
+            "invalid_evidence_quote_count": 0,
+            "missing_evidence_quote_count": 0,
+            "traceability_complete_record_count": 8,
+            "traceability_incomplete_record_count": 0,
+            "required_traceability_identifiers": [
+                "document_id",
+                "chunk_id",
+                "evidence_id"
+            ],
+            "optional_traceability_identifiers": [
+                "page_number",
+                "vector_id"
+            ],
+            "missing_required_identifier_counts": {
+                "document_id": 0,
+                "chunk_id": 0,
+                "evidence_id": 0
+            },
+            "records_with_unavailable_optional_identifiers": 8,
+            "unavailable_optional_identifier_counts": {
+                "page_number": 8,
+                "vector_id": 8
+            },
+            "invalid_evidence_record_count": 0,
+            "invalid_evidence_collection_count": 0,
+            "fields_without_evidence": [],
+            "fields_without_valid_evidence": [],
+            "validation_errors": [],
+            "evidence_warnings": [],
+            "audit_status": "passed",
+            "review_items": [],
+            "informational_items": [
+                "page_number unavailable in 8 evidence record(s); optional identifier",
+                "vector_id unavailable in 8 evidence record(s); optional identifier",
+                "8 evidence record(s) contain unavailable optional traceability identifiers"
+            ]
+        }
+    ]
+}

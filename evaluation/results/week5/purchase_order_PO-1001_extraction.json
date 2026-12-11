@@ -1,0 +1,263 @@
+{
+    "document_type": "purchase_order",
+    "schema_version": "1.0",
+    "source_document": "PO-1001.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "po_number": "PO-1001",
+        "po_date": "2026-11-01",
+        "buyer_name": "ABC Manufacturing",
+        "supplier_name": "XYZ Supplies",
+        "currency": "INR",
+        "item_description": "Industrial Components",
+        "quantity": "100",
+        "unit_price": "1000",
+        "total_amount": "100000",
+        "delivery_date": "2026-11-20",
+        "payment_terms": null
+    },
+    "field_status": {
+        "po_number": "extracted",
+        "po_date": "extracted",
+        "buyer_name": "extracted",
+        "supplier_name": "extracted",
+        "currency": "extracted",
+        "item_description": "extracted",
+        "quantity": "extracted",
+        "unit_price": "extracted",
+        "total_amount": "extracted",
+        "delivery_date": "extracted",
+        "payment_terms": "missing"
+    },
+    "field_evidence": {
+        "po_number": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "PO Number PO-1001",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "po_date": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Order Date 01 November 2026",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "buyer_name": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Organisation ABC Manufacturing",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "supplier_name": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Supplier XYZ Supplies",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "currency": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "item_description": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Product Industrial Components",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "quantity": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Quantity 100 units",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "unit_price": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "total_amount": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Total Amount INR 100000",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "delivery_date": [
+            {
+                "source_document": "PO-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Delivery Deadline 20 November 2026",
+                "document_id": "DOC-PO-1001",
+                "vector_id": null,
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 241,
+                    "source": "PO-1001.docx"
+                }
+            }
+        ],
+        "payment_terms": []
+    },
+    "validation_errors": [],
+    "extraction_warnings": [],
+    "validation_status": "success",
+    "missing_required_fields": [],
+    "document_id": "DOC-PO-1001",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}

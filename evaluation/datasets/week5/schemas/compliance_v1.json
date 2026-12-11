@@ -1,0 +1,134 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "policy_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Compliance policy identifier",
+      "title": "Policy Number"
+    },
+    "policy_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Name of the policy",
+      "title": "Policy Name"
+    },
+    "organisation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Organisation issuing the policy",
+      "title": "Organisation"
+    },
+    "maximum_unit_price": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Maximum permitted unit price",
+      "title": "Maximum Unit Price"
+    },
+    "requires_approved_purchase_order": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether an approved PO is required",
+      "title": "Requires Approved Purchase Order"
+    },
+    "quantity_must_match": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether invoice and PO quantities must match",
+      "title": "Quantity Must Match"
+    },
+    "value_must_match": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether invoice and PO values must match",
+      "title": "Value Must Match"
+    },
+    "requires_prior_approval_for_exception": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Whether prior approval is required for exceptions",
+      "title": "Requires Prior Approval For Exception"
+    },
+    "policy_description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Policy description or relevant rule text",
+      "title": "Policy Description"
+    }
+  },
+  "title": "ComplianceSchemaV1",
+  "type": "object"
+}

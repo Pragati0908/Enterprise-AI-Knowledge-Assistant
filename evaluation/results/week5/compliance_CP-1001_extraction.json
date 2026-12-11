@@ -1,0 +1,218 @@
+{
+    "document_type": "compliance",
+    "schema_version": "1.0",
+    "source_document": "CP-1001.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "policy_number": "CP-1001",
+        "policy_name": "Procurement and Invoice Verification",
+        "organisation": "ABC Manufacturing",
+        "maximum_unit_price": "1000",
+        "requires_approved_purchase_order": true,
+        "quantity_must_match": true,
+        "value_must_match": true,
+        "requires_prior_approval_for_exception": true,
+        "policy_description": null
+    },
+    "field_status": {
+        "policy_number": "extracted",
+        "policy_name": "extracted",
+        "organisation": "extracted",
+        "maximum_unit_price": "extracted",
+        "requires_approved_purchase_order": "extracted",
+        "quantity_must_match": "extracted",
+        "value_must_match": "extracted",
+        "requires_prior_approval_for_exception": "extracted",
+        "policy_description": "missing"
+    },
+    "field_evidence": {
+        "policy_number": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Policy Number CP-1001",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "policy_name": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Policy Procurement and Invoice Verification",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "organisation": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Organisation ABC Manufacturing",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "maximum_unit_price": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Maximum Approved Unit Price INR 1000",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "requires_approved_purchase_order": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Invoice must reference an approved purchase order.",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "quantity_must_match": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Invoice quantity must match the approved purchase order.",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "value_must_match": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Invoice value must match the approved purchase order.",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "requires_prior_approval_for_exception": [
+            {
+                "source_document": "CP-1001.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Any price or value exception requires prior approval.",
+                "document_id": "DOC-CP-1001",
+                "vector_id": null,
+                "evidence_id": "b6daa4610d27a3a032671f61",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 379,
+                    "source": "CP-1001.docx"
+                }
+            }
+        ],
+        "policy_description": []
+    },
+    "validation_errors": [],
+    "extraction_warnings": [
+        "Text before the JSON object was ignored.",
+        "Text after the JSON object was ignored."
+    ],
+    "validation_status": "success",
+    "missing_required_fields": [],
+    "document_id": "DOC-CP-1001",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}
