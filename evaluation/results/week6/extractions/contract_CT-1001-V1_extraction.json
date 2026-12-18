@@ -1,0 +1,96 @@
+{
+    "document_type": "contract",
+    "schema_version": "1.0",
+    "source_document": "CT-1001-V1.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "contract_number": "CT-1001",
+        "party_a": null,
+        "party_b": null,
+        "effective_date": null,
+        "expiry_date": null,
+        "renewal_date": "2027-01-01",
+        "contract_value": null,
+        "unit_price": null,
+        "payment_terms": null,
+        "termination_clause": null
+    },
+    "field_status": {
+        "contract_number": "extracted",
+        "party_a": "missing",
+        "party_b": "missing",
+        "effective_date": "missing",
+        "expiry_date": "missing",
+        "renewal_date": "extracted",
+        "contract_value": "missing",
+        "unit_price": "missing",
+        "payment_terms": "missing",
+        "termination_clause": "missing"
+    },
+    "field_evidence": {
+        "contract_number": [
+            {
+                "source_document": "CT-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001-V1",
+                "vector_id": null,
+                "evidence_id": "5842cba19e3a7fba33ddccbe",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 190,
+                    "source": "CT-1001-V1.docx"
+                }
+            }
+        ],
+        "party_a": [],
+        "party_b": [],
+        "effective_date": [],
+        "expiry_date": [],
+        "renewal_date": [
+            {
+                "source_document": "CT-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Renewal Date 2027-01-01",
+                "document_id": "DOC-CT-1001-V1",
+                "vector_id": null,
+                "evidence_id": "5842cba19e3a7fba33ddccbe",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 190,
+                    "source": "CT-1001-V1.docx"
+                }
+            }
+        ],
+        "contract_value": [],
+        "unit_price": [],
+        "payment_terms": [],
+        "termination_clause": []
+    },
+    "validation_errors": [],
+    "extraction_warnings": [],
+    "validation_status": "partial",
+    "missing_required_fields": [
+        "party_a",
+        "party_b",
+        "effective_date"
+    ],
+    "document_id": "DOC-CT-1001-V1",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}

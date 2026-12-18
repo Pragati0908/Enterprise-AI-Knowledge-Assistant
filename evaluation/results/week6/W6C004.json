@@ -1,0 +1,439 @@
+{
+  "case_id": "W6C004",
+  "mode": "cross_document",
+  "baseline": "PO-1001",
+  "targets": [
+    "INV-1001"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "unit_price",
+      "target_document": "INV-1001",
+      "expected": {
+        "category": "contradiction",
+        "delta": "200"
+      },
+      "actual": {
+        "field_name": "unit_price",
+        "category": "contradiction",
+        "old_value": "1000",
+        "new_value": "1200",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "200",
+        "percentage_change": "20.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001.docx",
+            "quotation": "Unit Price INR 1000",
+            "document_id": "DOC-PO-1001",
+            "evidence_id": "fb8b8690c10761c6550e2f05",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "INV-1001.docx",
+            "quotation": "Unit Price INR 1200",
+            "document_id": "DOC-INV-1001",
+            "evidence_id": "3ded58e302820ec11336e8de",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [],
+        "explanation": "unit_price: contradiction"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "total_amount",
+      "target_document": "INV-1001",
+      "expected": {
+        "category": "contradiction",
+        "delta": "20000"
+      },
+      "actual": {
+        "field_name": "total_amount",
+        "category": "contradiction",
+        "old_value": "100000",
+        "new_value": "120000",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "20000",
+        "percentage_change": "20.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001.docx",
+            "quotation": "Total Amount INR 100000",
+            "document_id": "DOC-PO-1001",
+            "evidence_id": "fb8b8690c10761c6550e2f05",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "INV-1001.docx",
+            "quotation": "Total Amount INR 120000",
+            "document_id": "DOC-INV-1001",
+            "evidence_id": "3ded58e302820ec11336e8de",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [],
+        "explanation": "total_amount: contradiction"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 11,
+    "verified_evidence_records": 11,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 3,
+    "significant_changes_with_verified_quotes": 3,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "cross_document",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "PO-1001",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "INV-1001",
+          "logical_document_id": "INV-1001",
+          "document_type": "invoice",
+          "source_document": "INV-1001.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "mode": "cross_document",
+        "changes": [
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Unit Price INR 1200",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "purchase_order_number",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": "PO-1001",
+            "old_state": "missing",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Purchase Order Reference PO-1001",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "quantity",
+            "category": "unchanged",
+            "old_value": "100",
+            "new_value": "100",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "0",
+            "percentage_change": "0.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Quantity 100 units",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Quantity 100 units",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "quantity: unchanged"
+          },
+          {
+            "field_name": "supplier_name",
+            "category": "contradiction",
+            "old_value": "XYZ Supplies",
+            "new_value": "Supplier XYZ Supplies",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Supplier XYZ Supplies",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Supplier XYZ Supplies",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [],
+            "explanation": "supplier_name: contradiction"
+          },
+          {
+            "field_name": "total_amount",
+            "category": "contradiction",
+            "old_value": "100000",
+            "new_value": "120000",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "20000",
+            "percentage_change": "20.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Total Amount INR 100000",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Total Amount INR 120000",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [],
+            "explanation": "total_amount: contradiction"
+          },
+          {
+            "field_name": "unit_price",
+            "category": "contradiction",
+            "old_value": "1000",
+            "new_value": "1200",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "200",
+            "percentage_change": "20.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Unit Price INR 1200",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [],
+            "explanation": "unit_price: contradiction"
+          }
+        ],
+        "summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 0,
+          "unchanged": 2,
+          "contradiction": 3,
+          "uncertain": 1
+        },
+        "implications": [
+          {
+            "code": "UNIT_PRICE_DISCREPANCY",
+            "description": "Invoice unit_price is INR 200 higher than the purchase order. Review pricing and applicable terms. This does not establish wrongdoing or approval status.",
+            "amount": "200",
+            "currency": "INR",
+            "related_fields": [
+              "unit_price"
+            ],
+            "review_required": true
+          },
+          {
+            "code": "TOTAL_AMOUNT_DISCREPANCY",
+            "description": "Invoice total_amount is INR 20000 higher than the purchase order. Review pricing and applicable terms. This does not establish wrongdoing or approval status.",
+            "amount": "20000",
+            "currency": "INR",
+            "related_fields": [
+              "total_amount"
+            ],
+            "review_required": true
+          }
+        ]
+      }
+    ]
+  }
+}

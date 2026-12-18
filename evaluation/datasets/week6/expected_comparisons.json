@@ -1,0 +1,84 @@
+[
+  {
+    "case_id": "W6C001",
+    "mode": "version",
+    "baseline": "PO-1001-V1",
+    "target": "PO-1001-V2",
+    "expected_changes": {
+      "unit_price": {
+        "category": "modified",
+        "delta": "100"
+      },
+      "total_amount": {
+        "category": "modified",
+        "delta": "10000"
+      },
+      "quantity": {
+        "category": "unchanged"
+      }
+    }
+  },
+  {
+    "case_id": "W6C002",
+    "mode": "version",
+    "baseline": "PO-1001-V1",
+    "target": "PO-1001-V3",
+    "expected_changes": {
+      "unit_price": {
+        "category": "modified",
+        "delta": "150"
+      },
+      "total_amount": {
+        "category": "modified",
+        "delta": "15000"
+      }
+    }
+  },
+  {
+    "case_id": "W6C003",
+    "mode": "version",
+    "baseline": "CT-1001-V1",
+    "target": "CT-1001-V2",
+    "expected_changes": {
+        "renewal_date": {
+            "category": "modified"
+        },
+        "payment_terms": {
+            "category": "modified"
+        },
+        "audit_clause": {
+            "category": "added"
+        },
+        "maximum_unit_price": {
+            "category": "modified",
+            "delta": "100",
+            "percentage_change": "10.00"
+        },
+        "currency": {
+            "category": "unchanged"
+        },
+        "confidentiality_clause": {
+            "category": "unchanged"
+        },
+        "contract_number": {
+            "category": "unchanged"
+        }
+    }
+},
+  {
+    "case_id": "W6C004",
+    "mode": "cross_document",
+    "baseline": "PO-1001",
+    "target": "INV-1001",
+    "expected_changes": {
+      "unit_price": {
+        "category": "contradiction",
+        "delta": "200"
+      },
+      "total_amount": {
+        "category": "contradiction",
+        "delta": "20000"
+      }
+    }
+  }
+]

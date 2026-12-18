@@ -40,6 +40,7 @@ from app.api.endpoints.embeddings import router as embeddings_router
 from app.api.endpoints.chat import router as chat_router
 from app.api.endpoints.search import router as search_router
 from app.api.endpoints.extraction import router as extraction_router
+from app.api.endpoints.comparison import router as comparison_router
 
 
 # ==========================================================
@@ -179,4 +180,8 @@ app.include_router(
 
 app.include_router(
     extraction_router
+)
+
+app.include_router(
+    comparison_router
 )

@@ -1,0 +1,182 @@
+{
+  "document_type": "contract",
+  "schema_version": "1.0",
+  "source_document": "CT-1001-V1.docx",
+  "extraction_status": "partial",
+  "fields": {
+    "contract_number": "CT-1001",
+    "party_a": null,
+    "party_b": null,
+    "effective_date": null,
+    "expiry_date": null,
+    "renewal_date": "2027-01-01",
+    "contract_value": null,
+    "unit_price": null,
+    "payment_terms": "30 days",
+    "termination_clause": null,
+    "maximum_unit_price": "1000",
+    "currency": "INR",
+    "audit_clause": null,
+    "confidentiality_clause": "Both parties shall maintain confidentiality."
+  },
+  "field_status": {
+    "contract_number": "extracted",
+    "party_a": "missing",
+    "party_b": "missing",
+    "effective_date": "missing",
+    "expiry_date": "missing",
+    "renewal_date": "extracted",
+    "contract_value": "missing",
+    "unit_price": "missing",
+    "payment_terms": "extracted",
+    "termination_clause": "missing",
+    "maximum_unit_price": "extracted",
+    "currency": "extracted",
+    "audit_clause": "confirmed_absent",
+    "confidentiality_clause": "extracted"
+  },
+  "field_evidence": {
+    "contract_number": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "page_number": null,
+        "chunk_id": 1,
+        "source_quote": "Contract Number CT-1001",
+        "document_id": "DOC-CT-1001-V1",
+        "vector_id": null,
+        "evidence_id": "5842cba19e3a7fba33ddccbe",
+        "source_location": {
+          "page": null,
+          "slide": null,
+          "paragraph": null,
+          "table": null,
+          "sheet": null,
+          "cell_range": null,
+          "start_index": 0,
+          "end_index": 190,
+          "source": "CT-1001-V1.docx"
+        }
+      }
+    ],
+    "party_a": [],
+    "party_b": [],
+    "effective_date": [],
+    "expiry_date": [],
+    "renewal_date": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "page_number": null,
+        "chunk_id": 1,
+        "source_quote": "Renewal Date 2027-01-01",
+        "document_id": "DOC-CT-1001-V1",
+        "vector_id": null,
+        "evidence_id": "5842cba19e3a7fba33ddccbe",
+        "source_location": {
+          "page": null,
+          "slide": null,
+          "paragraph": null,
+          "table": null,
+          "sheet": null,
+          "cell_range": null,
+          "start_index": 0,
+          "end_index": 190,
+          "source": "CT-1001-V1.docx"
+        }
+      }
+    ],
+    "contract_value": [],
+    "unit_price": [],
+    "payment_terms": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "document_id": "DOC-CT-1001-V1",
+        "source_quote": "Payment Terms 30 days",
+        "page_number": null,
+        "chunk_id": null,
+        "vector_id": null,
+        "start_index": 141,
+        "end_index": 162
+      }
+    ],
+    "termination_clause": [],
+    "maximum_unit_price": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "document_id": "DOC-CT-1001-V1",
+        "source_quote": "Maximum Unit Price INR 1000",
+        "page_number": null,
+        "chunk_id": null,
+        "vector_id": null,
+        "start_index": 163,
+        "end_index": 190
+      }
+    ],
+    "currency": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "document_id": "DOC-CT-1001-V1",
+        "source_quote": "Currency INR",
+        "page_number": null,
+        "chunk_id": null,
+        "vector_id": null,
+        "start_index": 33,
+        "end_index": 45
+      }
+    ],
+    "audit_clause": [],
+    "confidentiality_clause": [
+      {
+        "source_document": "CT-1001-V1.docx",
+        "document_id": "DOC-CT-1001-V1",
+        "source_quote": "Confidentiality Both parties shall maintain confidentiality.",
+        "page_number": null,
+        "chunk_id": null,
+        "vector_id": null,
+        "start_index": 46,
+        "end_index": 106
+      }
+    ]
+  },
+  "validation_errors": [],
+  "extraction_warnings": [],
+  "validation_status": "partial",
+  "missing_required_fields": [
+    "party_a",
+    "party_b",
+    "effective_date"
+  ],
+  "document_id": "DOC-CT-1001-V1",
+  "traceability_status": "attached",
+  "traced_passage_count": 1,
+  "evidence_warnings": [],
+  "comparison_enrichment": {
+    "version": "1.0",
+    "method": "deterministic_contract_enrichment",
+    "fields": {
+      "payment_terms": {
+        "method": "labelled_source_extraction",
+        "status": "extracted"
+      },
+      "maximum_unit_price": {
+        "method": "labelled_source_extraction",
+        "status": "extracted"
+      },
+      "currency": {
+        "method": "labelled_source_extraction",
+        "status": "extracted"
+      },
+      "audit_clause": {
+        "method": "reviewed_source_absence",
+        "status": "confirmed_absent",
+        "review_required": true
+      },
+      "confidentiality_clause": {
+        "method": "labelled_source_extraction",
+        "status": "extracted"
+      }
+    },
+    "source_sha256": "af2a05703e805ac387ca0b903b2d18c2bbcbb5d3c2af0ae299368f369a7986ac",
+    "original_extraction_file": "evaluation\\results\\week6\\extractions\\contract_CT-1001-V1_extraction.json",
+    "absence_review_basis": "Reviewed controlled Week 6 fixture text"
+  }
+}

@@ -1,0 +1,541 @@
+{
+  "case_id": "W6C002",
+  "mode": "version",
+  "baseline": "PO-1001-V1",
+  "targets": [
+    "PO-1001-V3"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "unit_price",
+      "target_document": "PO-1001-V3",
+      "expected": {
+        "category": "modified",
+        "delta": "150"
+      },
+      "actual": {
+        "field_name": "unit_price",
+        "category": "modified",
+        "old_value": "1000",
+        "new_value": "1150",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "150",
+        "percentage_change": "15.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Unit Price INR 1000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V3.docx",
+            "quotation": "Unit Price INR 1150",
+            "document_id": "DOC-PO-1001-V3",
+            "evidence_id": "8a701450a98c7ed2ebdaade9",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "unit_price: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "total_amount",
+      "target_document": "PO-1001-V3",
+      "expected": {
+        "category": "modified",
+        "delta": "15000"
+      },
+      "actual": {
+        "field_name": "total_amount",
+        "category": "modified",
+        "old_value": "100000",
+        "new_value": "115000",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "15000",
+        "percentage_change": "15.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Total Amount INR 100000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V3.docx",
+            "quotation": "Total Amount INR 115000",
+            "document_id": "DOC-PO-1001-V3",
+            "evidence_id": "8a701450a98c7ed2ebdaade9",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "total_amount: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 14,
+    "verified_evidence_records": 14,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 2,
+    "significant_changes_with_verified_quotes": 2,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "version",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "PO-1001-V1",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V1.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "PO-1001-V3",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V3.docx",
+          "version": 3,
+          "schema_version": "1.0"
+        },
+        "mode": "version",
+        "changes": [
+          {
+            "field_name": "buyer_name",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "delivery_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "item_description",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "payment_terms",
+            "category": "unchanged",
+            "old_value": "30 days",
+            "new_value": "30 days",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Payment Terms 30 days",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Payment Terms 30 days",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "payment_terms: unchanged"
+          },
+          {
+            "field_name": "po_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "po_number",
+            "category": "unchanged",
+            "old_value": "PO-1001",
+            "new_value": "PO-1001",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Purchase Order Number PO-1001",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Purchase Order Number PO-1001",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "po_number: unchanged"
+          },
+          {
+            "field_name": "quantity",
+            "category": "unchanged",
+            "old_value": "100",
+            "new_value": "100",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "0",
+            "percentage_change": "0.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Quantity 100",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Quantity 100",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "quantity: unchanged"
+          },
+          {
+            "field_name": "supplier_name",
+            "category": "unchanged",
+            "old_value": "ABC Technologies",
+            "new_value": "ABC Technologies",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Supplier Name ABC Technologies",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Supplier Name ABC Technologies",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "supplier_name: unchanged"
+          },
+          {
+            "field_name": "total_amount",
+            "category": "modified",
+            "old_value": "100000",
+            "new_value": "115000",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "15000",
+            "percentage_change": "15.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Total Amount INR 100000",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Total Amount INR 115000",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "total_amount: modified"
+          },
+          {
+            "field_name": "unit_price",
+            "category": "modified",
+            "old_value": "1000",
+            "new_value": "1150",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "150",
+            "percentage_change": "15.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Unit Price INR 1150",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "unit_price: modified"
+          }
+        ],
+        "summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "unchanged": 5,
+          "contradiction": 0,
+          "uncertain": 4
+        },
+        "implications": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "INV-1001": {
+    "logical_document_id": "INV-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week5/invoice_INV-1001_extraction.json",
+    "source_file": "sample_data/invoices/INV-1001.docx"
+  },
+  "PO-1001": {
+    "logical_document_id": "PO-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week5/purchase_order_PO-1001_extraction.json",
+    "source_file": "sample_data/purchase_orders/PO-1001.docx"
+  },
+  "CT-1001": {
+    "logical_document_id": "CT-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week5/contract_CT-1001_extraction.json",
+    "source_file": "sample_data/contracts/CT-1001.docx"
+  },
+  "CP-1001": {
+    "logical_document_id": "CP-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week5/compliance_CP-1001_extraction.json",
+    "source_file": "sample_data/compliance/CP-1001.docx"
+  },
+  "PO-1001-V1": {
+    "logical_document_id": "PO-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week6/extractions/purchase_order_PO-1001-V1_extraction.json",
+    "source_file": "sample_data/versions/purchase_orders/PO-1001-V1.docx"
+  },
+  "PO-1001-V2": {
+    "logical_document_id": "PO-1001",
+    "version": 2,
+    "extraction_file": "evaluation/results/week6/extractions/purchase_order_PO-1001-V2_extraction.json",
+    "source_file": "sample_data/versions/purchase_orders/PO-1001-V2.docx"
+  },
+  "PO-1001-V3": {
+    "logical_document_id": "PO-1001",
+    "version": 3,
+    "extraction_file": "evaluation/results/week6/extractions/purchase_order_PO-1001-V3_extraction.json",
+    "source_file": "sample_data/versions/purchase_orders/PO-1001-V3.docx"
+  },
+  "CT-1001-V1": {
+    "logical_document_id": "CT-1001",
+    "version": 1,
+    "extraction_file": "evaluation/results/week6/extractions/enriched/contract_CT-1001-V1_extraction.json",
+    "source_file": "sample_data/versions/contracts/CT-1001-V1.docx"
+  },
+  "CT-1001-V2": {
+    "logical_document_id": "CT-1001",
+    "version": 2,
+    "extraction_file": "evaluation/results/week6/extractions/enriched/contract_CT-1001-V2_extraction.json",
+    "source_file": "sample_data/versions/contracts/CT-1001-V2.docx"
+  }
+}

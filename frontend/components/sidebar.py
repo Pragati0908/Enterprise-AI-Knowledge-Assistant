@@ -54,6 +54,8 @@ def render_sidebar():
 
             "Similarity Search",
 
+            "Document Comparison",
+
             "Chat",
 
             "Search",

@@ -1,0 +1,207 @@
+{
+    "document_type": "purchase_order",
+    "schema_version": "1.0",
+    "source_document": "PO-1001-V1.docx",
+    "extraction_status": "partial",
+    "fields": {
+        "po_number": "PO-1001",
+        "po_date": null,
+        "buyer_name": null,
+        "supplier_name": "ABC Technologies",
+        "currency": "INR",
+        "item_description": null,
+        "quantity": "100",
+        "unit_price": "1000",
+        "total_amount": "100000",
+        "delivery_date": null,
+        "payment_terms": "30 days"
+    },
+    "field_status": {
+        "po_number": "extracted",
+        "po_date": "missing",
+        "buyer_name": "missing",
+        "supplier_name": "extracted",
+        "currency": "extracted",
+        "item_description": "missing",
+        "quantity": "extracted",
+        "unit_price": "extracted",
+        "total_amount": "extracted",
+        "delivery_date": "missing",
+        "payment_terms": "extracted"
+    },
+    "field_evidence": {
+        "po_number": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Purchase Order Number PO-1001",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "po_date": [],
+        "buyer_name": [],
+        "supplier_name": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Supplier Name ABC Technologies",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "currency": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Currency INR",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "item_description": [],
+        "quantity": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Quantity 100",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "unit_price": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "total_amount": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Total Amount INR 100000",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ],
+        "delivery_date": [],
+        "payment_terms": [
+            {
+                "source_document": "PO-1001-V1.docx",
+                "page_number": null,
+                "chunk_id": 1,
+                "source_quote": "Payment Terms 30 days",
+                "document_id": "DOC-PO-1001-V1",
+                "vector_id": null,
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "source_location": {
+                    "page": null,
+                    "slide": null,
+                    "paragraph": null,
+                    "table": null,
+                    "sheet": null,
+                    "cell_range": null,
+                    "start_index": 0,
+                    "end_index": 177,
+                    "source": "PO-1001-V1.docx"
+                }
+            }
+        ]
+    },
+    "validation_errors": [],
+    "extraction_warnings": [
+        "Placeholder value for 'buyer_name' was converted to None.",
+        "Placeholder value for 'item_description' was converted to None.",
+        "Placeholder value for 'po_date' was converted to None.",
+        "Placeholder value for 'delivery_date' was converted to None."
+    ],
+    "validation_status": "partial",
+    "missing_required_fields": [
+        "po_date"
+    ],
+    "document_id": "DOC-PO-1001-V1",
+    "traceability_status": "attached",
+    "traced_passage_count": 1,
+    "evidence_warnings": []
+}

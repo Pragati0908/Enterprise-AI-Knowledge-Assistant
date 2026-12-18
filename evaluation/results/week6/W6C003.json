@@ -1,0 +1,633 @@
+{
+  "case_id": "W6C003",
+  "mode": "version",
+  "baseline": "CT-1001-V1",
+  "targets": [
+    "CT-1001-V2"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "renewal_date",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "modified"
+      },
+      "actual": {
+        "field_name": "renewal_date",
+        "category": "modified",
+        "old_value": "2027-01-01",
+        "new_value": "2027-04-01",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [
+          {
+            "source_document": "CT-1001-V1.docx",
+            "quotation": "Renewal Date 2027-01-01",
+            "document_id": "DOC-CT-1001-V1",
+            "evidence_id": "5842cba19e3a7fba33ddccbe",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 190,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Renewal Date 2027-04-01",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": "31d7c90a7e6586101105b885",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 237,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "renewal_date: modified"
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "payment_terms",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "modified"
+      },
+      "actual": {
+        "field_name": "payment_terms",
+        "category": "modified",
+        "old_value": "30 days",
+        "new_value": "45 days",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [
+          {
+            "source_document": "CT-1001-V1.docx",
+            "quotation": "Payment Terms 30 days",
+            "document_id": "DOC-CT-1001-V1",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Payment Terms 45 days",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "Baseline chunk reference is unavailable.",
+          "Target chunk reference is unavailable."
+        ],
+        "explanation": "payment_terms: modified"
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "audit_clause",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "added"
+      },
+      "actual": {
+        "field_name": "audit_clause",
+        "category": "added",
+        "old_value": null,
+        "new_value": "Annual compliance audit required.",
+        "old_state": "confirmed_absent",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Audit Clause Annual compliance audit required.",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 191,
+            "end_index": 237,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "Baseline absence requires reviewed document coverage.",
+          "Target chunk reference is unavailable."
+        ],
+        "explanation": ""
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 13,
+    "verified_evidence_records": 13,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 4,
+    "significant_changes_with_verified_quotes": 4,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "version",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "CT-1001-V1",
+          "logical_document_id": "CT-1001",
+          "document_type": "contract",
+          "source_document": "CT-1001-V1.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "CT-1001-V2",
+          "logical_document_id": "CT-1001",
+          "document_type": "contract",
+          "source_document": "CT-1001-V2.docx",
+          "version": 2,
+          "schema_version": "1.0"
+        },
+        "mode": "version",
+        "changes": [
+          {
+            "field_name": "audit_clause",
+            "category": "added",
+            "old_value": null,
+            "new_value": "Annual compliance audit required.",
+            "old_state": "confirmed_absent",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Audit Clause Annual compliance audit required.",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 191,
+                "end_index": 237,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Baseline absence requires reviewed document coverage.",
+              "Target chunk reference is unavailable."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "confidentiality_clause",
+            "category": "unchanged",
+            "old_value": "Both parties shall maintain confidentiality.",
+            "new_value": "Both parties shall maintain confidentiality.",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 46,
+                "end_index": 106,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 46,
+                "end_index": 106,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "confidentiality_clause: unchanged"
+          },
+          {
+            "field_name": "contract_number",
+            "category": "unchanged",
+            "old_value": "CT-1001",
+            "new_value": "CT-1001",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": "5842cba19e3a7fba33ddccbe",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 190,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": "31d7c90a7e6586101105b885",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 237,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "contract_number: unchanged"
+          },
+          {
+            "field_name": "contract_value",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 33,
+                "end_index": 45,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 33,
+                "end_index": 45,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "effective_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "expiry_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "maximum_unit_price",
+            "category": "modified",
+            "old_value": "1000",
+            "new_value": "1100",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "100",
+            "percentage_change": "10.00",
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Maximum Unit Price INR 1000",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 163,
+                "end_index": 190,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Maximum Unit Price INR 1100",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 163,
+                "end_index": 190,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Baseline chunk reference is unavailable.",
+              "Target chunk reference is unavailable."
+            ],
+            "explanation": "maximum_unit_price: modified"
+          },
+          {
+            "field_name": "party_a",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "party_b",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "payment_terms",
+            "category": "modified",
+            "old_value": "30 days",
+            "new_value": "45 days",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Payment Terms 30 days",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 141,
+                "end_index": 162,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Payment Terms 45 days",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 141,
+                "end_index": 162,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Baseline chunk reference is unavailable.",
+              "Target chunk reference is unavailable."
+            ],
+            "explanation": "payment_terms: modified"
+          },
+          {
+            "field_name": "renewal_date",
+            "category": "modified",
+            "old_value": "2027-01-01",
+            "new_value": "2027-04-01",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Renewal Date 2027-01-01",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": "5842cba19e3a7fba33ddccbe",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 190,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Renewal Date 2027-04-01",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": "31d7c90a7e6586101105b885",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 237,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "renewal_date: modified"
+          },
+          {
+            "field_name": "termination_clause",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "unit_price",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          }
+        ],
+        "summary": {
+          "added": 1,
+          "removed": 0,
+          "modified": 3,
+          "unchanged": 3,
+          "contradiction": 0,
+          "uncertain": 7
+        },
+        "implications": []
+      }
+    ]
+  }
+}

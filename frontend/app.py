@@ -20,6 +20,9 @@ from components.sidebar import render_sidebar
 from components.chat import render_chat_page
 from components.search import render_search
 from components.extraction import render_extraction
+from components.comparison import (
+    render_comparison_view,
+)
 
 from api_client import (
     get_health,
@@ -30,6 +33,12 @@ from api_client import (
     get_embedding_status,
     create_document_embeddings,
     search_embeddings
+)
+
+
+from api_client import (
+    get_comparison_api_base_url,
+    get_comparison_auth_headers,
 )
 
 
@@ -59,6 +68,11 @@ initialize_auth_state()
 # ==============================================================
 
 if not st.session_state.authenticated:
+    # Clear comparison data when an unauthenticated session is rendered.
+    for state_key in list(st.session_state.keys()):
+        if state_key.startswith("week6_"):
+            st.session_state.pop(state_key, None)
+
     render_authentication()
     st.stop()
 
@@ -1047,6 +1061,8 @@ elif page == "Settings":
 - ✅ User Authentication
 - ✅ JWT Authentication
 - ✅ Protected API Access
+- ✅ Document Comparison
+- ✅ Version Change Detection
 
 ### Backend
 
@@ -1058,7 +1074,27 @@ elif page == "Settings":
 
 
 # ==============================================================
-# SECTION 21 - UNKNOWN PAGE HANDLER
+# SECTION 21 - WEEK 6 - DOCUMENT COMPARISON
+# ==============================================================
+
+elif page == "Document Comparison":
+
+    try:
+        comparison_api_url = get_comparison_api_base_url()
+        comparison_auth_headers = get_comparison_auth_headers()
+
+    except RuntimeError as error:
+        st.error(str(error))
+
+    else:
+        render_comparison_view(
+            api_base_url=comparison_api_url,
+            auth_headers=comparison_auth_headers,
+        )
+
+
+# ==============================================================
+# SECTION 22 - UNKNOWN PAGE HANDLER
 # ==============================================================
 
 else:
