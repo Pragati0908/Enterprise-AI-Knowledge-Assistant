@@ -16,6 +16,13 @@ from app.middleware.request_logger import RequestLoggerMiddleware
 
 
 # ==========================================================
+# Authentication Dependency
+# ==========================================================
+
+from app.auth.dependencies import get_current_user
+
+
+# ==========================================================
 # Database Imports
 # ==========================================================
 
@@ -41,6 +48,9 @@ from app.api.endpoints.chat import router as chat_router
 from app.api.endpoints.search import router as search_router
 from app.api.endpoints.extraction import router as extraction_router
 from app.api.endpoints.comparison import router as comparison_router
+
+# Week 7 - Risk & Anomaly Detection
+from app.api.endpoints.risk import build_risk_router
 
 
 # ==========================================================
@@ -143,7 +153,7 @@ def test_error():
 
 
 # ==========================================================
-# Register Routers
+# Register Existing Routers
 # ==========================================================
 
 app.include_router(
@@ -182,6 +192,22 @@ app.include_router(
     extraction_router
 )
 
+
+# ==========================================================
+# Week 6 - Document Comparison & Change Detection
+# ==========================================================
+
 app.include_router(
     comparison_router
+)
+
+
+# ==========================================================
+# Week 7 - Risk & Anomaly Detection
+# ==========================================================
+
+app.include_router(
+    build_risk_router(
+        auth_dependency=get_current_user
+    )
 )
