@@ -1,0 +1,970 @@
+{
+  "scenarios": 10,
+  "passed": 10,
+  "failed": 0,
+  "scenario_exact_pass_rate": 1.0,
+  "true_positives": 13,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "rule_precision": 1.0,
+  "rule_recall": 1.0,
+  "severity_agreement_on_matched": 1.0,
+  "findings_with_any_quote": 7,
+  "total_findings": 13,
+  "quote_presence_coverage": 0.5385,
+  "findings_with_expected_evidence": 12,
+  "findings_with_all_expected_upstream_verified_quotes": 5,
+  "upstream_verified_quote_coverage": 0.4167,
+  "dataset_note": "Synthetic fixtures, author-defined expectations pending independent review. Not production validation.",
+  "results": [
+    {
+      "scenario_id": "W7R001",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "matched": 2,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 2,
+          "medium": 0,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "1ba3ed9b03e6639d988a",
+            "rule_id": "R011",
+            "category": "financial",
+            "severity": "high",
+            "confidence": "high",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "PO-1001"
+            ],
+            "fields": [
+              "unit_price"
+            ],
+            "explanation": "Invoice unit_price differs from the linked purchase order.",
+            "severity_reason": "Absolute discrepancy is 20.00% of the purchase order reference.",
+            "recommended_action": "Reconcile the approved purchase order, invoice and any authorized changes.",
+            "values": {
+              "invoice": "1200",
+              "purchase_order": "1000",
+              "signed_delta": "200",
+              "absolute_pct": "20.0",
+              "currency": "INR",
+              "link_basis": "Synthetic fixture: applicability stipulated for test"
+            },
+            "evidence": [
+              {
+                "document_id": "INV-1001",
+                "field": "unit_price",
+                "quotation": "unit_price: 1200",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "PO-1001",
+                "field": "unit_price",
+                "quotation": "unit_price: 1000",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "PO-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "upstream_verified_quotes",
+            "expected_evidence": [
+              "INV-1001:unit_price",
+              "PO-1001:unit_price",
+              "INV-1001:currency",
+              "PO-1001:currency"
+            ]
+          },
+          {
+            "finding_id": "b86ff8a85d00314ee55d",
+            "rule_id": "R011",
+            "category": "financial",
+            "severity": "high",
+            "confidence": "high",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "PO-1001"
+            ],
+            "fields": [
+              "total_amount"
+            ],
+            "explanation": "Invoice total_amount differs from the linked purchase order.",
+            "severity_reason": "Absolute discrepancy is 20.00% of the purchase order reference.",
+            "recommended_action": "Reconcile the approved purchase order, invoice and any authorized changes.",
+            "values": {
+              "invoice": "120000",
+              "purchase_order": "100000",
+              "signed_delta": "20000",
+              "absolute_pct": "20.0",
+              "currency": "INR",
+              "link_basis": "Synthetic fixture: applicability stipulated for test"
+            },
+            "evidence": [
+              {
+                "document_id": "INV-1001",
+                "field": "total_amount",
+                "quotation": "total_amount: 120000",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "PO-1001",
+                "field": "total_amount",
+                "quotation": "total_amount: 100000",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "PO-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "upstream_verified_quotes",
+            "expected_evidence": [
+              "INV-1001:total_amount",
+              "PO-1001:total_amount",
+              "INV-1001:currency",
+              "PO-1001:currency"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R002",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 0,
+      "actual": 0,
+      "matched": 0,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "no_findings",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "findings": [],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R003",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 1,
+      "actual": 1,
+      "matched": 1,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 1,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 1,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "c8fc2505bd387ccbebd3",
+            "rule_id": "R001",
+            "category": "missing_information",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001"
+            ],
+            "fields": [
+              "vendor_name"
+            ],
+            "explanation": "Required field vendor_name is not reliably extracted.",
+            "severity_reason": "Required data is unavailable; source omission is not established.",
+            "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+            "values": {
+              "field_state": "missing"
+            },
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": [
+              "INV-1001:vendor_name"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R004",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 1,
+      "actual": 1,
+      "matched": 1,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 1,
+          "medium": 0,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "c59b1dbd7d84e5af724a",
+            "rule_id": "R007",
+            "category": "duplicate",
+            "severity": "high",
+            "confidence": "medium",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "INV-COPY"
+            ],
+            "fields": [
+              "invoice_number",
+              "vendor_name"
+            ],
+            "explanation": "Potential duplicate invoices share normalized invoice number and vendor.",
+            "severity_reason": "Selected records share an exact identity key; missing logical IDs may conceal version relationships.",
+            "recommended_action": "Reconcile version history, original invoices and payment ledger; do not assume duplicate payment.",
+            "values": {
+              "normalized_invoice_number": "inv-1001",
+              "normalized_vendor": "xyz supplies",
+              "logical_record_count": 2
+            },
+            "evidence": [
+              {
+                "document_id": "INV-1001",
+                "field": "vendor_name",
+                "quotation": "vendor_name: XYZ Supplies",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "invoice_number",
+                "quotation": "invoice_number: INV-1001",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-COPY",
+                "field": "vendor_name",
+                "quotation": "vendor_name: XYZ Supplies",
+                "source_document": "INV-COPY.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-COPY",
+                "field": "invoice_number",
+                "quotation": "invoice_number: INV-1001",
+                "source_document": "INV-COPY.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "upstream_verified_quotes",
+            "expected_evidence": [
+              "INV-1001:invoice_number",
+              "INV-1001:vendor_name",
+              "INV-COPY:invoice_number",
+              "INV-COPY:vendor_name"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R005",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "matched": 2,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 1,
+          "medium": 1,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "81c83617f80f5655558a",
+            "rule_id": "R006",
+            "category": "deadline",
+            "severity": "high",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "CT-V2"
+            ],
+            "fields": [
+              "renewal_date"
+            ],
+            "explanation": "renewal_date has passed relative to the specified assessment date.",
+            "severity_reason": "Within high-priority deadline window.",
+            "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+            "values": {
+              "deadline": "2026-12-19",
+              "days_remaining": -2
+            },
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": [
+              "CT-V2:renewal_date"
+            ]
+          },
+          {
+            "finding_id": "d87d2eae40a21b34408b",
+            "rule_id": "R006",
+            "category": "deadline",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "CT-V1"
+            ],
+            "fields": [
+              "renewal_date"
+            ],
+            "explanation": "renewal_date is upcoming relative to the specified assessment date.",
+            "severity_reason": "Within configured warning window.",
+            "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+            "values": {
+              "deadline": "2027-01-01",
+              "days_remaining": 11
+            },
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": [
+              "CT-V1:renewal_date"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R006",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 1,
+      "actual": 1,
+      "matched": 1,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 1,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "263c0ddf078823a0953d",
+            "rule_id": "R008",
+            "category": "compliance",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "CP-1001",
+              "INV-1001"
+            ],
+            "fields": [
+              "price_limit"
+            ],
+            "explanation": "Applicability of price_limit relationship is not established.",
+            "severity_reason": "No defensible basis for applying a cross-document rule.",
+            "recommended_action": "Confirm document linkage, effective dates, scope, amendments and approvals.",
+            "values": {
+              "relationship": "price_limit"
+            },
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": []
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R007",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 1,
+      "actual": 1,
+      "matched": 1,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 1,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "a221a9d84b5c283f6cb6",
+            "rule_id": "R013",
+            "category": "compliance",
+            "severity": "critical",
+            "confidence": "high",
+            "review_required": true,
+            "document_ids": [
+              "CP-1001",
+              "INV-1001"
+            ],
+            "fields": [
+              "maximum_unit_price",
+              "unit_price"
+            ],
+            "explanation": "Transaction unit price exceeds the specified applicable limit.",
+            "severity_reason": "Price exceeds the reviewed limit by 30.00%.",
+            "recommended_action": "Escalate to the responsible reviewer; check exceptions and amendments before approval.",
+            "values": {
+              "actual": "1300",
+              "limit": "1000",
+              "excess_pct": "30.0",
+              "currency": "INR",
+              "link_basis": "Synthetic fixture: applicability stipulated for test"
+            },
+            "evidence": [
+              {
+                "document_id": "CP-1001",
+                "field": "maximum_unit_price",
+                "quotation": "maximum_unit_price: 1000",
+                "source_document": "CP-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "CP-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "CP-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "unit_price",
+                "quotation": "unit_price: 1300",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "upstream_verified_quotes",
+            "expected_evidence": [
+              "INV-1001:unit_price",
+              "CP-1001:maximum_unit_price",
+              "INV-1001:currency",
+              "CP-1001:currency"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R008",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "matched": 2,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "bc0c287fe810483db29f",
+            "rule_id": "R014",
+            "category": "contradiction",
+            "severity": "medium",
+            "confidence": "medium",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "PO-1001"
+            ],
+            "fields": [
+              "supplier_name"
+            ],
+            "explanation": "Week 6 reports a contradiction requiring review.",
+            "severity_reason": "Text differences or extraction labels may explain the finding.",
+            "recommended_action": "Inspect both quotations, align field meanings and confirm the relationship.",
+            "values": {
+              "old_value": "XYZ Supplies",
+              "new_value": "Supplier XYZ Supplies"
+            },
+            "evidence": [
+              {
+                "document_id": "PO-1001",
+                "field": "supplier_name",
+                "quotation": "supplier_name: XYZ Supplies",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "partial_or_unverified",
+            "expected_evidence": [
+              "INV-1001:supplier_name",
+              "PO-1001:supplier_name"
+            ]
+          },
+          {
+            "finding_id": "d2ecbff57db6b5ea4374",
+            "rule_id": "R016",
+            "category": "data_quality",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "PO-1001"
+            ],
+            "fields": [
+              "po_reference"
+            ],
+            "explanation": "Week 6 marks a decision-relevant comparison as uncertain.",
+            "severity_reason": "Extraction uncertainty prevents a definitive risk conclusion.",
+            "recommended_action": "Verify the corresponding source passages and correct the comparison input.",
+            "values": {},
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": [
+              "INV-1001:po_reference",
+              "PO-1001:po_reference"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R009",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 2,
+      "actual": 2,
+      "matched": 2,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 3,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "09ca4028c3a66943e406",
+            "rule_id": "R004",
+            "category": "financial",
+            "severity": "medium",
+            "confidence": "high",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001"
+            ],
+            "fields": [
+              "currency",
+              "total_amount"
+            ],
+            "explanation": "Transaction total meets the configured INR amount threshold.",
+            "severity_reason": "Deterministic amount threshold, not statistical outlier detection.",
+            "recommended_action": "Check supporting approval and expected transaction amount.",
+            "values": {
+              "total": "1000000",
+              "threshold": "1000000",
+              "currency": "INR"
+            },
+            "evidence": [
+              {
+                "document_id": "INV-1001",
+                "field": "total_amount",
+                "quotation": "total_amount: 1000000",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              },
+              {
+                "document_id": "INV-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "INV-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "upstream_verified_quotes",
+            "expected_evidence": [
+              "INV-1001:currency",
+              "INV-1001:total_amount"
+            ]
+          },
+          {
+            "finding_id": "6040774723f82b30a4dc",
+            "rule_id": "R015",
+            "category": "change",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "CT-V1",
+              "CT-V2"
+            ],
+            "fields": [
+              "payment_terms"
+            ],
+            "explanation": "Week 6 reports a material modified change in payment_terms.",
+            "severity_reason": "A material version change warrants business review; it is not a confirmed contradiction.",
+            "recommended_action": "Review contractual impact and approval of the revised version.",
+            "values": {
+              "old_value": "30 days",
+              "new_value": "45 days"
+            },
+            "evidence": [],
+            "evidence_status": "unavailable",
+            "expected_evidence": [
+              "CT-V1:payment_terms",
+              "CT-V2:payment_terms"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    },
+    {
+      "scenario_id": "W7R010",
+      "review_status": "author_defined_pending_user_review",
+      "pass": true,
+      "expected": 1,
+      "actual": 1,
+      "matched": 1,
+      "unexpected": [],
+      "missing": [],
+      "severity_mismatches": [],
+      "result": {
+        "schema_version": "1.0",
+        "rule_config_version": "demo-1.0",
+        "as_of_date": "2026-12-21",
+        "assessment_status": "review_required",
+        "document_count": 2,
+        "severity_counts": {
+          "critical": 0,
+          "high": 0,
+          "medium": 1,
+          "low": 0
+        },
+        "findings": [
+          {
+            "finding_id": "f49bbc446b1e6ee8442c",
+            "rule_id": "R009",
+            "category": "data_quality",
+            "severity": "medium",
+            "confidence": "low",
+            "review_required": true,
+            "document_ids": [
+              "INV-1001",
+              "PO-1001"
+            ],
+            "fields": [
+              "currency"
+            ],
+            "explanation": "Currency is missing, invalid or different across linked documents.",
+            "severity_reason": "Monetary comparison is not interpretable without aligned currency.",
+            "recommended_action": "Verify both currencies and approved conversion basis before comparing.",
+            "values": {
+              "subject_currency": null,
+              "reference_currency": "INR"
+            },
+            "evidence": [
+              {
+                "document_id": "PO-1001",
+                "field": "currency",
+                "quotation": "currency: INR",
+                "source_document": "PO-1001.docx",
+                "page": null,
+                "chunk_id": null,
+                "start_index": null,
+                "end_index": null,
+                "offset_type": null,
+                "upstream_verified": true
+              }
+            ],
+            "evidence_status": "partial_or_unverified",
+            "expected_evidence": [
+              "INV-1001:currency",
+              "PO-1001:currency"
+            ]
+          }
+        ],
+        "limitations": [
+          "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+          "Evidence verification labels are inherited from upstream, not independently reproduced.",
+          "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+          "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+          "Related amount/price findings are not additive financial exposure."
+        ]
+      }
+    }
+  ]
+}

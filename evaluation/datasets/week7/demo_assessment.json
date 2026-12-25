@@ -1,0 +1,130 @@
+{
+  "as_of_date": "2026-12-21",
+  "documents": [
+    {
+      "document_id": "INV-1001",
+      "logical_document_id": "INV-1001",
+      "document_type": "invoice",
+      "source_document": "INV-1001.docx",
+      "fields": {
+        "invoice_number": "INV-1001",
+        "invoice_date": "2026-12-01",
+        "vendor_name": "XYZ Supplies",
+        "total_amount": "120000",
+        "unit_price": "1200",
+        "quantity": "100",
+        "currency": "INR"
+      },
+      "field_status": {
+        "invoice_number": "extracted",
+        "invoice_date": "extracted",
+        "vendor_name": "extracted",
+        "total_amount": "extracted",
+        "unit_price": "extracted",
+        "quantity": "extracted",
+        "currency": "extracted"
+      },
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "unit_price",
+          "quotation": "unit_price: 1200",
+          "source_document": "INV-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "total_amount",
+          "quotation": "total_amount: 120000",
+          "source_document": "INV-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "currency",
+          "quotation": "currency: INR",
+          "source_document": "INV-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "vendor_name",
+          "quotation": "vendor_name: XYZ Supplies",
+          "source_document": "INV-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "invoice_number",
+          "quotation": "invoice_number: INV-1001",
+          "source_document": "INV-1001.docx",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001",
+      "logical_document_id": "PO-1001",
+      "document_type": "purchase_order",
+      "source_document": "PO-1001.docx",
+      "fields": {
+        "po_number": "PO-1001",
+        "po_date": "2026-12-01",
+        "supplier_name": "XYZ Supplies",
+        "total_amount": "100000",
+        "unit_price": "1000",
+        "quantity": "100",
+        "currency": "INR"
+      },
+      "field_status": {
+        "po_number": "extracted",
+        "po_date": "extracted",
+        "supplier_name": "extracted",
+        "total_amount": "extracted",
+        "unit_price": "extracted",
+        "quantity": "extracted",
+        "currency": "extracted"
+      },
+      "evidence": [
+        {
+          "document_id": "PO-1001",
+          "field": "unit_price",
+          "quotation": "unit_price: 1000",
+          "source_document": "PO-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "total_amount",
+          "quotation": "total_amount: 100000",
+          "source_document": "PO-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "currency",
+          "quotation": "currency: INR",
+          "source_document": "PO-1001.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "supplier_name",
+          "quotation": "supplier_name: XYZ Supplies",
+          "source_document": "PO-1001.docx",
+          "upstream_verified": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "subject_id": "INV-1001",
+      "reference_id": "PO-1001",
+      "relationship": "invoice_po",
+      "applicability": "confirmed",
+      "basis": "Synthetic fixture: applicability stipulated for test"
+    }
+  ],
+  "comparisons": []
+}

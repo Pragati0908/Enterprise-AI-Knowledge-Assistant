@@ -1,0 +1,44 @@
+{
+  "document_type": "invoice",
+  "source_document": "INV-1001.docx",
+  "fields": {
+    "invoice_number": "INV-1001",
+    "invoice_date": "2026-12-01",
+    "vendor_name": "XYZ Supplies",
+    "total_amount": "120000",
+    "unit_price": "1200",
+    "quantity": "100",
+    "currency": "INR"
+  },
+  "field_status": {
+    "invoice_number": "extracted",
+    "invoice_date": "extracted",
+    "vendor_name": "extracted",
+    "total_amount": "extracted",
+    "unit_price": "extracted",
+    "quantity": "extracted",
+    "currency": "extracted"
+  },
+  "field_evidence": {
+    "unit_price": {
+      "quote": "unit_price: 1200",
+      "verified": true
+    },
+    "total_amount": {
+      "quote": "total_amount: 120000",
+      "verified": true
+    },
+    "currency": {
+      "quote": "currency: INR",
+      "verified": true
+    },
+    "vendor_name": {
+      "quote": "vendor_name: XYZ Supplies",
+      "verified": true
+    },
+    "invoice_number": {
+      "quote": "invoice_number: INV-1001",
+      "verified": true
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "as_of_date": "2026-12-21",
+  "documents": [
+    {
+      "document_id": "INV-1001",
+      "logical_document_id": "INV-1001",
+      "extraction_path": "INV-1001_extraction_example.json",
+      "root": [],
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "unit_price",
+          "root": [
+            "field_evidence",
+            "unit_price"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "total_amount",
+          "root": [
+            "field_evidence",
+            "total_amount"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "currency",
+          "root": [
+            "field_evidence",
+            "currency"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "vendor_name",
+          "root": [
+            "field_evidence",
+            "vendor_name"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "invoice_number",
+          "root": [
+            "field_evidence",
+            "invoice_number"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001",
+      "logical_document_id": "PO-1001",
+      "extraction_path": "PO-1001_extraction_example.json",
+      "root": [],
+      "evidence": [
+        {
+          "document_id": "PO-1001",
+          "field": "unit_price",
+          "root": [
+            "field_evidence",
+            "unit_price"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "total_amount",
+          "root": [
+            "field_evidence",
+            "total_amount"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "currency",
+          "root": [
+            "field_evidence",
+            "currency"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "supplier_name",
+          "root": [
+            "field_evidence",
+            "supplier_name"
+          ],
+          "field_paths": {
+            "quotation": [
+              "quote"
+            ],
+            "upstream_verified": [
+              "verified"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "subject_id": "INV-1001",
+      "reference_id": "PO-1001",
+      "relationship": "invoice_po",
+      "applicability": "confirmed",
+      "basis": "Synthetic fixture: applicability stipulated for test"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_path": "comparison_example.json",
+      "baseline_id": "PO-1001",
+      "target_id": "INV-1001",
+      "records_path": [
+        "changes"
+      ],
+      "field_paths": {
+        "field": [
+          "field_name"
+        ],
+        "change_type": [
+          "category"
+        ],
+        "old_value": [
+          "before"
+        ],
+        "new_value": [
+          "after"
+        ],
+        "review_required": [
+          "needs_review"
+        ]
+      }
+    }
+  ]
+}

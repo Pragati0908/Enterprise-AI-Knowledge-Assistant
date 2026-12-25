@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "field_name": "unit_price",
+      "category": "contradiction",
+      "before": "1000",
+      "after": "1200",
+      "needs_review": true
+    },
+    {
+      "field_name": "total_amount",
+      "category": "contradiction",
+      "before": "100000",
+      "after": "120000",
+      "needs_review": true
+    }
+  ]
+}

@@ -1,0 +1,2964 @@
+﻿
+================================================================================
+SECTION A: EXTRACTION JSON STRUCTURES
+================================================================================
+
+--------------------------------------------------------------------------------
+FILE: invoice_INV-1001_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week5\invoice_INV-1001_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: invoice
+SOURCE DOCUMENT: INV-1001.docx
+
+FIELDS:
+{
+  "invoice_number": "INV-1001",
+  "invoice_date": "2026-11-05",
+  "due_date": "2026-12-05",
+  "vendor_name": "Supplier XYZ Supplies",
+  "buyer_name": null,
+  "purchase_order_number": "PO-1001",
+  "currency": "INR",
+  "subtotal": "120000",
+  "tax_amount": null,
+  "total_amount": "120000",
+  "quantity": "100",
+  "unit_price": "1200",
+  "payment_terms": null
+}
+
+FIELD STATUS:
+{
+  "invoice_number": "extracted",
+  "invoice_date": "extracted",
+  "due_date": "extracted",
+  "vendor_name": "extracted",
+  "buyer_name": "missing",
+  "purchase_order_number": "extracted",
+  "currency": "extracted",
+  "subtotal": "extracted",
+  "tax_amount": "missing",
+  "total_amount": "extracted",
+  "quantity": "extracted",
+  "unit_price": "extracted",
+  "payment_terms": "missing"
+}
+
+FIELD EVIDENCE:
+{
+  "invoice_number": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Invoice Number INV-1001",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "invoice_date": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Invoice Date 05 November 2026",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "due_date": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Payment Due 05 December 2026",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "vendor_name": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Supplier XYZ Supplies",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "buyer_name": [],
+  "purchase_order_number": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Purchase Order Reference PO-1001",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "currency": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Unit Price INR 1200",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "subtotal": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Total Amount INR 120000",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "tax_amount": [],
+  "total_amount": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Total Amount INR 120000",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "quantity": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Quantity 100 units",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "unit_price": [
+    {
+      "source_document": "INV-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Unit Price INR 1200",
+      "document_id": "DOC-INV-1001",
+      "vector_id": null,
+      "evidence_id": "3ded58e302820ec11336e8de",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 247,
+        "source": "INV-1001.docx"
+      }
+    }
+  ],
+  "payment_terms": []
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+
+--------------------------------------------------------------------------------
+FILE: purchase_order_PO-1001_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week5\purchase_order_PO-1001_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: purchase_order
+SOURCE DOCUMENT: PO-1001.docx
+
+FIELDS:
+{
+  "po_number": "PO-1001",
+  "po_date": "2026-11-01",
+  "buyer_name": "ABC Manufacturing",
+  "supplier_name": "XYZ Supplies",
+  "currency": "INR",
+  "item_description": "Industrial Components",
+  "quantity": "100",
+  "unit_price": "1000",
+  "total_amount": "100000",
+  "delivery_date": "2026-11-20",
+  "payment_terms": null
+}
+
+FIELD STATUS:
+{
+  "po_number": "extracted",
+  "po_date": "extracted",
+  "buyer_name": "extracted",
+  "supplier_name": "extracted",
+  "currency": "extracted",
+  "item_description": "extracted",
+  "quantity": "extracted",
+  "unit_price": "extracted",
+  "total_amount": "extracted",
+  "delivery_date": "extracted",
+  "payment_terms": "missing"
+}
+
+FIELD EVIDENCE:
+{
+  "po_number": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "PO Number PO-1001",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "po_date": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Order Date 01 November 2026",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "buyer_name": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Organisation ABC Manufacturing",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "supplier_name": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Supplier XYZ Supplies",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "currency": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Unit Price INR 1000",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "item_description": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Product Industrial Components",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "quantity": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Quantity 100 units",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "unit_price": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Unit Price INR 1000",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "total_amount": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Total Amount INR 100000",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "delivery_date": [
+    {
+      "source_document": "PO-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Delivery Deadline 20 November 2026",
+      "document_id": "DOC-PO-1001",
+      "vector_id": null,
+      "evidence_id": "fb8b8690c10761c6550e2f05",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 241,
+        "source": "PO-1001.docx"
+      }
+    }
+  ],
+  "payment_terms": []
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+
+--------------------------------------------------------------------------------
+FILE: compliance_CP-1001_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week5\compliance_CP-1001_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: compliance
+SOURCE DOCUMENT: CP-1001.docx
+
+FIELDS:
+{
+  "policy_number": "CP-1001",
+  "policy_name": "Procurement and Invoice Verification",
+  "organisation": "ABC Manufacturing",
+  "maximum_unit_price": "1000",
+  "requires_approved_purchase_order": true,
+  "quantity_must_match": true,
+  "value_must_match": true,
+  "requires_prior_approval_for_exception": true,
+  "policy_description": null
+}
+
+FIELD STATUS:
+{
+  "policy_number": "extracted",
+  "policy_name": "extracted",
+  "organisation": "extracted",
+  "maximum_unit_price": "extracted",
+  "requires_approved_purchase_order": "extracted",
+  "quantity_must_match": "extracted",
+  "value_must_match": "extracted",
+  "requires_prior_approval_for_exception": "extracted",
+  "policy_description": "missing"
+}
+
+FIELD EVIDENCE:
+{
+  "policy_number": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Policy Number CP-1001",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "policy_name": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Policy Procurement and Invoice Verification",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "organisation": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Organisation ABC Manufacturing",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "maximum_unit_price": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Maximum Approved Unit Price INR 1000",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "requires_approved_purchase_order": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Invoice must reference an approved purchase order.",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "quantity_must_match": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Invoice quantity must match the approved purchase order.",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "value_must_match": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Invoice value must match the approved purchase order.",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "requires_prior_approval_for_exception": [
+    {
+      "source_document": "CP-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Any price or value exception requires prior approval.",
+      "document_id": "DOC-CP-1001",
+      "vector_id": null,
+      "evidence_id": "b6daa4610d27a3a032671f61",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 379,
+        "source": "CP-1001.docx"
+      }
+    }
+  ],
+  "policy_description": []
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+
+--------------------------------------------------------------------------------
+FILE: contract_CT-1001_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week5\contract_CT-1001_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: contract
+SOURCE DOCUMENT: CT-1001.docx
+
+FIELDS:
+{
+  "contract_number": "CT-1001",
+  "party_a": "Organisation ABC Manufacturing",
+  "party_b": "Supplier XYZ Supplies",
+  "effective_date": "2026-11-01",
+  "expiry_date": "2026-12-31",
+  "renewal_date": "2026-12-31",
+  "contract_value": null,
+  "unit_price": "1000",
+  "payment_terms": "30 days",
+  "termination_clause": null
+}
+
+FIELD STATUS:
+{
+  "contract_number": "extracted",
+  "party_a": "extracted",
+  "party_b": "extracted",
+  "effective_date": "extracted",
+  "expiry_date": "extracted",
+  "renewal_date": "extracted",
+  "contract_value": "missing",
+  "unit_price": "extracted",
+  "payment_terms": "extracted",
+  "termination_clause": "missing"
+}
+
+FIELD EVIDENCE:
+{
+  "contract_number": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Contract Number CT-1001",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "party_a": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Organisation ABC Manufacturing",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "party_b": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Supplier XYZ Supplies",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "effective_date": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Contract Start Date 01 November 2026",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "expiry_date": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Renewal Date 31 December 2026",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "renewal_date": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Renewal Date 31 December 2026",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "contract_value": [],
+  "unit_price": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Contracted Unit Price INR 1000",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "payment_terms": [
+    {
+      "source_document": "CT-1001.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Payment Terms 30 days",
+      "document_id": "DOC-CT-1001",
+      "vector_id": null,
+      "evidence_id": "23a7121df7a3680556b32666",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 243,
+        "source": "CT-1001.docx"
+      }
+    }
+  ],
+  "termination_clause": []
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings']
+
+--------------------------------------------------------------------------------
+FILE: contract_CT-1001-V1_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week6\extractions\enriched\contract_CT-1001-V1_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings', 'comparison_enrichment']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: contract
+SOURCE DOCUMENT: CT-1001-V1.docx
+
+FIELDS:
+{
+  "contract_number": "CT-1001",
+  "party_a": null,
+  "party_b": null,
+  "effective_date": null,
+  "expiry_date": null,
+  "renewal_date": "2027-01-01",
+  "contract_value": null,
+  "unit_price": null,
+  "payment_terms": "30 days",
+  "termination_clause": null,
+  "maximum_unit_price": "1000",
+  "currency": "INR",
+  "audit_clause": null,
+  "confidentiality_clause": "Both parties shall maintain confidentiality."
+}
+
+FIELD STATUS:
+{
+  "contract_number": "extracted",
+  "party_a": "missing",
+  "party_b": "missing",
+  "effective_date": "missing",
+  "expiry_date": "missing",
+  "renewal_date": "extracted",
+  "contract_value": "missing",
+  "unit_price": "missing",
+  "payment_terms": "extracted",
+  "termination_clause": "missing",
+  "maximum_unit_price": "extracted",
+  "currency": "extracted",
+  "audit_clause": "confirmed_absent",
+  "confidentiality_clause": "extracted"
+}
+
+FIELD EVIDENCE:
+{
+  "contract_number": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Contract Number CT-1001",
+      "document_id": "DOC-CT-1001-V1",
+      "vector_id": null,
+      "evidence_id": "5842cba19e3a7fba33ddccbe",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 190,
+        "source": "CT-1001-V1.docx"
+      }
+    }
+  ],
+  "party_a": [],
+  "party_b": [],
+  "effective_date": [],
+  "expiry_date": [],
+  "renewal_date": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Renewal Date 2027-01-01",
+      "document_id": "DOC-CT-1001-V1",
+      "vector_id": null,
+      "evidence_id": "5842cba19e3a7fba33ddccbe",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 190,
+        "source": "CT-1001-V1.docx"
+      }
+    }
+  ],
+  "contract_value": [],
+  "unit_price": [],
+  "payment_terms": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "document_id": "DOC-CT-1001-V1",
+      "source_quote": "Payment Terms 30 days",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 141,
+      "end_index": 162
+    }
+  ],
+  "termination_clause": [],
+  "maximum_unit_price": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "document_id": "DOC-CT-1001-V1",
+      "source_quote": "Maximum Unit Price INR 1000",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 163,
+      "end_index": 190
+    }
+  ],
+  "currency": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "document_id": "DOC-CT-1001-V1",
+      "source_quote": "Currency INR",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 33,
+      "end_index": 45
+    }
+  ],
+  "audit_clause": [],
+  "confidentiality_clause": [
+    {
+      "source_document": "CT-1001-V1.docx",
+      "document_id": "DOC-CT-1001-V1",
+      "source_quote": "Confidentiality Both parties shall maintain confidentiality.",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 46,
+      "end_index": 106
+    }
+  ]
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings', 'comparison_enrichment']
+
+--------------------------------------------------------------------------------
+FILE: contract_CT-1001-V2_extraction.json
+PATH: C:\Projects\Enterprise-AI-Knowledge-Assistant\evaluation\results\week6\extractions\enriched\contract_CT-1001-V2_extraction.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings', 'comparison_enrichment']
+EXTRACTION ROOT: []
+DOCUMENT TYPE: contract
+SOURCE DOCUMENT: CT-1001-V2.docx
+
+FIELDS:
+{
+  "contract_number": "CT-1001",
+  "party_a": null,
+  "party_b": null,
+  "effective_date": null,
+  "expiry_date": null,
+  "renewal_date": "2027-04-01",
+  "contract_value": null,
+  "unit_price": null,
+  "payment_terms": "45 days",
+  "termination_clause": null,
+  "maximum_unit_price": "1100",
+  "currency": "INR",
+  "audit_clause": "Annual compliance audit required.",
+  "confidentiality_clause": "Both parties shall maintain confidentiality."
+}
+
+FIELD STATUS:
+{
+  "contract_number": "extracted",
+  "party_a": "missing",
+  "party_b": "missing",
+  "effective_date": "missing",
+  "expiry_date": "missing",
+  "renewal_date": "extracted",
+  "contract_value": "missing",
+  "unit_price": "missing",
+  "payment_terms": "extracted",
+  "termination_clause": "missing",
+  "maximum_unit_price": "extracted",
+  "currency": "extracted",
+  "audit_clause": "extracted",
+  "confidentiality_clause": "extracted"
+}
+
+FIELD EVIDENCE:
+{
+  "contract_number": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Contract Number CT-1001",
+      "document_id": "DOC-CT-1001-V2",
+      "vector_id": null,
+      "evidence_id": "31d7c90a7e6586101105b885",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 237,
+        "source": "CT-1001-V2.docx"
+      }
+    }
+  ],
+  "party_a": [],
+  "party_b": [],
+  "effective_date": [],
+  "expiry_date": [],
+  "renewal_date": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "page_number": null,
+      "chunk_id": 1,
+      "source_quote": "Renewal Date 2027-04-01",
+      "document_id": "DOC-CT-1001-V2",
+      "vector_id": null,
+      "evidence_id": "31d7c90a7e6586101105b885",
+      "source_location": {
+        "page": null,
+        "slide": null,
+        "paragraph": null,
+        "table": null,
+        "sheet": null,
+        "cell_range": null,
+        "start_index": 0,
+        "end_index": 237,
+        "source": "CT-1001-V2.docx"
+      }
+    }
+  ],
+  "contract_value": [],
+  "unit_price": [],
+  "payment_terms": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "document_id": "DOC-CT-1001-V2",
+      "source_quote": "Payment Terms 45 days",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 141,
+      "end_index": 162
+    }
+  ],
+  "termination_clause": [],
+  "maximum_unit_price": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "document_id": "DOC-CT-1001-V2",
+      "source_quote": "Maximum Unit Price INR 1100",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 163,
+      "end_index": 190
+    }
+  ],
+  "currency": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "document_id": "DOC-CT-1001-V2",
+      "source_quote": "Currency INR",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 33,
+      "end_index": 45
+    }
+  ],
+  "audit_clause": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "document_id": "DOC-CT-1001-V2",
+      "source_quote": "Audit Clause Annual compliance audit required.",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 191,
+      "end_index": 237
+    }
+  ],
+  "confidentiality_clause": [
+    {
+      "source_document": "CT-1001-V2.docx",
+      "document_id": "DOC-CT-1001-V2",
+      "source_quote": "Confidentiality Both parties shall maintain confidentiality.",
+      "page_number": null,
+      "chunk_id": null,
+      "vector_id": null,
+      "start_index": 46,
+      "end_index": 106
+    }
+  ]
+}
+
+OTHER ENVELOPE KEYS:
+['document_type', 'schema_version', 'source_document', 'extraction_status', 'fields', 'field_status', 'field_evidence', 'validation_errors', 'extraction_warnings', 'validation_status', 'missing_required_fields', 'document_id', 'traceability_status', 'traced_passage_count', 'evidence_warnings', 'comparison_enrichment']
+
+================================================================================
+SECTION B: COMPARISON JSON STRUCTURES
+================================================================================
+
+--------------------------------------------------------------------------------
+FILE: W6C001.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['case_id', 'mode', 'baseline', 'targets', 'pair_order_passed', 'passed', 'checks', 'evidence_metrics', 'comparison']
+
+COMPARISON PREVIEW:
+{
+  "case_id": "W6C001",
+  "mode": "version",
+  "baseline": "PO-1001-V1",
+  "targets": [
+    "PO-1001-V2"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "unit_price",
+      "target_document": "PO-1001-V2",
+      "expected": {
+        "category": "modified",
+        "delta": "100"
+      },
+      "actual": {
+        "field_name": "unit_price",
+        "category": "modified",
+        "old_value": "1000",
+        "new_value": "1100",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "100",
+        "percentage_change": "10.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Unit Price INR 1000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V2.docx",
+            "quotation": "Unit Price INR 1100",
+            "document_id": "DOC-PO-1001-V2",
+            "evidence_id": "fe301b7f824b9515760b6646",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "unit_price: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "total_amount",
+      "target_document": "PO-1001-V2",
+      "expected": {
+        "category": "modified",
+        "delta": "10000"
+      },
+      "actual": {
+        "field_name": "total_amount",
+        "category": "modified",
+        "old_value": "100000",
+        "new_value": "110000",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "10000",
+        "percentage_change": "10.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Total Amount INR 100000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V2.docx",
+            "quotation": "Total Amount INR 110000",
+            "document_id": "DOC-PO-1001-V2",
+            "evidence_id": "fe301b7f824b9515760b6646",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "total_amount: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "quantity",
+      "target_document": "PO-1001-V2",
+      "expected": {
+        "category": "unchanged"
+      },
+      "actual": {
+        "field_name": "quantity",
+        "category": "unchanged",
+        "old_value": "100",
+        "new_value": "100",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "0",
+        "percentage_change": "0.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Quantity 100",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V2.docx",
+            "quotation": "Quantity 100",
+            "document_id": "DOC-PO-1001-V2",
+            "evidence_id": "fe301b7f824b9515760b6646",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "quantity: unchanged"
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 15,
+    "verified_evidence_records": 15,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 2,
+    "significant_changes_with_verified_quotes": 2,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "version",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "PO-1001-V1",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V1.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "PO-1001-V2",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V2.docx",
+          "version": 2,
+          "schema_version": "1.0"
+        },
+        "mode": "version",
+        "changes": [
+          {
+            "field_name": "buyer_name",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": "ABC Technologies",
+            "old_state": "missing",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V2.docx",
+                "quotation": "Supplier Name ABC Technologies",
+                "document_id": "DOC-PO-1001-V2",
+                "evidence_id": "fe301b7f824b9515760b6646",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V2.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V2",
+                "evidence_id": "fe301b7f824b9515760b6646",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "delivery_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "_remaining_items": 8
+          }
+        ],
+        "summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "unchanged": 5,
+          "contradiction": 0,
+          "uncertain": 4
+        },
+        "implications": []
+      }
+    ]
+  }
+}
+
+COMPARISON RECORD PATHS:
+
+ARRAY PATH: ['checks']
+RECORD COUNT: 3
+RECORD KEYS: ['actual', 'category_passed', 'delta_passed', 'delta_required', 'expected', 'field', 'passed', 'percentage_passed', 'percentage_required', 'target_document']
+RECORD 0: {'field': 'unit_price'}
+RECORD 1: {'field': 'total_amount'}
+RECORD 2: {'field': 'quantity'}
+
+ARRAY PATH: ['checks', 0, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 0, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 2, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 2, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons']
+RECORD COUNT: 1
+RECORD KEYS: ['baseline', 'changes', 'implications', 'mode', 'summary', 'target']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes']
+RECORD COUNT: 11
+RECORD KEYS: ['category', 'delta', 'explanation', 'field_name', 'new_evidence', 'new_state', 'new_value', 'old_evidence', 'old_state', 'old_value', 'percentage_change', 'review_reasons', 'review_required']
+RECORD 0: {'field_name': 'buyer_name', 'category': 'uncertain'}
+RECORD 1: {'field_name': 'currency', 'category': 'unchanged'}
+RECORD 2: {'field_name': 'delivery_date', 'category': 'uncertain'}
+RECORD 3: {'field_name': 'item_description', 'category': 'uncertain'}
+RECORD 4: {'field_name': 'payment_terms', 'category': 'unchanged'}
+RECORD 5: {'field_name': 'po_date', 'category': 'uncertain'}
+RECORD 6: {'field_name': 'po_number', 'category': 'unchanged'}
+RECORD 7: {'field_name': 'quantity', 'category': 'unchanged'}
+RECORD 8: {'field_name': 'supplier_name', 'category': 'unchanged'}
+RECORD 9: {'field_name': 'total_amount', 'category': 'modified'}
+RECORD 10: {'field_name': 'unit_price', 'category': 'modified'}
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 0, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 6, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 6, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 8, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 8, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 9, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 9, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+--------------------------------------------------------------------------------
+FILE: W6C002.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['case_id', 'mode', 'baseline', 'targets', 'pair_order_passed', 'passed', 'checks', 'evidence_metrics', 'comparison']
+
+COMPARISON PREVIEW:
+{
+  "case_id": "W6C002",
+  "mode": "version",
+  "baseline": "PO-1001-V1",
+  "targets": [
+    "PO-1001-V3"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "unit_price",
+      "target_document": "PO-1001-V3",
+      "expected": {
+        "category": "modified",
+        "delta": "150"
+      },
+      "actual": {
+        "field_name": "unit_price",
+        "category": "modified",
+        "old_value": "1000",
+        "new_value": "1150",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "150",
+        "percentage_change": "15.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Unit Price INR 1000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V3.docx",
+            "quotation": "Unit Price INR 1150",
+            "document_id": "DOC-PO-1001-V3",
+            "evidence_id": "8a701450a98c7ed2ebdaade9",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "unit_price: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "total_amount",
+      "target_document": "PO-1001-V3",
+      "expected": {
+        "category": "modified",
+        "delta": "15000"
+      },
+      "actual": {
+        "field_name": "total_amount",
+        "category": "modified",
+        "old_value": "100000",
+        "new_value": "115000",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "15000",
+        "percentage_change": "15.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001-V1.docx",
+            "quotation": "Total Amount INR 100000",
+            "document_id": "DOC-PO-1001-V1",
+            "evidence_id": "1266482ab7a5a74259982edc",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "PO-1001-V3.docx",
+            "quotation": "Total Amount INR 115000",
+            "document_id": "DOC-PO-1001-V3",
+            "evidence_id": "8a701450a98c7ed2ebdaade9",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "total_amount: modified"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 14,
+    "verified_evidence_records": 14,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 2,
+    "significant_changes_with_verified_quotes": 2,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "version",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "PO-1001-V1",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V1.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "PO-1001-V3",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001-V3.docx",
+          "version": 3,
+          "schema_version": "1.0"
+        },
+        "mode": "version",
+        "changes": [
+          {
+            "field_name": "buyer_name",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001-V1.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V1",
+                "evidence_id": "1266482ab7a5a74259982edc",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "PO-1001-V3.docx",
+                "quotation": "Currency INR",
+                "document_id": "DOC-PO-1001-V3",
+                "evidence_id": "8a701450a98c7ed2ebdaade9",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 177,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "delivery_date",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": null,
+            "old_state": "missing",
+            "new_state": "missing",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "_remaining_items": 8
+          }
+        ],
+        "summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 2,
+          "unchanged": 5,
+          "contradiction": 0,
+          "uncertain": 4
+        },
+        "implications": []
+      }
+    ]
+  }
+}
+
+COMPARISON RECORD PATHS:
+
+ARRAY PATH: ['checks']
+RECORD COUNT: 2
+RECORD KEYS: ['actual', 'category_passed', 'delta_passed', 'delta_required', 'expected', 'field', 'passed', 'percentage_passed', 'percentage_required', 'target_document']
+RECORD 0: {'field': 'unit_price'}
+RECORD 1: {'field': 'total_amount'}
+
+ARRAY PATH: ['checks', 0, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 0, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons']
+RECORD COUNT: 1
+RECORD KEYS: ['baseline', 'changes', 'implications', 'mode', 'summary', 'target']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes']
+RECORD COUNT: 11
+RECORD KEYS: ['category', 'delta', 'explanation', 'field_name', 'new_evidence', 'new_state', 'new_value', 'old_evidence', 'old_state', 'old_value', 'percentage_change', 'review_reasons', 'review_required']
+RECORD 0: {'field_name': 'buyer_name', 'category': 'uncertain'}
+RECORD 1: {'field_name': 'currency', 'category': 'unchanged'}
+RECORD 2: {'field_name': 'delivery_date', 'category': 'uncertain'}
+RECORD 3: {'field_name': 'item_description', 'category': 'uncertain'}
+RECORD 4: {'field_name': 'payment_terms', 'category': 'unchanged'}
+RECORD 5: {'field_name': 'po_date', 'category': 'uncertain'}
+RECORD 6: {'field_name': 'po_number', 'category': 'unchanged'}
+RECORD 7: {'field_name': 'quantity', 'category': 'unchanged'}
+RECORD 8: {'field_name': 'supplier_name', 'category': 'unchanged'}
+RECORD 9: {'field_name': 'total_amount', 'category': 'modified'}
+RECORD 10: {'field_name': 'unit_price', 'category': 'modified'}
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 6, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 6, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 8, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 8, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 9, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 9, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+--------------------------------------------------------------------------------
+FILE: W6C003.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['case_id', 'mode', 'baseline', 'targets', 'pair_order_passed', 'passed', 'checks', 'evidence_metrics', 'comparison']
+
+COMPARISON PREVIEW:
+{
+  "case_id": "W6C003",
+  "mode": "version",
+  "baseline": "CT-1001-V1",
+  "targets": [
+    "CT-1001-V2"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "renewal_date",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "modified"
+      },
+      "actual": {
+        "field_name": "renewal_date",
+        "category": "modified",
+        "old_value": "2027-01-01",
+        "new_value": "2027-04-01",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [
+          {
+            "source_document": "CT-1001-V1.docx",
+            "quotation": "Renewal Date 2027-01-01",
+            "document_id": "DOC-CT-1001-V1",
+            "evidence_id": "5842cba19e3a7fba33ddccbe",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 190,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Renewal Date 2027-04-01",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": "31d7c90a7e6586101105b885",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 237,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": false,
+        "review_reasons": [],
+        "explanation": "renewal_date: modified"
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "payment_terms",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "modified"
+      },
+      "actual": {
+        "field_name": "payment_terms",
+        "category": "modified",
+        "old_value": "30 days",
+        "new_value": "45 days",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [
+          {
+            "source_document": "CT-1001-V1.docx",
+            "quotation": "Payment Terms 30 days",
+            "document_id": "DOC-CT-1001-V1",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Payment Terms 45 days",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "Baseline chunk reference is unavailable.",
+          "Target chunk reference is unavailable."
+        ],
+        "explanation": "payment_terms: modified"
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "audit_clause",
+      "target_document": "CT-1001-V2",
+      "expected": {
+        "category": "added"
+      },
+      "actual": {
+        "field_name": "audit_clause",
+        "category": "added",
+        "old_value": null,
+        "new_value": "Annual compliance audit required.",
+        "old_state": "confirmed_absent",
+        "new_state": "present",
+        "delta": null,
+        "percentage_change": null,
+        "old_evidence": [],
+        "new_evidence": [
+          {
+            "source_document": "CT-1001-V2.docx",
+            "quotation": "Audit Clause Annual compliance audit required.",
+            "document_id": "DOC-CT-1001-V2",
+            "evidence_id": null,
+            "chunk_id": null,
+            "vector_id": null,
+            "page": null,
+            "start_index": 191,
+            "end_index": 237,
+            "offset_scope": "quotation",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [
+          "Baseline absence requires reviewed document coverage.",
+          "Target chunk reference is unavailable."
+        ],
+        "explanation": ""
+      },
+      "category_passed": true,
+      "delta_required": false,
+      "delta_passed": null,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 13,
+    "verified_evidence_records": 13,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 4,
+    "significant_changes_with_verified_quotes": 4,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "version",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "CT-1001-V1",
+          "logical_document_id": "CT-1001",
+          "document_type": "contract",
+          "source_document": "CT-1001-V1.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "CT-1001-V2",
+          "logical_document_id": "CT-1001",
+          "document_type": "contract",
+          "source_document": "CT-1001-V2.docx",
+          "version": 2,
+          "schema_version": "1.0"
+        },
+        "mode": "version",
+        "changes": [
+          {
+            "field_name": "audit_clause",
+            "category": "added",
+            "old_value": null,
+            "new_value": "Annual compliance audit required.",
+            "old_state": "confirmed_absent",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Audit Clause Annual compliance audit required.",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 191,
+                "end_index": 237,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Baseline absence requires reviewed document coverage.",
+              "Target chunk reference is unavailable."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "confidentiality_clause",
+            "category": "unchanged",
+            "old_value": "Both parties shall maintain confidentiality.",
+            "new_value": "Both parties shall maintain confidentiality.",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 46,
+                "end_index": 106,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": null,
+                "chunk_id": null,
+                "vector_id": null,
+                "page": null,
+                "start_index": 46,
+                "end_index": 106,
+                "offset_scope": "quotation",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "confidentiality_clause: unchanged"
+          },
+          {
+            "field_name": "contract_number",
+            "category": "unchanged",
+            "old_value": "CT-1001",
+            "new_value": "CT-1001",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "CT-1001-V1.docx",
+                "quotation": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001-V1",
+                "evidence_id": "5842cba19e3a7fba33ddccbe",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 190,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "CT-1001-V2.docx",
+                "quotation": "Contract Number CT-1001",
+                "document_id": "DOC-CT-1001-V2",
+                "evidence_id": "31d7c90a7e6586101105b885",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 237,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "contract_number: unchanged"
+          },
+          {
+            "_remaining_items": 11
+          }
+        ],
+        "summary": {
+          "added": 1,
+          "removed": 0,
+          "modified": 3,
+          "unchanged": 3,
+          "contradiction": 0,
+          "uncertain": 7
+        },
+        "implications": []
+      }
+    ]
+  }
+}
+
+COMPARISON RECORD PATHS:
+
+ARRAY PATH: ['checks']
+RECORD COUNT: 3
+RECORD KEYS: ['actual', 'category_passed', 'delta_passed', 'delta_required', 'expected', 'field', 'passed', 'percentage_passed', 'percentage_required', 'target_document']
+RECORD 0: {'field': 'renewal_date'}
+RECORD 1: {'field': 'payment_terms'}
+RECORD 2: {'field': 'audit_clause'}
+
+ARRAY PATH: ['checks', 0, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 0, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 2, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons']
+RECORD COUNT: 1
+RECORD KEYS: ['baseline', 'changes', 'implications', 'mode', 'summary', 'target']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes']
+RECORD COUNT: 14
+RECORD KEYS: ['category', 'delta', 'explanation', 'field_name', 'new_evidence', 'new_state', 'new_value', 'old_evidence', 'old_state', 'old_value', 'percentage_change', 'review_reasons', 'review_required']
+RECORD 0: {'field_name': 'audit_clause', 'category': 'added'}
+RECORD 1: {'field_name': 'confidentiality_clause', 'category': 'unchanged'}
+RECORD 2: {'field_name': 'contract_number', 'category': 'unchanged'}
+RECORD 3: {'field_name': 'contract_value', 'category': 'uncertain'}
+RECORD 4: {'field_name': 'currency', 'category': 'unchanged'}
+RECORD 5: {'field_name': 'effective_date', 'category': 'uncertain'}
+RECORD 6: {'field_name': 'expiry_date', 'category': 'uncertain'}
+RECORD 7: {'field_name': 'maximum_unit_price', 'category': 'modified'}
+RECORD 8: {'field_name': 'party_a', 'category': 'uncertain'}
+RECORD 9: {'field_name': 'party_b', 'category': 'uncertain'}
+RECORD 10: {'field_name': 'payment_terms', 'category': 'modified'}
+RECORD 11: {'field_name': 'renewal_date', 'category': 'modified'}
+RECORD 12: {'field_name': 'termination_clause', 'category': 'uncertain'}
+RECORD 13: {'field_name': 'unit_price', 'category': 'uncertain'}
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 0, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 2, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 2, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 7, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 10, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 11, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 11, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+--------------------------------------------------------------------------------
+FILE: W6C004.json
+TOP-LEVEL TYPE: dict
+TOP-LEVEL KEYS: ['case_id', 'mode', 'baseline', 'targets', 'pair_order_passed', 'passed', 'checks', 'evidence_metrics', 'comparison']
+
+COMPARISON PREVIEW:
+{
+  "case_id": "W6C004",
+  "mode": "cross_document",
+  "baseline": "PO-1001",
+  "targets": [
+    "INV-1001"
+  ],
+  "pair_order_passed": true,
+  "passed": true,
+  "checks": [
+    {
+      "field": "unit_price",
+      "target_document": "INV-1001",
+      "expected": {
+        "category": "contradiction",
+        "delta": "200"
+      },
+      "actual": {
+        "field_name": "unit_price",
+        "category": "contradiction",
+        "old_value": "1000",
+        "new_value": "1200",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "200",
+        "percentage_change": "20.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001.docx",
+            "quotation": "Unit Price INR 1000",
+            "document_id": "DOC-PO-1001",
+            "evidence_id": "fb8b8690c10761c6550e2f05",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "INV-1001.docx",
+            "quotation": "Unit Price INR 1200",
+            "document_id": "DOC-INV-1001",
+            "evidence_id": "3ded58e302820ec11336e8de",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [],
+        "explanation": "unit_price: contradiction"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    },
+    {
+      "field": "total_amount",
+      "target_document": "INV-1001",
+      "expected": {
+        "category": "contradiction",
+        "delta": "20000"
+      },
+      "actual": {
+        "field_name": "total_amount",
+        "category": "contradiction",
+        "old_value": "100000",
+        "new_value": "120000",
+        "old_state": "present",
+        "new_state": "present",
+        "delta": "20000",
+        "percentage_change": "20.00",
+        "old_evidence": [
+          {
+            "source_document": "PO-1001.docx",
+            "quotation": "Total Amount INR 100000",
+            "document_id": "DOC-PO-1001",
+            "evidence_id": "fb8b8690c10761c6550e2f05",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "new_evidence": [
+          {
+            "source_document": "INV-1001.docx",
+            "quotation": "Total Amount INR 120000",
+            "document_id": "DOC-INV-1001",
+            "evidence_id": "3ded58e302820ec11336e8de",
+            "chunk_id": 1,
+            "vector_id": null,
+            "page": null,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_scope": "chunk",
+            "verified": true
+          }
+        ],
+        "review_required": true,
+        "review_reasons": [],
+        "explanation": "total_amount: contradiction"
+      },
+      "category_passed": true,
+      "delta_required": true,
+      "delta_passed": true,
+      "percentage_required": false,
+      "percentage_passed": null,
+      "passed": true
+    }
+  ],
+  "evidence_metrics": {
+    "total_evidence_records": 11,
+    "verified_evidence_records": 11,
+    "unverified_evidence_records": 0,
+    "evidence_verification_rate": 1.0,
+    "significant_changes": 3,
+    "significant_changes_with_verified_quotes": 3,
+    "verified_quote_coverage_rate": 1.0
+  },
+  "comparison": {
+    "schema_version": "1.0",
+    "mode": "cross_document",
+    "comparison_status": "review_required",
+    "comparisons": [
+      {
+        "baseline": {
+          "document_id": "PO-1001",
+          "logical_document_id": "PO-1001",
+          "document_type": "purchase_order",
+          "source_document": "PO-1001.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "target": {
+          "document_id": "INV-1001",
+          "logical_document_id": "INV-1001",
+          "document_type": "invoice",
+          "source_document": "INV-1001.docx",
+          "version": 1,
+          "schema_version": "1.0"
+        },
+        "mode": "cross_document",
+        "changes": [
+          {
+            "field_name": "currency",
+            "category": "unchanged",
+            "old_value": "INR",
+            "new_value": "INR",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Unit Price INR 1000",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Unit Price INR 1200",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "currency: unchanged"
+          },
+          {
+            "field_name": "purchase_order_number",
+            "category": "uncertain",
+            "old_value": null,
+            "new_value": "PO-1001",
+            "old_state": "missing",
+            "new_state": "present",
+            "delta": null,
+            "percentage_change": null,
+            "old_evidence": [],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Purchase Order Reference PO-1001",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": true,
+            "review_reasons": [
+              "Missing or unreliable field value."
+            ],
+            "explanation": ""
+          },
+          {
+            "field_name": "quantity",
+            "category": "unchanged",
+            "old_value": "100",
+            "new_value": "100",
+            "old_state": "present",
+            "new_state": "present",
+            "delta": "0",
+            "percentage_change": "0.00",
+            "old_evidence": [
+              {
+                "source_document": "PO-1001.docx",
+                "quotation": "Quantity 100 units",
+                "document_id": "DOC-PO-1001",
+                "evidence_id": "fb8b8690c10761c6550e2f05",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 241,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "new_evidence": [
+              {
+                "source_document": "INV-1001.docx",
+                "quotation": "Quantity 100 units",
+                "document_id": "DOC-INV-1001",
+                "evidence_id": "3ded58e302820ec11336e8de",
+                "chunk_id": 1,
+                "vector_id": null,
+                "page": null,
+                "start_index": 0,
+                "end_index": 247,
+                "offset_scope": "chunk",
+                "verified": true
+              }
+            ],
+            "review_required": false,
+            "review_reasons": [],
+            "explanation": "quantity: unchanged"
+          },
+          {
+            "_remaining_items": 3
+          }
+        ],
+        "summary": {
+          "added": 0,
+          "removed": 0,
+          "modified": 0,
+          "unchanged": 2,
+          "contradiction": 3,
+          "uncertain": 1
+        },
+        "implications": [
+          {
+            "code": "UNIT_PRICE_DISCREPANCY",
+            "description": "Invoice unit_price is INR 200 higher than the purchase order. Review pricing and applicable terms. This does not establish wrongdoing or approval status.",
+            "amount": "200",
+            "currency": "INR",
+            "related_fields": [
+              "unit_price"
+            ],
+            "review_required": true
+          },
+          {
+            "code": "TOTAL_AMOUNT_DISCREPANCY",
+            "description": "Invoice total_amount is INR 20000 higher than the purchase order. Review pricing and applicable terms. This does not establish wrongdoing or approval status.",
+            "amount": "20000",
+            "currency": "INR",
+            "related_fields": [
+              "total_amount"
+            ],
+            "review_required": true
+          }
+        ]
+      }
+    ]
+  }
+}
+
+COMPARISON RECORD PATHS:
+
+ARRAY PATH: ['checks']
+RECORD COUNT: 2
+RECORD KEYS: ['actual', 'category_passed', 'delta_passed', 'delta_required', 'expected', 'field', 'passed', 'percentage_passed', 'percentage_required', 'target_document']
+RECORD 0: {'field': 'unit_price'}
+RECORD 1: {'field': 'total_amount'}
+
+ARRAY PATH: ['checks', 0, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 0, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['checks', 1, 'actual', 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons']
+RECORD COUNT: 1
+RECORD KEYS: ['baseline', 'changes', 'implications', 'mode', 'summary', 'target']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes']
+RECORD COUNT: 6
+RECORD KEYS: ['category', 'delta', 'explanation', 'field_name', 'new_evidence', 'new_state', 'new_value', 'old_evidence', 'old_state', 'old_value', 'percentage_change', 'review_reasons', 'review_required']
+RECORD 0: {'field_name': 'currency', 'category': 'unchanged'}
+RECORD 1: {'field_name': 'purchase_order_number', 'category': 'uncertain'}
+RECORD 2: {'field_name': 'quantity', 'category': 'unchanged'}
+RECORD 3: {'field_name': 'supplier_name', 'category': 'contradiction'}
+RECORD 4: {'field_name': 'total_amount', 'category': 'contradiction'}
+RECORD 5: {'field_name': 'unit_price', 'category': 'contradiction'}
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 0, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 0, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 1, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 2, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 2, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 3, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 3, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 4, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 5, 'old_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'changes', 5, 'new_evidence']
+RECORD COUNT: 1
+RECORD KEYS: ['chunk_id', 'document_id', 'end_index', 'evidence_id', 'offset_scope', 'page', 'quotation', 'source_document', 'start_index', 'vector_id', 'verified']
+
+ARRAY PATH: ['comparison', 'comparisons', 0, 'implications']
+RECORD COUNT: 2
+RECORD KEYS: ['amount', 'code', 'currency', 'description', 'related_fields', 'review_required']
+
+================================================================================
+DIAGNOSTIC COMPLETED
+Extraction files inspected: 6
+Comparison files inspected: 4
+================================================================================

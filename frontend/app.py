@@ -23,6 +23,7 @@ from components.extraction import render_extraction
 from components.comparison import (
     render_comparison_view,
 )
+from components.risk import render_risk_view
 
 from api_client import (
     get_health,
@@ -1092,9 +1093,21 @@ elif page == "Document Comparison":
             auth_headers=comparison_auth_headers,
         )
 
+# ==============================================================
+# SECTION 22 - RISK DETECTION
+# ==============================================================
+
+elif page == "Risk & Anomaly Detection":
+
+    render_risk_view(
+
+        get_comparison_api_base_url(),
+
+        get_comparison_auth_headers(),
+    )
 
 # ==============================================================
-# SECTION 22 - UNKNOWN PAGE HANDLER
+# SECTION 23 - UNKNOWN PAGE HANDLER
 # ==============================================================
 
 else:

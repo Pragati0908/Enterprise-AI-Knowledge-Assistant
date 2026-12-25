@@ -1,0 +1,955 @@
+{
+  "schema_version": "1.0",
+  "rule_config_version": "demo-1.0",
+  "as_of_date": "2026-12-21",
+  "assessment_status": "review_required",
+  "document_count": 9,
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 20,
+    "low": 0
+  },
+  "findings": [
+    {
+      "finding_id": "a164e0f522cb26bf4f62",
+      "rule_id": "R006",
+      "category": "deadline",
+      "severity": "high",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "INV-1001"
+      ],
+      "fields": [
+        "due_date"
+      ],
+      "explanation": "due_date has passed relative to the specified assessment date.",
+      "severity_reason": "Within high-priority deadline window.",
+      "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+      "values": {
+        "deadline": "2026-12-05",
+        "days_remaining": -16
+      },
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "due_date",
+          "quotation": "Payment Due 05 December 2026",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": null
+        }
+      ],
+      "evidence_status": "partial_or_unverified",
+      "expected_evidence": [
+        "INV-1001:due_date"
+      ]
+    },
+    {
+      "finding_id": "1ba3ed9b03e6639d988a",
+      "rule_id": "R011",
+      "category": "financial",
+      "severity": "high",
+      "confidence": "high",
+      "review_required": true,
+      "document_ids": [
+        "INV-1001",
+        "PO-1001"
+      ],
+      "fields": [
+        "unit_price"
+      ],
+      "explanation": "Invoice unit_price differs from the linked purchase order.",
+      "severity_reason": "Absolute discrepancy is 20.00% of the purchase order reference.",
+      "recommended_action": "Reconcile the approved purchase order, invoice and any authorized changes.",
+      "values": {
+        "invoice": "1200",
+        "purchase_order": "1000",
+        "signed_delta": "200",
+        "absolute_pct": "20.0",
+        "currency": "INR",
+        "link_basis": "Invoice purchase_order_number matches the extracted PO number PO-1001."
+      },
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1200",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1200",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "INV-1001:unit_price",
+        "PO-1001:unit_price",
+        "INV-1001:currency",
+        "PO-1001:currency"
+      ]
+    },
+    {
+      "finding_id": "b86ff8a85d00314ee55d",
+      "rule_id": "R011",
+      "category": "financial",
+      "severity": "high",
+      "confidence": "high",
+      "review_required": true,
+      "document_ids": [
+        "INV-1001",
+        "PO-1001"
+      ],
+      "fields": [
+        "total_amount"
+      ],
+      "explanation": "Invoice total_amount differs from the linked purchase order.",
+      "severity_reason": "Absolute discrepancy is 20.00% of the purchase order reference.",
+      "recommended_action": "Reconcile the approved purchase order, invoice and any authorized changes.",
+      "values": {
+        "invoice": "120000",
+        "purchase_order": "100000",
+        "signed_delta": "20000",
+        "absolute_pct": "20.0",
+        "currency": "INR",
+        "link_basis": "Invoice purchase_order_number matches the extracted PO number PO-1001."
+      },
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1200",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 120000",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 100000",
+          "source_document": "PO-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "INV-1001:total_amount",
+        "PO-1001:total_amount",
+        "INV-1001:currency",
+        "PO-1001:currency"
+      ]
+    },
+    {
+      "finding_id": "0cf969d5b402732e2172",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "PO-1001-V2"
+      ],
+      "fields": [
+        "po_date"
+      ],
+      "explanation": "Required field po_date is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "PO-1001-V2:po_date"
+      ]
+    },
+    {
+      "finding_id": "1a5816cacb5c46ec2f94",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1"
+      ],
+      "fields": [
+        "effective_date"
+      ],
+      "explanation": "Required field effective_date is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V1:effective_date"
+      ]
+    },
+    {
+      "finding_id": "24bd99e9f0241f50eb50",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "party_b"
+      ],
+      "explanation": "Required field party_b is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V2:party_b"
+      ]
+    },
+    {
+      "finding_id": "4edc796a2c650b085f39",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "PO-1001-V3"
+      ],
+      "fields": [
+        "po_date"
+      ],
+      "explanation": "Required field po_date is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "PO-1001-V3:po_date"
+      ]
+    },
+    {
+      "finding_id": "5cd5dfbe193a78da2873",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1"
+      ],
+      "fields": [
+        "party_b"
+      ],
+      "explanation": "Required field party_b is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V1:party_b"
+      ]
+    },
+    {
+      "finding_id": "8eb4a13ae6d4b8332928",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "effective_date"
+      ],
+      "explanation": "Required field effective_date is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V2:effective_date"
+      ]
+    },
+    {
+      "finding_id": "9db755abbb6ab37e9f71",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "PO-1001-V1"
+      ],
+      "fields": [
+        "po_date"
+      ],
+      "explanation": "Required field po_date is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "PO-1001-V1:po_date"
+      ]
+    },
+    {
+      "finding_id": "c1aa50c4133a1ed717ec",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1"
+      ],
+      "fields": [
+        "party_a"
+      ],
+      "explanation": "Required field party_a is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V1:party_a"
+      ]
+    },
+    {
+      "finding_id": "fffe459ab69396120982",
+      "rule_id": "R001",
+      "category": "missing_information",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "party_a"
+      ],
+      "explanation": "Required field party_a is not reliably extracted.",
+      "severity_reason": "Required data is unavailable; source omission is not established.",
+      "recommended_action": "Inspect the source, correct extraction or obtain the missing information.",
+      "values": {
+        "field_state": "missing"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V2:party_a"
+      ]
+    },
+    {
+      "finding_id": "3604eb0f8a9483b15acf",
+      "rule_id": "R006",
+      "category": "deadline",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001"
+      ],
+      "fields": [
+        "renewal_date"
+      ],
+      "explanation": "renewal_date is upcoming relative to the specified assessment date.",
+      "severity_reason": "Within configured warning window.",
+      "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+      "values": {
+        "deadline": "2026-12-31",
+        "days_remaining": 10
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 31 December 2026",
+          "source_document": "CT-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk",
+          "upstream_verified": null
+        }
+      ],
+      "evidence_status": "partial_or_unverified",
+      "expected_evidence": [
+        "CT-1001:renewal_date"
+      ]
+    },
+    {
+      "finding_id": "ac3007be742cbc4163a4",
+      "rule_id": "R006",
+      "category": "deadline",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001"
+      ],
+      "fields": [
+        "expiry_date"
+      ],
+      "explanation": "expiry_date is upcoming relative to the specified assessment date.",
+      "severity_reason": "Within configured warning window.",
+      "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+      "values": {
+        "deadline": "2026-12-31",
+        "days_remaining": 10
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001",
+          "field": "expiry_date",
+          "quotation": "Renewal Date 31 December 2026",
+          "source_document": "CT-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk",
+          "upstream_verified": null
+        }
+      ],
+      "evidence_status": "partial_or_unverified",
+      "expected_evidence": [
+        "CT-1001:expiry_date"
+      ]
+    },
+    {
+      "finding_id": "ea5ec561d8aaeaccd472",
+      "rule_id": "R006",
+      "category": "deadline",
+      "severity": "medium",
+      "confidence": "high",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1"
+      ],
+      "fields": [
+        "renewal_date"
+      ],
+      "explanation": "renewal_date is upcoming relative to the specified assessment date.",
+      "severity_reason": "Within configured warning window.",
+      "recommended_action": "Check status, amendments and outstanding obligations; assign an owner.",
+      "values": {
+        "deadline": "2027-01-01",
+        "days_remaining": 11
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001-V1",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 2027-01-01",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 190,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "CT-1001-V1:renewal_date"
+      ]
+    },
+    {
+      "finding_id": "263c0ddf078823a0953d",
+      "rule_id": "R008",
+      "category": "compliance",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CP-1001",
+        "INV-1001"
+      ],
+      "fields": [
+        "price_limit"
+      ],
+      "explanation": "Applicability of price_limit relationship is not established.",
+      "severity_reason": "No defensible basis for applying a cross-document rule.",
+      "recommended_action": "Confirm document linkage, effective dates, scope, amendments and approvals.",
+      "values": {
+        "relationship": "price_limit"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": []
+    },
+    {
+      "finding_id": "c592b6858cefc207a96d",
+      "rule_id": "R008",
+      "category": "compliance",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001",
+        "INV-1001"
+      ],
+      "fields": [
+        "price_limit"
+      ],
+      "explanation": "Applicability of price_limit relationship is not established.",
+      "severity_reason": "No defensible basis for applying a cross-document rule.",
+      "recommended_action": "Confirm document linkage, effective dates, scope, amendments and approvals.",
+      "values": {
+        "relationship": "price_limit"
+      },
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": []
+    },
+    {
+      "finding_id": "bc0c287fe810483db29f",
+      "rule_id": "R014",
+      "category": "contradiction",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "INV-1001",
+        "PO-1001"
+      ],
+      "fields": [
+        "supplier_name"
+      ],
+      "explanation": "Week 6 reports a contradiction requiring review.",
+      "severity_reason": "Text differences or extraction labels may explain the finding.",
+      "recommended_action": "Inspect both quotations, align field meanings and confirm the relationship.",
+      "values": {
+        "old_value": "XYZ Supplies",
+        "new_value": "Supplier XYZ Supplies"
+      },
+      "evidence": [
+        {
+          "document_id": "PO-1001",
+          "field": "supplier_name",
+          "quotation": "Supplier XYZ Supplies",
+          "source_document": "PO-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "supplier_name",
+          "quotation": "Supplier XYZ Supplies",
+          "source_document": "INV-1001.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "INV-1001:supplier_name",
+        "PO-1001:supplier_name"
+      ]
+    },
+    {
+      "finding_id": "26236e582aa94ed3eefe",
+      "rule_id": "R015",
+      "category": "change",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1",
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "audit_clause"
+      ],
+      "explanation": "Week 6 reports a material added change in audit_clause.",
+      "severity_reason": "A material version change warrants business review; it is not a confirmed contradiction.",
+      "recommended_action": "Review contractual impact and approval of the revised version.",
+      "values": {
+        "old_value": null,
+        "new_value": "Annual compliance audit required."
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001-V2",
+          "field": "audit_clause",
+          "quotation": "Audit Clause Annual compliance audit required.",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": null,
+          "end_index": null,
+          "offset_type": null,
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "audit_clause",
+          "quotation": "Audit Clause Annual compliance audit required.",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": 191,
+          "end_index": 237,
+          "offset_type": "quotation",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "partial_or_unverified",
+      "expected_evidence": [
+        "CT-1001-V1:audit_clause",
+        "CT-1001-V2:audit_clause"
+      ]
+    },
+    {
+      "finding_id": "6f79ea692ff2d5cd3e15",
+      "rule_id": "R015",
+      "category": "change",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1",
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "payment_terms"
+      ],
+      "explanation": "Week 6 reports a material modified change in payment_terms.",
+      "severity_reason": "A material version change warrants business review; it is not a confirmed contradiction.",
+      "recommended_action": "Review contractual impact and approval of the revised version.",
+      "values": {
+        "old_value": "30 days",
+        "new_value": "45 days"
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001-V1",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": null,
+          "end_index": null,
+          "offset_type": null,
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 45 days",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": null,
+          "end_index": null,
+          "offset_type": null,
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": 141,
+          "end_index": 162,
+          "offset_type": "quotation",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 45 days",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": 141,
+          "end_index": 162,
+          "offset_type": "quotation",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "CT-1001-V1:payment_terms",
+        "CT-1001-V2:payment_terms"
+      ]
+    },
+    {
+      "finding_id": "ced06931dc76322c1d80",
+      "rule_id": "R015",
+      "category": "change",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1",
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "maximum_unit_price"
+      ],
+      "explanation": "Week 6 reports a material modified change in maximum_unit_price.",
+      "severity_reason": "A material version change warrants business review; it is not a confirmed contradiction.",
+      "recommended_action": "Review contractual impact and approval of the revised version.",
+      "values": {
+        "old_value": "1000",
+        "new_value": "1100"
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001-V1",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1000",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": null,
+          "end_index": null,
+          "offset_type": null,
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1100",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": null,
+          "end_index": null,
+          "offset_type": null,
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1000",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": 163,
+          "end_index": 190,
+          "offset_type": "quotation",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1100",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": null,
+          "start_index": 163,
+          "end_index": 190,
+          "offset_type": "quotation",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "CT-1001-V1:maximum_unit_price",
+        "CT-1001-V2:maximum_unit_price"
+      ]
+    },
+    {
+      "finding_id": "f93b751cb95544311248",
+      "rule_id": "R015",
+      "category": "change",
+      "severity": "medium",
+      "confidence": "medium",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1",
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "renewal_date"
+      ],
+      "explanation": "Week 6 reports a material modified change in renewal_date.",
+      "severity_reason": "A material version change warrants business review; it is not a confirmed contradiction.",
+      "recommended_action": "Review contractual impact and approval of the revised version.",
+      "values": {
+        "old_value": "2027-01-01",
+        "new_value": "2027-04-01"
+      },
+      "evidence": [
+        {
+          "document_id": "CT-1001-V1",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 2027-01-01",
+          "source_document": "CT-1001-V1.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 190,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 2027-04-01",
+          "source_document": "CT-1001-V2.docx",
+          "page": null,
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 237,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ],
+      "evidence_status": "upstream_verified_quotes",
+      "expected_evidence": [
+        "CT-1001-V1:renewal_date",
+        "CT-1001-V2:renewal_date"
+      ]
+    },
+    {
+      "finding_id": "271066585f03c2369d98",
+      "rule_id": "R016",
+      "category": "data_quality",
+      "severity": "medium",
+      "confidence": "low",
+      "review_required": true,
+      "document_ids": [
+        "CT-1001-V1",
+        "CT-1001-V2"
+      ],
+      "fields": [
+        "unit_price"
+      ],
+      "explanation": "Week 6 marks a decision-relevant comparison as uncertain.",
+      "severity_reason": "Extraction uncertainty prevents a definitive risk conclusion.",
+      "recommended_action": "Verify the corresponding source passages and correct the comparison input.",
+      "values": {},
+      "evidence": [],
+      "evidence_status": "unavailable",
+      "expected_evidence": [
+        "CT-1001-V1:unit_price",
+        "CT-1001-V2:unit_price"
+      ]
+    }
+  ],
+  "limitations": [
+    "Rules assess the supplied snapshots and reviewed links; they do not authenticate them.",
+    "Evidence verification labels are inherited from upstream, not independently reproduced.",
+    "No findings is not a clearance decision; only covered rules and supplied fields were assessed.",
+    "Demo thresholds are not approved policy; duplicate candidates are not confirmed duplicate payments.",
+    "Related amount/price findings are not additive financial exposure."
+  ]
+}

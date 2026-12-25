@@ -1,0 +1,1607 @@
+{
+  "as_of_date": "2026-12-21",
+  "documents": [
+    {
+      "document_id": "INV-1001",
+      "logical_document_id": "INV-1001",
+      "extraction_path": "../../results/week5/invoice_INV-1001_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "INV-1001",
+          "field": "invoice_number",
+          "quotation": "Invoice Number INV-1001",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "invoice_date",
+          "quotation": "Invoice Date 05 November 2026",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "due_date",
+          "quotation": "Payment Due 05 December 2026",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "vendor_name",
+          "quotation": "Supplier XYZ Supplies",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "purchase_order_number",
+          "quotation": "Purchase Order Reference PO-1001",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1200",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "subtotal",
+          "quotation": "Total Amount INR 120000",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 120000",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "quantity",
+          "quotation": "Quantity 100 units",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "INV-1001",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1200",
+          "source_document": "INV-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 247,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001",
+      "logical_document_id": "PO-1001",
+      "extraction_path": "../../results/week5/purchase_order_PO-1001_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "PO-1001",
+          "field": "po_number",
+          "quotation": "PO Number PO-1001",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "po_date",
+          "quotation": "Order Date 01 November 2026",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "buyer_name",
+          "quotation": "Organisation ABC Manufacturing",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "supplier_name",
+          "quotation": "Supplier XYZ Supplies",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "currency",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "item_description",
+          "quotation": "Product Industrial Components",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "quantity",
+          "quotation": "Quantity 100 units",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 100000",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001",
+          "field": "delivery_date",
+          "quotation": "Delivery Deadline 20 November 2026",
+          "source_document": "PO-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 241,
+          "offset_type": "chunk"
+        }
+      ]
+    },
+    {
+      "document_id": "CP-1001",
+      "logical_document_id": "CP-1001",
+      "extraction_path": "../../results/week5/compliance_CP-1001_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "CP-1001",
+          "field": "policy_number",
+          "quotation": "Policy Number CP-1001",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "policy_name",
+          "quotation": "Policy Procurement and Invoice Verification",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "organisation",
+          "quotation": "Organisation ABC Manufacturing",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Approved Unit Price INR 1000",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "requires_approved_purchase_order",
+          "quotation": "Invoice must reference an approved purchase order.",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "quantity_must_match",
+          "quotation": "Invoice quantity must match the approved purchase order.",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "value_must_match",
+          "quotation": "Invoice value must match the approved purchase order.",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CP-1001",
+          "field": "requires_prior_approval_for_exception",
+          "quotation": "Any price or value exception requires prior approval.",
+          "source_document": "CP-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 379,
+          "offset_type": "chunk"
+        }
+      ]
+    },
+    {
+      "document_id": "CT-1001",
+      "logical_document_id": "CT-1001",
+      "extraction_path": "../../results/week5/contract_CT-1001_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "CT-1001",
+          "field": "contract_number",
+          "quotation": "Contract Number CT-1001",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "party_a",
+          "quotation": "Organisation ABC Manufacturing",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "party_b",
+          "quotation": "Supplier XYZ Supplies",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "effective_date",
+          "quotation": "Contract Start Date 01 November 2026",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "expiry_date",
+          "quotation": "Renewal Date 31 December 2026",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 31 December 2026",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "unit_price",
+          "quotation": "Contracted Unit Price INR 1000",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        },
+        {
+          "document_id": "CT-1001",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "CT-1001.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 243,
+          "offset_type": "chunk"
+        }
+      ]
+    },
+    {
+      "document_id": "CT-1001-V1",
+      "logical_document_id": "CT-1001",
+      "extraction_path": "../../results/week6/extractions/enriched/contract_CT-1001-V1_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "CT-1001-V1",
+          "field": "contract_number",
+          "quotation": "Contract Number CT-1001",
+          "source_document": "CT-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 190,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 2027-01-01",
+          "source_document": "CT-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 190,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "CT-1001-V1.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1000",
+          "source_document": "CT-1001-V1.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "currency",
+          "quotation": "Currency INR",
+          "source_document": "CT-1001-V1.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V1",
+          "field": "confidentiality_clause",
+          "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+          "source_document": "CT-1001-V1.docx",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "CT-1001-V2",
+      "logical_document_id": "CT-1001",
+      "extraction_path": "../../results/week6/extractions/enriched/contract_CT-1001-V2_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "CT-1001-V2",
+          "field": "contract_number",
+          "quotation": "Contract Number CT-1001",
+          "source_document": "CT-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 237,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "renewal_date",
+          "quotation": "Renewal Date 2027-04-01",
+          "source_document": "CT-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 237,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 45 days",
+          "source_document": "CT-1001-V2.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "maximum_unit_price",
+          "quotation": "Maximum Unit Price INR 1100",
+          "source_document": "CT-1001-V2.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "currency",
+          "quotation": "Currency INR",
+          "source_document": "CT-1001-V2.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "audit_clause",
+          "quotation": "Audit Clause Annual compliance audit required.",
+          "source_document": "CT-1001-V2.docx",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "CT-1001-V2",
+          "field": "confidentiality_clause",
+          "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+          "source_document": "CT-1001-V2.docx",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001-V1",
+      "logical_document_id": "PO-1001",
+      "extraction_path": "../../results/week6/extractions/purchase_order_PO-1001-V1_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "PO-1001-V1",
+          "field": "po_number",
+          "quotation": "Purchase Order Number PO-1001",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "supplier_name",
+          "quotation": "Supplier Name ABC Technologies",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "currency",
+          "quotation": "Currency INR",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "quantity",
+          "quotation": "Quantity 100",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1000",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 100000",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V1",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "PO-1001-V1.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001-V2",
+      "logical_document_id": "PO-1001",
+      "extraction_path": "../../results/week6/extractions/purchase_order_PO-1001-V2_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "PO-1001-V2",
+          "field": "po_number",
+          "quotation": "Purchase Order Number PO-1001",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "buyer_name",
+          "quotation": "Supplier Name ABC Technologies",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "supplier_name",
+          "quotation": "Supplier Name ABC Technologies",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "currency",
+          "quotation": "Currency INR",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "quantity",
+          "quotation": "Quantity 100",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1100",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 110000",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V2",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "PO-1001-V2.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ]
+    },
+    {
+      "document_id": "PO-1001-V3",
+      "logical_document_id": "PO-1001",
+      "extraction_path": "../../results/week6/extractions/purchase_order_PO-1001-V3_extraction.json",
+      "root": [],
+      "aliases": {},
+      "evidence": [
+        {
+          "document_id": "PO-1001-V3",
+          "field": "po_number",
+          "quotation": "Purchase Order Number PO-1001",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "supplier_name",
+          "quotation": "Supplier Name ABC Technologies",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "currency",
+          "quotation": "Currency INR",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "quantity",
+          "quotation": "Quantity 100",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "unit_price",
+          "quotation": "Unit Price INR 1150",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "total_amount",
+          "quotation": "Total Amount INR 115000",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        },
+        {
+          "document_id": "PO-1001-V3",
+          "field": "payment_terms",
+          "quotation": "Payment Terms 30 days",
+          "source_document": "PO-1001-V3.docx",
+          "chunk_id": "1",
+          "start_index": 0,
+          "end_index": 177,
+          "offset_type": "chunk",
+          "upstream_verified": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "subject_id": "INV-1001",
+      "reference_id": "PO-1001",
+      "relationship": "invoice_po",
+      "applicability": "confirmed",
+      "basis": "Invoice purchase_order_number matches the extracted PO number PO-1001."
+    },
+    {
+      "subject_id": "INV-1001",
+      "reference_id": "CP-1001",
+      "relationship": "price_limit",
+      "applicability": "unknown",
+      "basis": null
+    },
+    {
+      "subject_id": "INV-1001",
+      "reference_id": "CT-1001",
+      "relationship": "price_limit",
+      "applicability": "unknown",
+      "basis": null
+    },
+    {
+      "subject_id": "PO-1001-V2",
+      "reference_id": "PO-1001-V1",
+      "relationship": "version",
+      "applicability": "confirmed",
+      "basis": "Existing Week 6 version comparison W6C001.json; both documents share logical ID PO-1001."
+    },
+    {
+      "subject_id": "PO-1001-V3",
+      "reference_id": "PO-1001-V1",
+      "relationship": "version",
+      "applicability": "confirmed",
+      "basis": "Existing Week 6 version comparison W6C002.json; both documents share logical ID PO-1001."
+    },
+    {
+      "subject_id": "CT-1001-V2",
+      "reference_id": "CT-1001-V1",
+      "relationship": "version",
+      "applicability": "confirmed",
+      "basis": "Existing Week 6 version comparison W6C003.json; both documents share logical ID CT-1001."
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_path": "../../results/week6/W6C001.json",
+      "baseline_id": "PO-1001-V1",
+      "target_id": "PO-1001-V2",
+      "root": [],
+      "records_path": [
+        "comparison",
+        "comparisons",
+        0,
+        "changes"
+      ],
+      "field_paths": {
+        "field": [
+          "field_name"
+        ],
+        "change_type": [
+          "category"
+        ],
+        "old_value": [
+          "old_value"
+        ],
+        "new_value": [
+          "new_value"
+        ],
+        "review_required": [
+          "review_required"
+        ]
+      },
+      "evidence_by_index": {
+        "0": [
+          {
+            "document_id": "PO-1001-V2",
+            "field": "buyer_name",
+            "quotation": "Supplier Name ABC Technologies",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "1": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "4": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 30 days",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 30 days",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "6": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "po_number",
+            "quotation": "Purchase Order Number PO-1001",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "po_number",
+            "quotation": "Purchase Order Number PO-1001",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "7": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "quantity",
+            "quotation": "Quantity 100",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "quantity",
+            "quotation": "Quantity 100",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "8": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "supplier_name",
+            "quotation": "Supplier Name ABC Technologies",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "supplier_name",
+            "quotation": "Supplier Name ABC Technologies",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "9": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 100000",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 110000",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "10": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1000",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V2",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1100",
+            "source_document": "PO-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ]
+      }
+    },
+    {
+      "comparison_path": "../../results/week6/W6C002.json",
+      "baseline_id": "PO-1001-V1",
+      "target_id": "PO-1001-V3",
+      "root": [],
+      "records_path": [
+        "comparison",
+        "comparisons",
+        0,
+        "changes"
+      ],
+      "field_paths": {
+        "field": [
+          "field_name"
+        ],
+        "change_type": [
+          "category"
+        ],
+        "old_value": [
+          "old_value"
+        ],
+        "new_value": [
+          "new_value"
+        ],
+        "review_required": [
+          "review_required"
+        ]
+      },
+      "evidence_by_index": {
+        "1": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "4": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 30 days",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 30 days",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "6": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "po_number",
+            "quotation": "Purchase Order Number PO-1001",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "po_number",
+            "quotation": "Purchase Order Number PO-1001",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "7": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "quantity",
+            "quotation": "Quantity 100",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "quantity",
+            "quotation": "Quantity 100",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "8": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "supplier_name",
+            "quotation": "Supplier Name ABC Technologies",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "supplier_name",
+            "quotation": "Supplier Name ABC Technologies",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "9": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 100000",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 115000",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ],
+        "10": [
+          {
+            "document_id": "PO-1001-V1",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1000",
+            "source_document": "PO-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "PO-1001-V3",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1150",
+            "source_document": "PO-1001-V3.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 177,
+            "offset_type": "chunk"
+          }
+        ]
+      }
+    },
+    {
+      "comparison_path": "../../results/week6/W6C003.json",
+      "baseline_id": "CT-1001-V1",
+      "target_id": "CT-1001-V2",
+      "root": [],
+      "records_path": [
+        "comparison",
+        "comparisons",
+        0,
+        "changes"
+      ],
+      "field_paths": {
+        "field": [
+          "field_name"
+        ],
+        "change_type": [
+          "category"
+        ],
+        "old_value": [
+          "old_value"
+        ],
+        "new_value": [
+          "new_value"
+        ],
+        "review_required": [
+          "review_required"
+        ]
+      },
+      "evidence_by_index": {
+        "0": [
+          {
+            "document_id": "CT-1001-V2",
+            "field": "audit_clause",
+            "quotation": "Audit Clause Annual compliance audit required.",
+            "source_document": "CT-1001-V2.docx",
+            "upstream_verified": true,
+            "start_index": 191,
+            "end_index": 237,
+            "offset_type": "quotation"
+          }
+        ],
+        "1": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "confidentiality_clause",
+            "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+            "source_document": "CT-1001-V1.docx",
+            "upstream_verified": true,
+            "start_index": 46,
+            "end_index": 106,
+            "offset_type": "quotation"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "confidentiality_clause",
+            "quotation": "Confidentiality Both parties shall maintain confidentiality.",
+            "source_document": "CT-1001-V2.docx",
+            "upstream_verified": true,
+            "start_index": 46,
+            "end_index": 106,
+            "offset_type": "quotation"
+          }
+        ],
+        "2": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "contract_number",
+            "quotation": "Contract Number CT-1001",
+            "source_document": "CT-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 190,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "contract_number",
+            "quotation": "Contract Number CT-1001",
+            "source_document": "CT-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 237,
+            "offset_type": "chunk"
+          }
+        ],
+        "4": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "CT-1001-V1.docx",
+            "upstream_verified": true,
+            "start_index": 33,
+            "end_index": 45,
+            "offset_type": "quotation"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "currency",
+            "quotation": "Currency INR",
+            "source_document": "CT-1001-V2.docx",
+            "upstream_verified": true,
+            "start_index": 33,
+            "end_index": 45,
+            "offset_type": "quotation"
+          }
+        ],
+        "7": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "maximum_unit_price",
+            "quotation": "Maximum Unit Price INR 1000",
+            "source_document": "CT-1001-V1.docx",
+            "upstream_verified": true,
+            "start_index": 163,
+            "end_index": 190,
+            "offset_type": "quotation"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "maximum_unit_price",
+            "quotation": "Maximum Unit Price INR 1100",
+            "source_document": "CT-1001-V2.docx",
+            "upstream_verified": true,
+            "start_index": 163,
+            "end_index": 190,
+            "offset_type": "quotation"
+          }
+        ],
+        "10": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 30 days",
+            "source_document": "CT-1001-V1.docx",
+            "upstream_verified": true,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_type": "quotation"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "payment_terms",
+            "quotation": "Payment Terms 45 days",
+            "source_document": "CT-1001-V2.docx",
+            "upstream_verified": true,
+            "start_index": 141,
+            "end_index": 162,
+            "offset_type": "quotation"
+          }
+        ],
+        "11": [
+          {
+            "document_id": "CT-1001-V1",
+            "field": "renewal_date",
+            "quotation": "Renewal Date 2027-01-01",
+            "source_document": "CT-1001-V1.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 190,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "CT-1001-V2",
+            "field": "renewal_date",
+            "quotation": "Renewal Date 2027-04-01",
+            "source_document": "CT-1001-V2.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 237,
+            "offset_type": "chunk"
+          }
+        ]
+      }
+    },
+    {
+      "comparison_path": "../../results/week6/W6C004.json",
+      "baseline_id": "PO-1001",
+      "target_id": "INV-1001",
+      "root": [],
+      "records_path": [
+        "comparison",
+        "comparisons",
+        0,
+        "changes"
+      ],
+      "field_paths": {
+        "field": [
+          "field_name"
+        ],
+        "change_type": [
+          "category"
+        ],
+        "old_value": [
+          "old_value"
+        ],
+        "new_value": [
+          "new_value"
+        ],
+        "review_required": [
+          "review_required"
+        ]
+      },
+      "evidence_by_index": {
+        "0": [
+          {
+            "document_id": "PO-1001",
+            "field": "currency",
+            "quotation": "Unit Price INR 1000",
+            "source_document": "PO-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "INV-1001",
+            "field": "currency",
+            "quotation": "Unit Price INR 1200",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ],
+        "1": [
+          {
+            "document_id": "INV-1001",
+            "field": "purchase_order_number",
+            "quotation": "Purchase Order Reference PO-1001",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ],
+        "2": [
+          {
+            "document_id": "PO-1001",
+            "field": "quantity",
+            "quotation": "Quantity 100 units",
+            "source_document": "PO-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "INV-1001",
+            "field": "quantity",
+            "quotation": "Quantity 100 units",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ],
+        "3": [
+          {
+            "document_id": "PO-1001",
+            "field": "supplier_name",
+            "quotation": "Supplier XYZ Supplies",
+            "source_document": "PO-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "INV-1001",
+            "field": "supplier_name",
+            "quotation": "Supplier XYZ Supplies",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ],
+        "4": [
+          {
+            "document_id": "PO-1001",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 100000",
+            "source_document": "PO-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "INV-1001",
+            "field": "total_amount",
+            "quotation": "Total Amount INR 120000",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ],
+        "5": [
+          {
+            "document_id": "PO-1001",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1000",
+            "source_document": "PO-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 241,
+            "offset_type": "chunk"
+          },
+          {
+            "document_id": "INV-1001",
+            "field": "unit_price",
+            "quotation": "Unit Price INR 1200",
+            "source_document": "INV-1001.docx",
+            "chunk_id": "1",
+            "upstream_verified": true,
+            "start_index": 0,
+            "end_index": 247,
+            "offset_type": "chunk"
+          }
+        ]
+      }
+    }
+  ]
+}

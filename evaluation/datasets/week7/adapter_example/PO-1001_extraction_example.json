@@ -1,0 +1,40 @@
+{
+  "document_type": "purchase_order",
+  "source_document": "PO-1001.docx",
+  "fields": {
+    "po_number": "PO-1001",
+    "po_date": "2026-12-01",
+    "supplier_name": "XYZ Supplies",
+    "total_amount": "100000",
+    "unit_price": "1000",
+    "quantity": "100",
+    "currency": "INR"
+  },
+  "field_status": {
+    "po_number": "extracted",
+    "po_date": "extracted",
+    "supplier_name": "extracted",
+    "total_amount": "extracted",
+    "unit_price": "extracted",
+    "quantity": "extracted",
+    "currency": "extracted"
+  },
+  "field_evidence": {
+    "unit_price": {
+      "quote": "unit_price: 1000",
+      "verified": true
+    },
+    "total_amount": {
+      "quote": "total_amount: 100000",
+      "verified": true
+    },
+    "currency": {
+      "quote": "currency: INR",
+      "verified": true
+    },
+    "supplier_name": {
+      "quote": "supplier_name: XYZ Supplies",
+      "verified": true
+    }
+  }
+}

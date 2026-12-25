@@ -56,6 +56,8 @@ def render_sidebar():
 
             "Document Comparison",
 
+            "Risk & Anomaly Detection",
+
             "Chat",
 
             "Search",
